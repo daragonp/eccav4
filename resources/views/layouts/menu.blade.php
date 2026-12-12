@@ -166,7 +166,7 @@
                                 <span>Mi cuenta y Passkeys</span>
                             </a>
                             @if(auth()->user()->isPanelAdmin())
-                                <a href="{{ url('dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 transition">
+                                <a href="{{ url('dashboard') }}" data-turbo="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 transition">
                                     <i class="fa-solid fa-gauge-high w-4 text-center text-indigo-600 dark:text-indigo-400"></i>
                                     <span>Panel Admin</span>
                                 </a>

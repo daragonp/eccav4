@@ -213,38 +213,22 @@ function bindSidebarToggle() {
     }
 }
 
+function closeTopbarMenus(exceptId = null) {
+    const menus = [
+        { menuId: 'panelThemeMenu', btnId: 'panelThemeMenuBtn' },
+        { menuId: 'quickCreateMenu', btnId: 'quickCreateBtn' },
+        { menuId: 'userMenu', btnId: 'userMenuBtn' },
+    ];
+    menus.forEach(({ menuId, btnId }) => {
+        if (menuId === exceptId) return;
+        const menu = document.getElementById(menuId);
+        const btn = document.getElementById(btnId);
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+}
+
 function bindThemeToggle() {
-    const btn = document.getElementById('panelThemeMenuBtn');
-    const menu = document.getElementById('panelThemeMenu');
-
-    if (btn && menu && btn.dataset.bound !== '1') {
-        btn.dataset.bound = '1';
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isHidden = menu.classList.toggle('hidden');
-            btn.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
-            const quickMenu = document.getElementById('quickCreateMenu');
-            const userMenu = document.getElementById('userMenu');
-            if (quickMenu) quickMenu.classList.add('hidden');
-            if (userMenu) userMenu.classList.add('hidden');
-        });
-
-        menu.querySelectorAll('[data-panel-theme-option]').forEach((item) => {
-            item.addEventListener('click', () => {
-                applyTheme(item.getAttribute('data-panel-theme-option'));
-                menu.classList.add('hidden');
-                btn.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!menu.contains(e.target) && !btn.contains(e.target)) {
-                menu.classList.add('hidden');
-                btn.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-
     if (!window._panelSystemThemeListener && window.matchMedia) {
         window._panelSystemThemeListener = true;
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
@@ -256,27 +240,7 @@ function bindThemeToggle() {
 }
 
 function bindQuickCreateToggle() {
-    const btn = document.getElementById('quickCreateBtn');
-    const menu = document.getElementById('quickCreateMenu');
-    if (!btn || !menu || btn.dataset.bound === '1') return;
-
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isHidden = menu.classList.toggle('hidden');
-        btn.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
-        const themeMenu = document.getElementById('panelThemeMenu');
-        const userMenu = document.getElementById('userMenu');
-        if (themeMenu) themeMenu.classList.add('hidden');
-        if (userMenu) userMenu.classList.add('hidden');
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target) && !btn.contains(e.target)) {
-            menu.classList.add('hidden');
-            btn.setAttribute('aria-expanded', 'false');
-        }
-    });
+    // Manejado por delegación global en bindDelegatedEvents()
 }
 
 function bindCollapsibleSidebarGroups() {
@@ -384,29 +348,7 @@ function bindCommandPalette() {
 }
 
 function bindUserMenuToggle() {
-    const userMenuBtn = document.getElementById('userMenuBtn');
-    const userMenu = document.getElementById('userMenu');
-
-    if (!userMenuBtn || !userMenu || userMenuBtn.dataset.bound === '1') return;
-
-    userMenuBtn.dataset.bound = '1';
-    userMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isHidden = userMenu.classList.toggle('hidden');
-        userMenuBtn.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
-        const quickMenu = document.getElementById('quickCreateMenu');
-        const themeMenu = document.getElementById('panelThemeMenu');
-        if (quickMenu) quickMenu.classList.add('hidden');
-        if (themeMenu) themeMenu.classList.add('hidden');
-    });
-
-    // Cerrar al hacer clic fuera
-    document.addEventListener('click', (e) => {
-        if (!userMenu.contains(e.target) && !userMenuBtn.contains(e.target)) {
-            userMenu.classList.add('hidden');
-            userMenuBtn.setAttribute('aria-expanded', 'false');
-        }
-    });
+    // Manejado por delegación global en bindDelegatedEvents()
 }
 
 function showLogoutModal() {
@@ -452,10 +394,56 @@ function hideLogoutModal() {
 }
 
 function bindDelegatedEvents() {
-    if (document.body.dataset.dashboardDelegated === '1') return;
-    document.body.dataset.dashboardDelegated = '1';
+    if (document.documentElement.dataset.dashboardDelegated === '1') return;
+    document.documentElement.dataset.dashboardDelegated = '1';
 
     document.addEventListener('click', (e) => {
+        const userMenuBtn = e.target.closest('#userMenuBtn');
+        if (userMenuBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const userMenu = document.getElementById('userMenu');
+            if (userMenu) {
+                const isHidden = userMenu.classList.toggle('hidden');
+                userMenuBtn.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
+                closeTopbarMenus('userMenu');
+            }
+            return;
+        }
+
+        const quickCreateBtn = e.target.closest('#quickCreateBtn');
+        if (quickCreateBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const quickMenu = document.getElementById('quickCreateMenu');
+            if (quickMenu) {
+                const isHidden = quickMenu.classList.toggle('hidden');
+                quickCreateBtn.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
+                closeTopbarMenus('quickCreateMenu');
+            }
+            return;
+        }
+
+        const themeBtn = e.target.closest('#panelThemeMenuBtn');
+        if (themeBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const themeMenu = document.getElementById('panelThemeMenu');
+            if (themeMenu) {
+                const isHidden = themeMenu.classList.toggle('hidden');
+                themeBtn.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
+                closeTopbarMenus('panelThemeMenu');
+            }
+            return;
+        }
+
+        const themeOpt = e.target.closest('[data-panel-theme-option]');
+        if (themeOpt) {
+            applyTheme(themeOpt.getAttribute('data-panel-theme-option'));
+            closeTopbarMenus();
+            return;
+        }
+
         const closeBtn = e.target.closest('[data-close]');
         if (closeBtn) {
             const alert = closeBtn.closest('.alert');
@@ -500,9 +488,24 @@ function bindDelegatedEvents() {
         }
 
         const userMenu = document.getElementById('userMenu');
-        const userMenuBtn = document.getElementById('userMenuBtn');
-        if (userMenu && userMenuBtn && !userMenu.contains(e.target) && !userMenuBtn.contains(e.target)) {
+        const userMenuBtnEl = document.getElementById('userMenuBtn');
+        if (userMenu && userMenuBtnEl && !userMenu.contains(e.target) && !userMenuBtnEl.contains(e.target)) {
             userMenu.classList.add('hidden');
+            userMenuBtnEl.setAttribute('aria-expanded', 'false');
+        }
+
+        const quickMenu = document.getElementById('quickCreateMenu');
+        const quickBtnEl = document.getElementById('quickCreateBtn');
+        if (quickMenu && quickBtnEl && !quickMenu.contains(e.target) && !quickBtnEl.contains(e.target)) {
+            quickMenu.classList.add('hidden');
+            quickBtnEl.setAttribute('aria-expanded', 'false');
+        }
+
+        const themeMenu = document.getElementById('panelThemeMenu');
+        const themeBtnEl = document.getElementById('panelThemeMenuBtn');
+        if (themeMenu && themeBtnEl && !themeMenu.contains(e.target) && !themeBtnEl.contains(e.target)) {
+            themeMenu.classList.add('hidden');
+            themeBtnEl.setAttribute('aria-expanded', 'false');
         }
 
         if (e.target.classList.contains('tw-modal')) {
@@ -865,6 +868,9 @@ function initDashboard() {
     }
 }
 
+if (document.readyState !== 'loading') {
+    initDashboard();
+}
 document.addEventListener('DOMContentLoaded', initDashboard);
 document.addEventListener('turbo:load', initDashboard);
 
