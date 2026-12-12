@@ -113,6 +113,11 @@
       @forelse ($verses as $item)
         @php
           $hashTarget = $item->book . '-' . $item->chapter . ':' . $item->verse;
+          $deleteUrl = route('biblia.api.user_verses.destroy', [
+              'book' => $item->book,
+              'chapter' => (int) $item->chapter,
+              'verse' => (int) $item->verse,
+          ]);
         @endphp
         <article class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 shadow-xs space-y-3.5 flex flex-col justify-between"
                  x-data="{
@@ -130,7 +135,7 @@
                         this.saving = true;
                         this.statusMsg = '';
                         try {
-                            const csrf = document.querySelector('meta[name=csrf-token]')?.content || @json(csrf_token());
+                            const csrf = document.querySelector('meta[name=csrf-token]')?.content || @js(csrf_token());
                             const res = await fetch('{{ route('biblia.api.user_verses.upsert') }}', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
@@ -164,12 +169,8 @@
                         if (!confirm('¿Eliminar {{ $item->pretty_ref }} de tus versículos guardados?')) return;
                         this.deleting = true;
                         try {
-                            const csrf = document.querySelector('meta[name=csrf-token]')?.content || @json(csrf_token());
-                            const url = @json(route('biblia.api.user_verses.destroy', [
-                                'book' => $item->book,
-                                'chapter' => (int) $item->chapter,
-                                'verse' => (int) $item->verse,
-                            ]));
+                            const csrf = document.querySelector('meta[name=csrf-token]')?.content || @js(csrf_token());
+                            const url = @js($deleteUrl);
                             const res = await fetch(url, {
                                 method: 'DELETE',
                                 headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }
