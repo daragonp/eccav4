@@ -5,49 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2633231257763494"
-     crossorigin="anonymous"></script>
-
-{{-- Favicons / manifest --}}
-<link rel="icon" href="{{ asset('images/fav/favicon.svg') }}" type="image/svg+xml" />
-<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/fav/apple-touch-icon.png') }}" />
-<link rel="manifest" href="{{ asset('images/fav/site.webmanifest') }}" />
-
-{{-- Lightbox CSS (versión actualizada) --}}
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"
-      crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-{{-- Pre-set dark antes del CSS (evita FOUC, soporta Claro / Oscuro / Sistema) --}}
-<script>
-  (function() {
-    const theme = localStorage.getItem('theme') || 'system';
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (theme === 'dark' || (theme === 'system' && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    document.documentElement.dataset.themeMode = theme;
-  })();
-</script>
-
-{{-- Vite --}}
-@vite([
-  'resources/css/app.css',
-  'resources/css/tw.css',
-  'resources/css/radio-player.css',
-  'resources/css/privacy-notice.css',
-  'resources/js/app.js',
-  'resources/js/radio-player.js',
-])
-
 @php
   $seoPageTitle   = trim($__env->yieldContent('title', 'Tez Brillante'));
   $seoOgTitle     = trim($__env->yieldContent('og_title')) ?: ($seoPageTitle . ' - Emancipación Cristiana Afro');
   $seoDescription = trim($__env->yieldContent('meta_description')) ?: 'Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante: emisora cristiana 24/7, cultos dominicales, Palabras de Vida, Biblia en línea y recursos bíblicos.';
   $seoCanonical   = trim($__env->yieldContent('canonical')) ?: url()->current();
-  $seoImage       = trim($__env->yieldContent('og_image')) ?: asset('images/logo/logo.png');
+  $hasCustomImg   = trim($__env->yieldContent('og_image')) !== '';
+  $seoImage       = $hasCustomImg ? trim($__env->yieldContent('og_image')) : asset('images/logo/logo-og.png');
+  $seoImageType   = trim($__env->yieldContent('og_image_type')) ?: ($hasCustomImg ? '' : 'image/png');
+  $seoImageWidth  = trim($__env->yieldContent('og_image_width')) ?: ($hasCustomImg ? '' : '600');
+  $seoImageHeight = trim($__env->yieldContent('og_image_height')) ?: ($hasCustomImg ? '' : '579');
   $seoType        = trim($__env->yieldContent('og_type')) ?: 'website';
   $seoRobots      = trim($__env->yieldContent('meta_robots')) ?: 'index, follow, max-image-preview:large';
 
@@ -94,12 +61,58 @@
 <meta property="og:description" content="{{ $seoDescription }}" />
 <meta property="og:url" content="{{ $seoCanonical }}" />
 <meta property="og:image" content="{{ $seoImage }}" />
+<meta property="og:image:secure_url" content="{{ $seoImage }}" />
+@if($seoImageType !== '')
+<meta property="og:image:type" content="{{ $seoImageType }}" />
+@endif
+@if($seoImageWidth !== '' && $seoImageHeight !== '')
+<meta property="og:image:width" content="{{ $seoImageWidth }}" />
+<meta property="og:image:height" content="{{ $seoImageHeight }}" />
+@endif
+<meta property="og:image:alt" content="{{ $seoOgTitle }}" />
 
 {{-- Twitter / X Cards --}}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ $seoOgTitle }}" />
 <meta name="twitter:description" content="{{ $seoDescription }}" />
 <meta name="twitter:image" content="{{ $seoImage }}" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2633231257763494"
+     crossorigin="anonymous"></script>
+
+{{-- Favicons / manifest --}}
+<link rel="icon" href="{{ asset('images/fav/favicon.svg') }}" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/fav/apple-touch-icon.png') }}" />
+<link rel="manifest" href="{{ asset('images/fav/site.webmanifest') }}" />
+
+{{-- Lightbox CSS (versión actualizada) --}}
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+{{-- Pre-set dark antes del CSS (evita FOUC, soporta Claro / Oscuro / Sistema) --}}
+<script>
+  (function() {
+    const theme = localStorage.getItem('theme') || 'system';
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (theme === 'dark' || (theme === 'system' && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    document.documentElement.dataset.themeMode = theme;
+  })();
+</script>
+
+{{-- Vite --}}
+@vite([
+  'resources/css/app.css',
+  'resources/css/tw.css',
+  'resources/css/radio-player.css',
+  'resources/css/privacy-notice.css',
+  'resources/js/app.js',
+  'resources/js/radio-player.js',
+])
 
 <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
 @stack('schema')

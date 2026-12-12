@@ -52,7 +52,8 @@ class SitemapAndSeoTest extends TestCase
             ->assertSee('<meta property="og:description"', false)
             ->assertSee('<meta property="og:image"', false)
             ->assertSee('<meta name="twitter:card" content="summary_large_image"', false)
-            ->assertSee('images/donate/bre-b-emancipacion.jpg', false)
+            ->assertSee('images/donate/bre-b-emancipacion-og.jpg', false)
+            ->assertSee('property="og:image:width" content="1024"', false)
             ->assertSee('application/ld+json', false)
             ->assertSee('RadioStation', false);
     }
