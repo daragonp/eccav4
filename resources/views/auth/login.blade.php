@@ -1,463 +1,252 @@
-{{-- Heredamos la plantilla principal --}}
 @extends('layouts.main')
 
-{{-- Definimos el título --}}
 @section('title', 'Iniciar Sesión')
+@section('meta_description', 'Inicia sesión en Tez Brillante (E.C.C.A) con verificación en dos pasos (2FA) o Passkey biométrica para guardar tus versículos favoritos y fechas de estudio.')
 
-{{-- Inyectamos CSS personalizado --}}
-@push('head')
-<style>
-  /* Variables específicas para esta página */
-  :root {
-    --login-glow: rgba(138, 164, 70, 0.15);
-    --login-glow-dark: rgba(138, 164, 70, 0.25);
-  }
-
-  /* Contenedor principal con fondo degradado */
-  .login-container {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .dark .login-container {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  }
-
-  /* Efecto de brillo sutil en el fondo */
-  .login-glow {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.5;
-    animation: float 20s ease-in-out infinite;
-  }
-
-  .glow-1 {
-    background-color: var(--login-glow);
-    top: -100px;
-    left: -100px;
-  }
-
-  .glow-2 {
-    background-color: var(--login-glow);
-    bottom: -100px;
-    right: -100px;
-    animation-delay: -10s;
-  }
-
-  .dark .glow-1,
-  .dark .glow-2 {
-    background-color: var(--login-glow-dark);
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(30px, -30px) scale(1.1); }
-  }
-
-  /* Tarjeta de login */
-  .login-card {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    max-width: 450px;
-    padding: 2.5rem;
-    border-radius: 1rem;
-    background-color: white;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(229, 231, 235, 0.5);
-    animation: slideUp 0.5s ease-out;
-  }
-
-  .dark .login-card {
-    background-color: #1e293b;
-    border-color: rgba(51, 65, 85, 0.5);
-  }
-
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Campos de formulario con iconos */
-  .input-group {
-    position: relative;
-    margin-bottom: 1.5rem;
-  }
-
-  .input-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #9ca3af;
-    pointer-events: none;
-    transition: color 0.2s;
-  }
-
-  .dark .input-icon {
-    color: #6b7280;
-  }
-
-  .form-input {
-    width: 100%;
-    padding: 1rem 1rem 1rem 3rem;
-    font-size: 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.75rem;
-    background-color: #f9fafb;
-    color: #1f2937;
-    transition: all 0.2s;
-  }
-
-  .dark .form-input {
-    background-color: #334155;
-    border-color: #475569;
-    color: #f1f5f9;
-  }
-
-  .form-input:focus {
-    outline: none;
-    border-color: var(--green-light);
-    background-color: white;
-    box-shadow: 0 0 0 3px rgba(138, 164, 70, 0.1);
-  }
-
-  .dark .form-input:focus {
-    background-color: #1e293b;
-    box-shadow: 0 0 0 3px rgba(138, 164, 70, 0.2);
-  }
-
-  .form-input:focus + .input-icon {
-    color: var(--green-light);
-  }
-
-  /* Botón de mostrar contraseña */
-  .password-toggle {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: #9ca3af;
-    cursor: pointer;
-    padding: 0.25rem;
-    transition: color 0.2s;
-  }
-
-  .password-toggle:hover {
-    color: var(--green-light);
-  }
-
-  /* Checkbox personalizado */
-  .checkbox-group {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.5rem;
-  }
-
-  .checkbox-input {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-right: 0.75rem;
-    accent-color: var(--green-light);
-    cursor: pointer;
-  }
-
-  .checkbox-label {
-    font-size: 0.95rem;
-    color: #4b5563;
-    cursor: pointer;
-  }
-
-  .dark .checkbox-label {
-    color: #d1d5db;
-  }
-
-  /* Botón de envío */
-  .login-button {
-    width: 100%;
-    padding: 1rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: white;
-    background-color: var(--green-dark);
-    border: none;
-    border-radius: 0.75rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .login-button:hover {
-    background-color: var(--green-light);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  }
-
-  .login-button:active {
-    transform: translateY(0);
-  }
-
-  .login-button:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
-
-  /* Enlaces */
-  .link-forgot {
-    display: block;
-    text-align: right;
-    margin-bottom: 1.5rem;
-  }
-
-  .link-forgot a {
-    color: var(--green-dark);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .dark .link-forgot a {
-    color: var(--green-light);
-  }
-
-  .link-forgot a:hover {
-    text-decoration: underline;
-  }
-
-  /* Mensaje de registro */
-  .register-message {
-    text-align: center;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e5e7eb;
-  }
-
-  .dark .register-message {
-    border-top-color: #374151;
-  }
-
-  .register-message p {
-    color: #6b7280;
-    font-size: 0.95rem;
-  }
-
-  .dark .register-message p {
-    color: #9ca3af;
-  }
-
-  .register-message a {
-    color: var(--green-dark);
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .dark .register-message a {
-    color: var(--green-light);
-  }
-
-  .register-message a:hover {
-    text-decoration: underline;
-  }
-
-  /* Alertas de error */
-  .alert-error {
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-    border-radius: 0.75rem;
-    background-color: rgba(239, 68, 68, 0.1);
-    border-left: 4px solid #ef4444;
-    color: #b91c1c;
-    font-size: 0.9rem;
-  }
-
-  .dark .alert-error {
-    background-color: rgba(239, 68, 68, 0.2);
-    color: #f87171;
-  }
-
-  /* Indicador de carga */
-  .spinner {
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top-color: white;
-    animation: spin 0.8s linear infinite;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  /* Responsividad */
-  @media (max-width: 640px) {
-    .login-card {
-      margin: 1rem;
-      padding: 2rem 1.5rem;
-    }
-  }
-</style>
-@endpush
-
-{{-- Contenido principal --}}
 @section('content')
-<div class="login-container">
-  <!-- Efectos de brillo en el fondo -->
-  <div class="login-glow glow-1"></div>
-  <div class="login-glow glow-2"></div>
+<div class="mx-auto max-w-5xl py-2 sm:py-6" x-data="{ showPassword: false, passkeyLoading: false, passkeyError: '' }">
+  <div class="rounded-3xl overflow-hidden bg-white dark:bg-gray-900 border border-slate-200/80 dark:border-gray-800 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
 
-  <!-- Tarjeta de login -->
-  <div class="login-card">
-    <!-- Logo y título -->
-    <div class="text-center mb-8">
-      <a href="{{ url('/') }}" class="inline-block mb-6 transition-transform hover:scale-105">
-        <img src="{{ asset('images/logo/logo.png') }}" alt="ECCA_LOGO" class="h-20 w-auto mx-auto">
-      </a>
-      <h1 class="text-3xl font-bold text-brand-dark dark:text-brand-light mb-2">
-        Iniciar Sesión
-      </h1>
-      <p class="text-gray-600 dark:text-gray-400">
-        Bienvenido de nuevo
-      </p>
-    </div>
+    {{-- Panel izquierdo de marca (visible arriba compacto en móvil o completo en lg+) --}}
+    <aside class="lg:col-span-5 relative overflow-hidden bg-linear-to-br from-[#1f3216] via-[#2a3d1f] to-emerald-950 text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-60 h-60 rounded-full bg-amber-400/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-emerald-400/15 blur-3xl"></div>
 
-    <!-- Formulario de Login -->
-    <form method="POST" action="{{ route('login') }}" id="loginForm">
-      @csrf
-
-      <!-- Alerta de errores -->
-      @if ($errors->any())
-        <div class="alert-error">
-          <div class="flex items-start">
-            <svg class="w-5 h-5 mr-2 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
-            </svg>
-            <div>
-              <p class="font-medium">Error de inicio de sesión</p>
-              <p class="mt-1">{{ $errors->first('email') ?: $errors->first('password') ?: 'Credenciales incorrectas' }}</p>
-            </div>
+      <div class="relative z-10 space-y-5">
+        <div class="flex items-center gap-3">
+          <img src="{{ asset('images/logo/logo.png') }}" alt="ECCA Logo" class="h-12 w-auto rounded-2xl bg-white/10 p-1.5 ring-1 ring-white/20">
+          <div>
+            <div class="text-base font-black tracking-tight">E.C.C.A · Tez Brillante</div>
+            <div class="text-xs text-amber-300 font-semibold uppercase tracking-wider">Acceso Seguro</div>
           </div>
         </div>
-      @endif
 
-      <!-- Campo: Email -->
-      <div class="input-group">
-        <input 
-          id="email" 
-          name="email" 
-          type="email" 
-          value="{{ old('email') }}" 
-          required 
-          autofocus
-          autocomplete="email"
-          class="form-input"
-          placeholder="Correo electrónico">
-        <svg class="input-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-        </svg>
-      </div>
-
-      <!-- Campo: Contraseña -->
-      <div class="input-group" x-data="{ show: false }">
-        <input 
-          id="password" 
-          name="password" 
-          :type="show ? 'text' : 'password'"
-          required
-          autocomplete="current-password"
-          class="form-input"
-          placeholder="Contraseña">
-        <svg class="input-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-        </svg>
-        <button 
-          type="button" 
-          @click="show = !show"
-          class="password-toggle"
-          aria-label="Mostrar/Ocultar contraseña">
-          <svg x-show="!show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-          </svg>
-          <svg x-show="show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Opciones adicionales -->
-      <div class="flex items-center justify-between mb-6">
-        <div class="checkbox-group">
-          <input 
-            id="remember" 
-            name="remember" 
-            type="checkbox"
-            class="checkbox-input"
-            {{ old('remember') ? 'checked' : '' }}>
-          <label for="remember" class="checkbox-label">Recordarme</label>
+        <div class="space-y-2.5">
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+            Tu estudio bíblico siempre contigo
+          </h1>
+          <p class="text-sm text-emerald-100/90 leading-relaxed">
+            Accede para sincronizar tus versículos favoritos, colores de subrayado, notas y fechas de estudio en cualquier dispositivo.
+          </p>
         </div>
 
-        <div class="link-forgot">
-          @if (Route::has('password.request'))
-            <a href="{{ route('password.request') }}" class="text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-500 transition-colors">¿Olvidaste tu contraseña?</a>
-          @endif
+        <ul class="space-y-2.5 text-xs sm:text-sm text-emerald-50/95">
+          <li class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-300 shrink-0">
+              <i class="fa-solid fa-highlighter text-xs"></i>
+            </span>
+            <span>Subrayados y favoritos guardados en la nube</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-300 shrink-0">
+              <i class="fa-regular fa-calendar-check text-xs"></i>
+            </span>
+            <span>Registro de múltiples fechas de estudio por versículo</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-emerald-300 shrink-0">
+              <i class="fa-solid fa-shield-halved text-xs"></i>
+            </span>
+            <span>Protegido con código 2FA por correo o Passkey</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative z-10 pt-4 border-t border-white/15 text-xs text-emerald-100/80 flex items-center justify-between gap-2">
+        <span>¿Aún no tienes cuenta?</span>
+        @if (Route::has('register'))
+          <a href="{{ route('register') }}" class="font-bold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+            Crear cuenta gratis →
+          </a>
+        @endif
+      </div>
+    </aside>
+
+    {{-- Formulario de inicio de sesión --}}
+    <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+      <div class="max-w-md w-full mx-auto space-y-6">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Iniciar sesión</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Ingresa tus credenciales; te enviaremos un código 2FA y enlace directo a tu correo.
+          </p>
         </div>
+
+        @if (session('status'))
+          <div class="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 p-4 text-sm text-emerald-800 dark:text-emerald-200 flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0"></i>
+            <span>{{ session('status') }}</span>
+          </div>
+        @endif
+
+        @if ($errors->any())
+          <div class="rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-4 text-sm text-rose-800 dark:text-rose-200 space-y-1">
+            @foreach ($errors->all() as $error)
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+                <span>{{ $error }}</span>
+              </div>
+            @endforeach
+          </div>
+        @endif
+
+        <form method="POST" action="{{ route('login') }}" class="space-y-4">
+          @csrf
+
+          <div>
+            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Correo electrónico
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-regular fa-envelope"></i>
+              </span>
+              <input id="email"
+                     name="email"
+                     type="email"
+                     value="{{ old('email') }}"
+                     required
+                     autofocus
+                     autocomplete="username"
+                     placeholder="tu@correo.com"
+                     class="w-full rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white focus:border-emerald-600 focus:ring-emerald-600">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Contraseña
+              </label>
+              @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+                  ¿Olvidaste tu contraseña?
+                </a>
+              @endif
+            </div>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input id="password"
+                     name="password"
+                     :type="showPassword ? 'text' : 'password'"
+                     required
+                     autocomplete="current-password"
+                     placeholder="••••••••"
+                     class="w-full rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 pl-10 pr-11 py-3 text-sm text-slate-900 dark:text-white focus:border-emerald-600 focus:ring-emerald-600">
+              <button type="button"
+                      @click="showPassword = !showPassword"
+                      class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                      aria-label="Mostrar u ocultar contraseña">
+                <i class="fa-regular" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer">
+            <input type="checkbox" name="remember" class="rounded border-slate-300 dark:border-gray-600 text-emerald-700 focus:ring-emerald-600">
+            <span>Mantener sesión iniciada</span>
+          </label>
+
+          <button type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#2a3d1f] to-emerald-800 hover:brightness-110 text-white font-bold px-5 py-3 text-sm shadow-md transition cursor-pointer active:scale-[0.99]">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Continuar con verificación 2FA</span>
+          </button>
+        </form>
+
+        {{-- Divisor + Acceso con Passkey --}}
+        <div class="relative flex items-center py-1">
+          <div class="grow border-t border-slate-200 dark:border-gray-700"></div>
+          <span class="shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">o entra sin código</span>
+          <div class="grow border-t border-slate-200 dark:border-gray-700"></div>
+        </div>
+
+        <div class="space-y-2">
+          <button type="button"
+                  id="passkeyLoginBtn"
+                  :disabled="passkeyLoading"
+                  @click="
+                    (async () => {
+                      passkeyError = '';
+                      if (!window.PublicKeyCredential || !navigator.credentials) {
+                        passkeyError = 'Este navegador no soporta Passkeys. Usa tu correo y contraseña.';
+                        return;
+                      }
+                      passkeyLoading = true;
+                      try {
+                        const emailInput = document.getElementById('email')?.value || '';
+                        const csrf = document.querySelector('meta[name=csrf-token]')?.content || '';
+                        const optRes = await fetch('{{ route('passkeys.login.options') }}', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                          body: JSON.stringify({ email: emailInput })
+                        });
+                        const options = await optRes.json();
+                        if (!optRes.ok) throw new Error(options.message || 'No se pudo iniciar Passkey.');
+
+                        const b64ToBuf = (b64) => {
+                          const norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+                          const pad = norm + '='.repeat((4 - norm.length % 4) % 4);
+                          const bin = atob(pad);
+                          return Uint8Array.from(bin, c => c.charCodeAt(0)).buffer;
+                        };
+                        const bufToB64 = (buf) => {
+                          const bytes = new Uint8Array(buf);
+                          let s = '';
+                          bytes.forEach(b => s += String.fromCharCode(b));
+                          return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                        };
+
+                        options.challenge = b64ToBuf(options.challenge);
+                        if (Array.isArray(options.allowCredentials)) {
+                          options.allowCredentials = options.allowCredentials.map(c => ({ ...c, id: b64ToBuf(c.id) }));
+                        }
+
+                        const cred = await navigator.credentials.get({ publicKey: options });
+                        const verifyRes = await fetch('{{ route('passkeys.login.verify') }}', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                          body: JSON.stringify({
+                            id: cred.id,
+                            clientDataJSON: bufToB64(cred.response.clientDataJSON),
+                            authenticatorData: bufToB64(cred.response.authenticatorData),
+                            signature: bufToB64(cred.response.signature),
+                            userHandle: cred.response.userHandle ? bufToB64(cred.response.userHandle) : null,
+                          })
+                        });
+                        const data = await verifyRes.json();
+                        if (!verifyRes.ok) throw new Error(data.message || 'Passkey no válida.');
+                        window.location.href = data.redirect || '/biblia';
+                      } catch (err) {
+                        passkeyError = err?.name === 'NotAllowedError'
+                          ? 'Autenticación cancelada o no encontrada en este dispositivo.'
+                          : (err?.message || 'Error al validar Passkey.');
+                      } finally {
+                        passkeyLoading = false;
+                      }
+                    })()
+                  "
+                  class="w-full inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-300 dark:border-gray-700 bg-slate-50 dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 text-slate-800 dark:text-white font-bold px-4 py-3 text-sm transition cursor-pointer disabled:opacity-60">
+            <i class="fa-solid fa-fingerprint text-emerald-600 dark:text-emerald-400 text-base"></i>
+            <span x-text="passkeyLoading ? 'Verificando Passkey…' : 'Iniciar sesión con Passkey (Huella / Face ID)'"></span>
+          </button>
+
+          <p x-show="passkeyError" x-cloak x-text="passkeyError" class="text-xs text-rose-600 dark:text-rose-400 text-center font-medium"></p>
+        </div>
+
+        @if (Route::has('register'))
+          <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
+            ¿Primera vez en Tez Brillante?
+            <a href="{{ route('register') }}" class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
+              Regístrate aquí
+            </a>
+          </p>
+        @endif
       </div>
+    </div>
 
-      <!-- Botón de envío -->
-      <button 
-        type="submit" 
-        id="loginButton"
-        class="login-button">
-        <span id="buttonText">Iniciar Sesión</span>
-        <div id="buttonSpinner" class="spinner hidden"></div>
-      </button>
-    </form>
-
-    <!-- Enlace a Registro -->
-    @if (Route::has('register'))
-      <div class="register-message">
-        <p>¿No tienes una cuenta? <a href="{{ route('register') }}">Regístrate aquí</a></p>
-      </div>
-    @endif
-
-    <script>
-      // Indicador de carga al enviar el formulario
-      const loginForm = document.getElementById('loginForm');
-      const loginButton = document.getElementById('loginButton');
-      const buttonText = document.getElementById('buttonText');
-      const buttonSpinner = document.getElementById('buttonSpinner');
-
-      if (loginForm && loginButton && buttonText && buttonSpinner) {
-        loginForm.addEventListener('submit', function() {
-          // Deshabilitar el botón y mostrar el spinner
-          loginButton.disabled = true;
-          buttonText.textContent = 'Iniciando sesión...';
-          buttonSpinner.classList.remove('hidden');
-        });
-      }
-    </script>
   </div>
 </div>
 @endsection

@@ -21,6 +21,8 @@ use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\ScheduleOverrideController;
 use App\Http\Controllers\HomeContentController;
 use App\Http\Controllers\BibleController;
+use App\Http\Controllers\UserBibleVerseController;
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\LiveController;
@@ -161,6 +163,9 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
     Route::post('/delete-user/{id}', [AdminController::class, 'udestroy'])->middleware('panel.can:deactivate-users');
     Route::post('/activate-user/{id}', [AdminController::class, 'uactivate'])->middleware('panel.can:activate-users');
     Route::delete('/realdelete-user/{id}', [AdminController::class, 'udelete'])->middleware('panel.can:delete-users');
+    Route::post('/users/{id}/resend-verification', [AdminController::class, 'uresendVerification'])
+        ->middleware('panel.can:edit-users')
+        ->name('admin.users.resend_verification');
 
     // Gestión de accesos (solo superadministrador)
     Route::middleware('superadmin')->group(function () {
@@ -297,6 +302,18 @@ Route::prefix('biblia')->name('biblia.')->group(function () {
     Route::get('/api/inicio', [BibleController::class, 'apiStart'])->name('api.start');
     Route::get('/api/exportar', [BibleController::class, 'apiExport'])->name('api.export');
 
+    // Versículos favoritos, colores, notas y fechas de estudio (cuentas autenticadas y verificadas)
+    Route::middleware(['auth', 'verified'])->group(function () {
+        Route::get('/api/user-verses', [UserBibleVerseController::class, 'index'])->name('api.user_verses.index');
+        Route::post('/api/user-verses', [UserBibleVerseController::class, 'upsert'])->name('api.user_verses.upsert');
+        Route::post('/api/user-verses/sync', [UserBibleVerseController::class, 'syncFromLocal'])->name('api.user_verses.sync');
+        Route::delete('/api/user-verses/{book}/{chapter}/{verse}', [UserBibleVerseController::class, 'destroy'])
+            ->where('book', '[a-z0-9\-]+')
+            ->where('chapter', '\d+')
+            ->where('verse', '\d+')
+            ->name('api.user_verses.destroy');
+    });
+
     // Luego las dinámicas, con restricciones
     Route::get('/api/{libro}/{cap}/page/{page}', [BibleController::class, 'apiChapterPaginated'])
         ->where('libro', '[a-z0-9\-]+')
@@ -333,6 +350,13 @@ Route::get('/programacion', function() {
 
 Route::get('/programa-actual', [ScheduleController::class, 'getCurrentProgram'])
     ->name('public.current.program');
+
+// Mi cuenta pública, Passkeys y Mis Versículos guardados
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/mi-cuenta', [AccountController::class, 'index'])->name('account.index');
+    Route::post('/mi-cuenta/perfil', [AccountController::class, 'updateProfile'])->name('account.profile.update');
+    Route::get('/mis-versiculos', [UserBibleVerseController::class, 'savedPage'])->name('account.verses');
+});
 
 // Rutas para ver los registros de culto en la parte pública
 Route::get('/worship', [WorshipController::class, 'publicIndex'])->name('worship.public.index');

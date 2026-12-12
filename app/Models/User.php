@@ -4,13 +4,14 @@ namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles, SoftDeletes;
 
@@ -24,6 +25,7 @@ class User extends Authenticatable
         'email',
         'password',
         'image',
+        'verification_nonce',
     ];
 
     /**
@@ -34,6 +36,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'verification_nonce',
     ];
 
     /**
@@ -45,6 +48,44 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'deleted_at' => 'datetime',
     ];
+
+    public function bibleVerses(): HasMany
+    {
+        return $this->hasMany(UserBibleVerse::class);
+    }
+
+    public function passkeys(): HasMany
+    {
+        return $this->hasMany(UserPasskey::class);
+    }
+
+    public function twoFactorChallenges(): HasMany
+    {
+        return $this->hasMany(TwoFactorChallenge::class);
+    }
+
+    public function isPanelAdmin(): bool
+    {
+        if (in_array((int) ($this->role_id ?? 0), [1, 2], true)) {
+            return true;
+        }
+
+        try {
+            $roleNames = $this->roles()->pluck('name')->map(fn ($name) => mb_strtolower((string) $name));
+
+            return $roleNames->contains('admin')
+                || $roleNames->contains('administrador')
+                || $roleNames->contains('super-admin')
+                || $roleNames->contains('superadministrador');
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
+    public function defaultHomePath(): string
+    {
+        return $this->isPanelAdmin() ? '/dashboard' : '/biblia';
+    }
 
     public function role()
     {

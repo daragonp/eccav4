@@ -3,28 +3,43 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Providers\RouteServiceProvider;
+use App\Models\User;
 use Illuminate\Auth\Events\Verified;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class VerifyEmailController extends Controller
 {
-    /**
-     * Mark the authenticated user's email address as verified.
-     *
-     * @param  \Illuminate\Foundation\Auth\EmailVerificationRequest  $request
-     * @return \Illuminate\Http\RedirectResponse
-     */
-    public function __invoke(EmailVerificationRequest $request)
+    public function __invoke(Request $request, int $id, string $hash): RedirectResponse
     {
-        if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(RouteServiceProvider::HOME.'?verified=1');
+        $user = User::findOrFail($id);
+
+        if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
+            return redirect()->route('verification.notice')
+                ->withErrors(['email' => 'El enlace de verificación no es válido.']);
         }
 
-        if ($request->user()->markEmailAsVerified()) {
-            event(new Verified($request->user()));
+        $expectedNonce = (string) ($user->verification_nonce ?? '');
+        $providedNonce = (string) $request->query('nonce', '');
+
+        if ($expectedNonce !== '' && ! hash_equals($expectedNonce, $providedNonce)) {
+            session()->put('pending_verification_email', $user->email);
+
+            return redirect()->route('verification.notice')
+                ->withErrors(['email' => 'Este enlace fue reemplazado por uno más reciente o expiró. Solicita otro a continuación.']);
         }
 
-        return redirect()->intended(RouteServiceProvider::HOME.'?verified=1');
+        if ($user->hasVerifiedEmail()) {
+            return redirect()->route('login')
+                ->with('status', 'Tu cuenta ya estaba validada. Inicia sesión para continuar.');
+        }
+
+        if ($user->markEmailAsVerified()) {
+            $user->forceFill(['verification_nonce' => null])->save();
+            event(new Verified($user));
+        }
+
+        return redirect()->route('login')
+            ->with('status', '¡Correo validado! Tu cuenta ya está activa. Inicia sesión para recibir tu código 2FA.');
     }
 }

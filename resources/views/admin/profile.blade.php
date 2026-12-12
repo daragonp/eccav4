@@ -150,6 +150,10 @@
             </button>
           </div>
         </form>
+
+        <div class="mt-6">
+          @include('partials.passkeys-manager')
+        </div>
       </div>
     </div>
   </div>

@@ -419,6 +419,28 @@ class AdminController extends Controller
     }
 
     /**
+     * Resetea el enlace de activación anterior y reenvía uno nuevo al correo del usuario.
+     */
+    public function uresendVerification($id, \App\Services\AccountAuthService $accountAuth)
+    {
+        $user = User::withTrashed()->findOrFail($id);
+
+        if ($user->deleted_at !== null) {
+            return redirect()->back()->with('error', 'No se puede enviar activación a una cuenta desactivada.');
+        }
+
+        if ($user->hasVerifiedEmail()) {
+            return redirect()->back()->with('success', "La cuenta {$user->email} ya estaba verificada.");
+        }
+
+        $accountAuth->issueVerificationLink($user, true);
+
+        return redirect()
+            ->back()
+            ->with('success', "Se generó un nuevo enlace de activación para {$user->email} y los enlaces anteriores quedaron invalidados.");
+    }
+
+    /**
      * Desactivar usuario (soft delete)
      */
     public function udestroy($id)

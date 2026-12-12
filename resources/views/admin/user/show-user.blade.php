@@ -120,8 +120,22 @@
                 <td data-label="Estado" class="px-4 py-3 text-sm">
                   @if ($user->deleted_at)
                     <span class="chip-brand bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 border-red-300 dark:border-red-700"><i class="fas fa-ban mr-1"></i> Inactivo</span>
+                  @elseif (!$user->email_verified_at)
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="chip-brand bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-300 border-amber-300 dark:border-amber-700">
+                        <i class="fas fa-envelope-open-text mr-1"></i> Pendiente correo
+                      </span>
+                      <form action="{{ route('admin.users.resend_verification', $user->id) }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit"
+                                class="inline-flex items-center gap-1 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-0.5 text-[11px] font-bold transition cursor-pointer"
+                                title="Resetear enlaces vencidos y reenviar enlace de activación">
+                          <i class="fas fa-paper-plane"></i> Reenviar enlace
+                        </button>
+                      </form>
+                    </div>
                   @else
-                    <span class="chip-brand bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 border-green-300 dark:border-green-700"><i class="fas fa-check-circle mr-1"></i> Activo</span>
+                    <span class="chip-brand bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 border-green-300 dark:border-green-700"><i class="fas fa-check-circle mr-1"></i> Validada</span>
                   @endif
                 </td>
                 <td class="cell-actions px-4 py-3 text-sm text-center">

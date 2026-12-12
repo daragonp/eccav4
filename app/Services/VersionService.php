@@ -325,6 +325,17 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.7',
+                'date'    => '2026-12-12',
+                'title'   => 'Cuentas de Lectores, Verificación por Correo, 2FA, Passkeys y Versículos en la Nube',
+                'highlights' => [
+                    'Rediseño integral, moderno y responsive del sistema de autenticación (/login, /register, /verify-email, /two-factor, /forgot-password y /reset-password) con apertura de registro para Lectores.',
+                    'Validación obligatoria de correo con enlaces firmados, reenvío seguro al reintentar registro con cuenta pendiente y herramienta administrativa (/users) para regenerar y reenviar enlaces vencidos.',
+                    'Autenticación de Dos Factores (2FA) obligatoria por correo electrónico con código agrupado fácil de recordar (XXX - XXX) y enlace mágico de 1 clic, además de soporte para Passkeys (WebAuthn biométrico/FIDO2) en /mi-cuenta y perfil.',
+                    'Persistencia en base de datos para versículos favoritos, colores de marcado de /biblia, notas personales y múltiples marcas de fecha de estudio congregacional, disponibles desde cualquier dispositivo en /biblia y /mis-versiculos.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.6',
                 'date'    => '2026-12-12',
                 'title'   => 'Corrección de Subrayados, Sticky Footer y Modernización de /biblia',

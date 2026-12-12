@@ -1072,16 +1072,50 @@
 @endpush
 
 @section('page-hero')
-  <div class="space-y-3">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
-      <i class="fa-solid fa-book-bible text-emerald-600 dark:text-emerald-400"></i>
-      <span>Santa Biblia • RVR1960</span>
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+        <i class="fa-solid fa-book-bible text-emerald-600 dark:text-emerald-400"></i>
+        <span>Santa Biblia • RVR1960</span>
+      </div>
+      <h1 class="page-title">Biblia en línea</h1>
+      <div class="hr-brand"></div>
+      <p class="page-subtle text-base max-w-2xl">
+        Explora los 66 libros, busca palabras o citas exactas, subraya pasajes, guarda favoritos con fechas de estudio y lee sin conexión.
+      </p>
     </div>
-    <h1 class="page-title">Biblia en línea</h1>
-    <div class="hr-brand"></div>
-    <p class="page-subtle text-base max-w-2xl">
-      Explora los 66 libros, busca palabras o citas exactas, subraya pasajes y lee sin distracciones o sin conexión.
-    </p>
+
+    <div class="rounded-2xl bg-slate-50 dark:bg-gray-800/90 border border-slate-200/80 dark:border-gray-700 p-3.5 flex flex-wrap items-center gap-2.5 shrink-0">
+      @if (auth()->check() && auth()->user()?->hasVerifiedEmail())
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 px-2">
+          <i class="fa-solid fa-cloud-check"></i>
+          <span>Sincronizado</span>
+        </span>
+        <a href="{{ route('account.verses') }}"
+           class="inline-flex items-center gap-1.5 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold transition">
+          <i class="fa-solid fa-star text-amber-300"></i>
+          <span>Mis versículos</span>
+        </a>
+        <a href="{{ route('account.index') }}" class="chip text-xs font-semibold">
+          <i class="fa-solid fa-fingerprint text-emerald-600 dark:text-emerald-400"></i>
+          <span>Cuenta</span>
+        </a>
+      @else
+        <span class="text-xs text-slate-600 dark:text-slate-300 px-1">
+          ¿Quieres guardar favoritos y fechas?
+        </span>
+        <a href="{{ route('login') }}"
+           class="inline-flex items-center gap-1.5 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold transition">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Entrar</span>
+        </a>
+        @if (Route::has('register'))
+          <a href="{{ route('register') }}" class="chip text-xs font-semibold">
+            <span>Crear cuenta</span>
+          </a>
+        @endif
+      @endif
+    </div>
   </div>
 @endsection
 
@@ -1383,37 +1417,90 @@
               <span class="verse-number" x-text="v.n + '.'"></span>
               <div class="verse-content" x-html="formatVerse(v.t, libro + '-' + cap + '-' + v.n)"></div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 mt-2">
-              <button class="chip text-xs" @click="enterFocusByNumber(v.n)">
+            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+              <button type="button" class="chip text-xs cursor-pointer" @click="enterFocusByNumber(v.n)">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
                 Enfocar
               </button>
-              <button class="chip text-xs" @click="showSingleVerse(libro, cap, v.n)">
+              <button type="button" class="chip text-xs cursor-pointer" @click="showSingleVerse(libro, cap, v.n)">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 Ver solo
               </button>
-              <button class="chip text-xs" @click="copiar(`${tituloCap}:${v.n} ${v.t}`)">
+              <button type="button" class="chip text-xs cursor-pointer" @click="copiar(`${tituloCap}:${v.n} ${v.t}`)">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
                 Copiar
               </button>
-              
-              <!-- Paleta de colores para subrayar -->
+
+              {{-- Favorito ⭐ --}}
+              <button type="button"
+                      @click="toggleFavorite(libro, cap, v.n, v.t)"
+                      class="chip text-xs cursor-pointer"
+                      :class="isFavorite(libro, cap, v.n) ? '!bg-amber-100 !text-amber-900 !border-amber-300 dark:!bg-amber-950/60 dark:!text-amber-200' : ''"
+                      title="Guardar en versículos favoritos">
+                <i class="fa-star text-xs" :class="isFavorite(libro, cap, v.n) ? 'fa-solid text-amber-500' : 'fa-regular'"></i>
+                <span x-text="isFavorite(libro, cap, v.n) ? 'Favorito' : 'Guardar'"></span>
+              </button>
+
+              {{-- Botón añadir fecha de estudio --}}
+              <button type="button"
+                      @click="openDateEditor(libro, cap, v.n)"
+                      class="chip text-xs cursor-pointer"
+                      :class="getStudyDates(libro, cap, v.n).length ? '!bg-emerald-50 !border-emerald-300 dark:!bg-emerald-950/50 dark:!border-emerald-700' : ''"
+                      title="Registrar fecha(s) de estudio junto a este versículo">
+                <i class="fa-regular fa-calendar-plus text-emerald-700 dark:text-emerald-400"></i>
+                <span>Fecha</span>
+              </button>
+
+              {{-- Paleta de colores para subrayar --}}
               <div class="flex items-center gap-1.5 sm:ml-auto border-l pl-2 border-gray-200 dark:border-gray-700">
-                <button class="color-dot bg-yellow-400" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, v.n, 'yellow')"></button>
-                <button class="color-dot bg-green-400" title="Promesa (Verde)" @click="setHighlight(libro, cap, v.n, 'green')"></button>
-                <button class="color-dot bg-blue-400" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, v.n, 'blue')"></button>
-                <button class="color-dot bg-red-400" title="Mandato (Rojo)" @click="setHighlight(libro, cap, v.n, 'red')"></button>
-                <button class="color-dot bg-orange-400" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, v.n, 'orange')"></button>
-                <button class="w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-[10px] hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(libro, cap, v.n, null)">×</button>
+                <button type="button" class="color-dot bg-yellow-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'yellow' ? 'ring-2 ring-offset-1 ring-amber-500 scale-110' : ''" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, v.n, 'yellow', v.t)"></button>
+                <button type="button" class="color-dot bg-green-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'green' ? 'ring-2 ring-offset-1 ring-emerald-500 scale-110' : ''" title="Promesa (Verde)" @click="setHighlight(libro, cap, v.n, 'green', v.t)"></button>
+                <button type="button" class="color-dot bg-blue-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'blue' ? 'ring-2 ring-offset-1 ring-blue-500 scale-110' : ''" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, v.n, 'blue', v.t)"></button>
+                <button type="button" class="color-dot bg-red-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'red' ? 'ring-2 ring-offset-1 ring-rose-500 scale-110' : ''" title="Mandato (Rojo)" @click="setHighlight(libro, cap, v.n, 'red', v.t)"></button>
+                <button type="button" class="color-dot bg-orange-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'orange' ? 'ring-2 ring-offset-1 ring-orange-500 scale-110' : ''" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, v.n, 'orange', v.t)"></button>
+                <button type="button" class="w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-[10px] hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(libro, cap, v.n, null, v.t)">×</button>
               </div>
             </div>
+
+            {{-- Etiquetas visibles de fechas de estudio y nota --}}
+            <template x-if="getStudyDates(libro, cap, v.n).length > 0 || activeDateVerseKey === `${libro}-${cap}-${v.n}`">
+              <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-gray-700/70 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">
+                    <i class="fa-regular fa-calendar-check text-emerald-600 dark:text-emerald-400"></i> Estudiado:
+                  </span>
+                  <template x-for="d in getStudyDates(libro, cap, v.n)" :key="`${v.n}-${d}`">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">
+                      <span x-text="formatDateChip(d)"></span>
+                      <button type="button" @click="removeStudyDate(libro, cap, v.n, d, v.t)" class="text-emerald-600 hover:text-rose-600 dark:text-emerald-300 cursor-pointer" title="Quitar fecha">&times;</button>
+                    </span>
+                  </template>
+                </div>
+
+                {{-- Editor inline de fecha + nota --}}
+                <div x-show="activeDateVerseKey === `${libro}-${cap}-${v.n}`" class="flex flex-wrap items-center gap-2 bg-slate-50 dark:bg-gray-900/70 p-2.5 rounded-xl border border-slate-200 dark:border-gray-700">
+                  <input type="date" x-model="activeDateValue" class="rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1 text-xs">
+                  <button type="button" @click="addStudyDate(libro, cap, v.n, v.t, activeDateValue)"
+                          class="rounded-lg bg-[#2a3d1f] hover:bg-emerald-800 text-white px-2.5 py-1 text-xs font-bold cursor-pointer">
+                    + Guardar fecha
+                  </button>
+                  <input type="text" x-model="activeNoteText" placeholder="Nota opcional de estudio…" maxlength="2000"
+                         class="flex-1 min-w-[160px] rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1 text-xs">
+                  <button type="button" @click="saveVerseNote(libro, cap, v.n, v.t, activeNoteText)"
+                          class="rounded-lg bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 text-xs font-semibold cursor-pointer">
+                    Guardar nota
+                  </button>
+                  <button type="button" @click="activeDateVerseKey = null" class="text-xs text-slate-400 hover:text-slate-700 px-1 cursor-pointer">Cerrar</button>
+                </div>
+              </div>
+            </template>
           </li>
         </template>
       </div>
@@ -1574,13 +1661,19 @@
           <div class="flex gap-2 flex-wrap items-center">
             <!-- Paleta de colores para subrayar en visor centrado -->
             <div class="flex items-center gap-1 border-r pr-2 border-gray-200 dark:border-gray-700">
-              <button class="color-dot bg-yellow-400 color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'yellow')"></button>
-              <button class="color-dot bg-green-400 color-dot-lg" title="Promesa (Verde)" @click="setHighlight(libro, cap, focusVerse()?.n, 'green')"></button>
-              <button class="color-dot bg-blue-400 color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, focusVerse()?.n, 'blue')"></button>
-              <button class="color-dot bg-red-400 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'red')"></button>
-              <button class="color-dot bg-orange-400 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, focusVerse()?.n, 'orange')"></button>
-              <button class="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-xs hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(libro, cap, focusVerse()?.n, null)">×</button>
+              <button class="color-dot bg-yellow-400 color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'yellow', focusVerse()?.t)"></button>
+              <button class="color-dot bg-green-400 color-dot-lg" title="Promesa (Verde)" @click="setHighlight(libro, cap, focusVerse()?.n, 'green', focusVerse()?.t)"></button>
+              <button class="color-dot bg-blue-400 color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, focusVerse()?.n, 'blue', focusVerse()?.t)"></button>
+              <button class="color-dot bg-red-400 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'red', focusVerse()?.t)"></button>
+              <button class="color-dot bg-orange-400 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, focusVerse()?.n, 'orange', focusVerse()?.t)"></button>
+              <button class="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-xs hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(libro, cap, focusVerse()?.n, null, focusVerse()?.t)">×</button>
             </div>
+            <button type="button" class="chip"
+                    :class="isFavorite(libro, cap, focusVerse()?.n) ? '!border-amber-400 !text-amber-600 dark:!text-amber-300' : ''"
+                    @click="toggleFavorite(libro, cap, focusVerse()?.n, focusVerse()?.t)">
+              <i class="fa-star text-xs" :class="isFavorite(libro, cap, focusVerse()?.n) ? 'fa-solid text-amber-500' : 'fa-regular'"></i>
+              Favorito
+            </button>
 
             <button class="chip" @click="copiar(focusRef() + ' ' + focusVerse()?.t)">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1681,13 +1774,19 @@
           <div class="single-verse-actions flex items-center">
             <!-- Paleta de colores para subrayar en visor individual -->
             <div class="flex items-center gap-1 border-r pr-2 border-gray-200 dark:border-gray-700 mr-2">
-              <button class="color-dot bg-yellow-400 color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'yellow')"></button>
-              <button class="color-dot bg-green-400 color-dot-lg" title="Promesa (Verde)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'green')"></button>
-              <button class="color-dot bg-blue-400 color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'blue')"></button>
-              <button class="color-dot bg-red-400 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'red')"></button>
-              <button class="color-dot bg-orange-400 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'orange')"></button>
-              <button class="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-xs hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, null)">×</button>
+              <button class="color-dot bg-yellow-400 color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'yellow', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-green-400 color-dot-lg" title="Promesa (Verde)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'green', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-blue-400 color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'blue', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-red-400 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'red', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-orange-400 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'orange', currentSingleVerse?.text)"></button>
+              <button class="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-xs hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, null, currentSingleVerse?.text)">×</button>
             </div>
+            <button type="button" class="chip mr-1.5"
+                    :class="isFavorite(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse) ? '!border-amber-400 !text-amber-600 dark:!text-amber-300' : ''"
+                    @click="toggleFavorite(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, currentSingleVerse?.text)">
+              <i class="fa-star text-xs" :class="isFavorite(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse) ? 'fa-solid text-amber-500' : 'fa-regular'"></i>
+              Favorito
+            </button>
 
             <button class="chip" @click="copiar(`${currentSingleVerse?.pretty} ${currentSingleVerse?.text}`)">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1843,8 +1942,15 @@ function biblia() {
     startVerses: [],
     startPretty: '',
     
-    // Subrayados y estadísticas
+    // Subrayados, favoritos, notas y fechas de estudio (BD + localStorage)
+    isAuthenticated: @json(auth()->check() && (bool) auth()->user()?->hasVerifiedEmail()),
     highlights: {},      // {"libro-cap-vers": "color"}
+    favorites: {},       // {"libro-cap-vers": true}
+    studyDates: {},      // {"libro-cap-vers": ["YYYY-MM-DD", ...]}
+    notes: {},           // {"libro-cap-vers": "texto"}
+    activeDateVerseKey: null,
+    activeDateValue: new Date().toISOString().slice(0, 10),
+    activeNoteText: '',
     searchHistory: [],   // [{term: "palabra", count: 1}]
     
     // Estado de precarga offline
@@ -1946,6 +2052,9 @@ function biblia() {
     async init() {
       this.loadHighlights();
       this.loadSearchHistory();
+      if (this.isAuthenticated) {
+        await this.syncCloudVerses();
+      }
       await this.cargarLibros();
       await this.cargarInicio();
       this.parseHash();
@@ -2930,18 +3039,81 @@ function biblia() {
       }
     },
 
-    // Subrayado de versículos
+    // Subrayado, favoritos, notas y fechas de versículos
     loadHighlights() {
       const saved = localStorage.getItem('biblia-highlights');
       if (saved) {
         try {
-          this.highlights = JSON.parse(saved);
+          this.highlights = JSON.parse(saved) || {};
         } catch (err) {
           console.error(err);
         }
       }
+      const savedFavs = localStorage.getItem('biblia-favorites');
+      if (savedFavs) {
+        try { this.favorites = JSON.parse(savedFavs) || {}; } catch (_) {}
+      }
+      const savedDates = localStorage.getItem('biblia-study-dates');
+      if (savedDates) {
+        try { this.studyDates = JSON.parse(savedDates) || {}; } catch (_) {}
+      }
     },
-    setHighlight(libro, cap, vers, color) {
+    async syncCloudVerses() {
+      try {
+        const csrf = document.querySelector('meta[name=csrf-token]')?.content || '';
+        const res = await fetch('/biblia/api/user-verses/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+          body: JSON.stringify({ highlights: this.highlights })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const nextHighlights = {};
+        const nextFavorites = {};
+        const nextDates = {};
+        const nextNotes = {};
+        (data.verses || []).forEach(v => {
+          if (v.color) nextHighlights[v.key] = v.color;
+          if (v.is_favorite) nextFavorites[v.key] = true;
+          if (Array.isArray(v.study_dates) && v.study_dates.length) nextDates[v.key] = v.study_dates;
+          if (v.note) nextNotes[v.key] = v.note;
+        });
+        this.highlights = nextHighlights;
+        this.favorites = nextFavorites;
+        this.studyDates = nextDates;
+        this.notes = nextNotes;
+        localStorage.setItem('biblia-highlights', JSON.stringify(this.highlights));
+      } catch (e) {
+        console.warn('No se pudo sincronizar Biblia con la nube:', e);
+      }
+    },
+    async persistVerseToCloud(libro, cap, vers, verseText = null) {
+      if (!this.isAuthenticated || !libro || !cap || !vers) return;
+      const key = `${libro}-${cap}-${vers}`;
+      const bookName = this.libros.find(b => b.slug === libro)?.name || libro;
+      const resolvedText = verseText ?? (this.versiculos.find(x => Number(x.n) === Number(vers))?.t || null);
+      try {
+        const csrf = document.querySelector('meta[name=csrf-token]')?.content || '';
+        await fetch('/biblia/api/user-verses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+          body: JSON.stringify({
+            book: libro,
+            chapter: Number(cap),
+            verse: Number(vers),
+            pretty_ref: `${bookName} ${cap}:${vers}`,
+            verse_text: resolvedText,
+            color: this.highlights[key] || null,
+            is_favorite: Boolean(this.favorites[key]),
+            note: this.notes[key] || null,
+            study_dates: this.studyDates[key] || []
+          })
+        });
+      } catch (e) {
+        console.warn('Error guardando versículo en BD:', e);
+      }
+    },
+    setHighlight(libro, cap, vers, color, verseText = null) {
       if (!libro || !cap || !vers) return;
       const key = `${libro}-${cap}-${vers}`;
       if (color) {
@@ -2951,8 +3123,99 @@ function biblia() {
       }
       this.highlights = { ...this.highlights };
       localStorage.setItem('biblia-highlights', JSON.stringify(this.highlights));
-      
-      this.showNotification(color ? `Subrayado guardado` : `Subrayado eliminado`);
+      this.persistVerseToCloud(libro, cap, vers, verseText);
+
+      this.showNotification(
+        this.isAuthenticated
+          ? (color ? 'Subrayado guardado en tu cuenta' : 'Subrayado eliminado')
+          : (color ? 'Subrayado guardado (inicia sesión para sincronizar)' : 'Subrayado eliminado')
+      );
+    },
+    isFavorite(libro, cap, vers) {
+      return Boolean(this.favorites[`${libro}-${cap}-${vers}`]);
+    },
+    toggleFavorite(libro, cap, vers, verseText = null) {
+      if (!libro || !cap || !vers) return;
+      if (!this.isAuthenticated) {
+        this.showNotification('Inicia sesión o regístrate para guardar tus versículos favoritos', 'error');
+        return;
+      }
+      const key = `${libro}-${cap}-${vers}`;
+      if (this.favorites[key]) {
+        delete this.favorites[key];
+      } else {
+        this.favorites[key] = true;
+      }
+      this.favorites = { ...this.favorites };
+      localStorage.setItem('biblia-favorites', JSON.stringify(this.favorites));
+      this.persistVerseToCloud(libro, cap, vers, verseText);
+      this.showNotification(this.favorites[key] ? 'Añadido a tus favoritos ⭐' : 'Quitado de favoritos');
+    },
+    getStudyDates(libro, cap, vers) {
+      const list = this.studyDates[`${libro}-${cap}-${vers}`];
+      return Array.isArray(list) ? list : [];
+    },
+    openDateEditor(libro, cap, vers) {
+      if (!this.isAuthenticated) {
+        this.showNotification('Inicia sesión para guardar fechas de estudio en tu cuenta', 'error');
+        return;
+      }
+      const key = `${libro}-${cap}-${vers}`;
+      this.activeDateVerseKey = this.activeDateVerseKey === key ? null : key;
+      this.activeDateValue = new Date().toISOString().slice(0, 10);
+      this.activeNoteText = this.notes[key] || '';
+    },
+    addStudyDate(libro, cap, vers, verseText, dateStr) {
+      if (!this.isAuthenticated) {
+        this.showNotification('Inicia sesión para guardar fechas de estudio', 'error');
+        return;
+      }
+      if (!dateStr) return;
+      const key = `${libro}-${cap}-${vers}`;
+      const current = [...this.getStudyDates(libro, cap, vers)];
+      if (!current.includes(dateStr)) {
+        current.unshift(dateStr);
+        current.sort().reverse();
+      }
+      this.studyDates = { ...this.studyDates, [key]: current };
+      localStorage.setItem('biblia-study-dates', JSON.stringify(this.studyDates));
+      this.persistVerseToCloud(libro, cap, vers, verseText);
+      this.showNotification('Fecha de estudio guardada');
+    },
+    removeStudyDate(libro, cap, vers, dateStr, verseText = null) {
+      const key = `${libro}-${cap}-${vers}`;
+      const next = this.getStudyDates(libro, cap, vers).filter(d => d !== dateStr);
+      if (next.length) {
+        this.studyDates = { ...this.studyDates, [key]: next };
+      } else {
+        const copy = { ...this.studyDates };
+        delete copy[key];
+        this.studyDates = copy;
+      }
+      localStorage.setItem('biblia-study-dates', JSON.stringify(this.studyDates));
+      this.persistVerseToCloud(libro, cap, vers, verseText);
+      this.showNotification('Fecha eliminada');
+    },
+    saveVerseNote(libro, cap, vers, verseText, noteText) {
+      if (!this.isAuthenticated) return;
+      const key = `${libro}-${cap}-${vers}`;
+      const clean = (noteText || '').trim();
+      if (clean) {
+        this.notes = { ...this.notes, [key]: clean };
+      } else {
+        const copy = { ...this.notes };
+        delete copy[key];
+        this.notes = copy;
+      }
+      this.persistVerseToCloud(libro, cap, vers, verseText);
+      this.showNotification('Nota guardada');
+    },
+    formatDateChip(dateIso) {
+      if (!dateIso || !dateIso.includes('-')) return dateIso;
+      const [y, m, d] = dateIso.split('-');
+      const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+      const mi = parseInt(m, 10) - 1;
+      return `${parseInt(d, 10)} ${months[mi] || m} ${y}`;
     },
     
     // Formateador de versículos para subrayados
