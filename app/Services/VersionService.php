@@ -325,6 +325,18 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.3',
+                'date'    => '2026-12-12',
+                'title'   => 'Módulo Administrativo de Donaciones, Conciliación Bre-B y Mejoras Visuales del Sidebar',
+                'highlights' => [
+                    'Nuevo módulo Donaciones & Bre-B (/show-donations) en el dashboard con KPIs financieros, registro manual de ofrendas, conciliación de estado (Pendiente/Verificada/Descartada), búsqueda, filtros por canal y exportación a CSV.',
+                    'Monitor criptográfico Bre-B en solo lectura dentro del dashboard para supervisar el estado SHA-256 del QR oficial sin exponer ni permitir alterar la llave o firma desde la base de datos.',
+                    'Gestión editorial de la campaña pública /donate desde el panel (insignia, título, invitación, versículo, imagen promocional y activación opcional del formulario de reporte Bre-B y pasarela PayU).',
+                    'Nuevo formulario público en /donate para que los donantes reporten su comprobante Bre-B y petición de oración.',
+                    'Corrección del botón X del sidebar en escritorio (lógica @layer components en .btn) y aumento del tamaño de fuente del menú lateral (15px) y topbar para mayor legibilidad.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.2',
                 'date'    => '2026-12-12',
                 'title'   => 'Rediseño Completo del Dashboard Administrativo, Modularización CRUD y Permisos Granulares',

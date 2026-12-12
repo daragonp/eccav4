@@ -49,6 +49,16 @@
         $canViewNews = \App\Support\PanelAccess::can($panelUser, 'view-news');
         $canViewUsers = \App\Support\PanelAccess::can($panelUser, 'view-users');
         $canViewRoles = \App\Support\PanelAccess::can($panelUser, 'view-roles');
+        $canViewDonations = \App\Support\PanelAccess::can($panelUser, 'view-donations');
+
+        $pendingDonationsCount = 0;
+        try {
+            if ($canViewDonations && \Illuminate\Support\Facades\Schema::hasTable('donations')) {
+                $pendingDonationsCount = (int) \App\Models\Donation::where('status', 'pending')->count();
+            }
+        } catch (\Throwable) {
+            $pendingDonationsCount = 0;
+        }
 
         $panelVersionService = app(\App\Services\VersionService::class);
         $panelVersionStr = $panelVersionService->getVersion();
@@ -234,6 +244,20 @@
                             </div>
                             <span class="nav-text">Banner Carrusel</span>
                         </a>
+
+                        @if($canViewDonations)
+                        <a href="{{ route('admin.donations.index') }}" class="nav-item group {{ request()->is('show-donations*') || request()->is('donations*') ? 'active' : '' }}" title="Gestión de Donaciones y Bre-B">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <span class="nav-text">Donaciones &amp; Bre-B</span>
+                            @if($pendingDonationsCount > 0)
+                                <span class="sidebar-full ml-auto inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950" title="Pendientes por conciliar">
+                                    {{ $pendingDonationsCount }}
+                                </span>
+                            @endif
+                        </a>
+                        @endif
                     </div>
                 </div>
 
@@ -440,6 +464,12 @@
                                 <i class="fa-solid fa-images w-4 text-center text-purple-600 dark:text-purple-400"></i>
                                 <span>Slide del Carrusel</span>
                             </a>
+                            @if($canViewDonations)
+                            <a href="{{ route('admin.donations.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-hand-holding-heart w-4 text-center text-amber-600 dark:text-amber-400"></i>
+                                <span>Donaciones &amp; Bre-B</span>
+                            </a>
+                            @endif
                         </div>
                     </div>
 
@@ -647,7 +677,8 @@
                         ['url' => url('show-quote'), 'icon' => 'fa-book-bible', 'label' => 'Palabra de Vida', 'section' => 'Contenidos', 'kw' => 'versiculo diario palabra de vida biblia', 'allow' => $canViewVerses],
                         ['url' => url('show-news'), 'icon' => 'fa-newspaper', 'label' => 'Mensaje de la Semana', 'section' => 'Contenidos', 'kw' => 'noticias boletin mensaje semanal', 'allow' => $canViewNews],
                         ['url' => url('show-looks'), 'icon' => 'fa-earth-africa', 'label' => 'Mirada Afro', 'section' => 'Contenidos', 'kw' => 'mirada afro opinion articulos', 'allow' => $canViewNews],
-                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners donaciones', 'allow' => true],
+                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners', 'allow' => true],
+                        ['url' => route('admin.donations.index'), 'icon' => 'fa-hand-holding-heart', 'label' => 'Donaciones & Bre-B', 'section' => 'Contenidos', 'kw' => 'donaciones breb qr payu ofrendas comprobantes', 'allow' => $canViewDonations],
                         ['url' => url('show-users'), 'icon' => 'fa-users', 'label' => 'Usuarios', 'section' => 'Sistema', 'kw' => 'usuarios cuentas miembros', 'allow' => $canViewUsers],
                         ['url' => url('show-roles'), 'icon' => 'fa-user-shield', 'label' => 'Roles & Permisos', 'section' => 'Sistema', 'kw' => 'roles permisos', 'allow' => $canViewRoles],
                         ['url' => url('show-api-clients'), 'icon' => 'fa-key', 'label' => 'Claves de API', 'section' => 'Sistema', 'kw' => 'api keys tokens clientes', 'allow' => true],

@@ -38,6 +38,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'activate-schedules',
             'deactivate-schedules',
             'edit-schedules',
+            'view-donations',
+            'manage-donations',
         ];
 
         // Verificar y crear permisos

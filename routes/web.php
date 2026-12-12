@@ -11,6 +11,7 @@ use App\Http\Controllers\RutasController;
 use App\Http\Controllers\VerseController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\DonateController;
+use App\Http\Controllers\AdminDonationController;
 use App\Http\Controllers\PodcastController;
 use App\Http\Controllers\WorshipController;
 use App\Http\Controllers\LibraryController;
@@ -198,6 +199,26 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
     Route::post('/toggle-api-client/{id}', [ApiClientController::class, 'toggle']);
     Route::delete('/delete-api-client/{id}', [ApiClientController::class, 'destroy']);
     Route::get('/api-stats', [ApiClientController::class, 'stats']);
+
+    //Rutas para administrador: Donaciones y campaña Bre-B
+    Route::get('/show-donations', [AdminDonationController::class, 'index'])
+        ->middleware('panel.can:view-donations')
+        ->name('admin.donations.index');
+    Route::get('/donations/export', [AdminDonationController::class, 'exportCsv'])
+        ->middleware('panel.can:view-donations')
+        ->name('admin.donations.export');
+    Route::post('/donations/manual', [AdminDonationController::class, 'store'])
+        ->middleware('panel.can:manage-donations')
+        ->name('admin.donations.store');
+    Route::post('/donations/{id}/status', [AdminDonationController::class, 'updateStatus'])
+        ->middleware('panel.can:manage-donations')
+        ->name('admin.donations.status');
+    Route::delete('/donations/{id}', [AdminDonationController::class, 'destroy'])
+        ->middleware('panel.can:manage-donations')
+        ->name('admin.donations.destroy');
+    Route::post('/donations/campaign', [AdminDonationController::class, 'updateCampaign'])
+        ->middleware('panel.can:manage-donations')
+        ->name('admin.donations.campaign');
 });
 
 Route::post('/api/privacy-acceptance', [PrivacyController::class, 'recordAcceptance'])->middleware('throttle:20,1')->name('privacy.acceptance');
@@ -234,6 +255,9 @@ Route::get('/bischool-home', [BischoolController::class, 'history']);
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::redirect('/donaciones', '/donate', 301);
 Route::post('/adddonor', [DonateController::class, 'create'])->middleware('throttle:20,1');
+Route::post('/donate/report-breb', [DonateController::class, 'reportBreb'])
+    ->middleware('throttle:10,1')
+    ->name('donate.report_breb');
 
 
 Route::get('/', [HomeContentController::class, 'index'])->name('home');

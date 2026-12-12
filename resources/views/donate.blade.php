@@ -23,10 +23,19 @@
 
 @section('content')
 @php
-  $brebKey    = $brebQr['key'] ?? '@EMANCIPACION';
-  $brebHolder = $brebQr['holder'] ?? 'Emancipación Comunidad Cristiana Afro';
-  $qrVerified = !empty($brebQr['verified']) && !empty($brebQr['data_uri']);
-  $qrTampered = !empty($brebQr['tampered']);
+  $brebKey         = $brebQr['key'] ?? '@EMANCIPACION';
+  $brebHolder      = $brebQr['holder'] ?? 'Emancipación Comunidad Cristiana Afro';
+  $qrVerified      = !empty($brebQr['verified']) && !empty($brebQr['data_uri']);
+  $qrTampered      = !empty($brebQr['tampered']);
+
+  $heroBadge       = $campaign->hero_badge ?: 'Dona para compartir';
+  $heroTitle       = $campaign->hero_title ?: 'Intercede, comparte y dona por el Ministerio Emancipación';
+  $heroDescription = $campaign->hero_description ?: 'Cada aporte voluntario es una semilla que se multiplica en transmisión de culto dominical, palabra diaria de vida, estudio bíblico gratuito y acompañamiento espiritual para nuestra comunidad y oyentes alrededor del mundo.';
+  $verseText       = $campaign->verse_text ?: '“9 Honra a Jehová con tus bienes, y con las primicias de todos tus frutos; 10 y serán llenos tus graneros con abundancia, y tus lagares rebosarán de mosto.”';
+  $verseReference  = $campaign->verse_reference ?: 'Proverbios 3:9-10 • RVR1960';
+  $campaignImage   = asset(ltrim((string) ($campaign->campaign_image ?: 'images/donate/bre-b-emancipacion.jpg'), '/'));
+  $showReportForm  = (bool) ($campaign->show_report_form ?? true);
+  $showPayuForm    = (bool) ($campaign->show_payu_form ?? false) && !empty($payuReady);
 @endphp
 
 <div class="max-w-5xl mx-auto space-y-8"
@@ -69,32 +78,32 @@
         <div class="lg:col-span-6 space-y-5">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
             <i class="fa-solid fa-heart text-amber-300"></i>
-            Dona para compartir
+            {{ $heroBadge }}
           </span>
 
           <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
-            Intercede, comparte y dona por el Ministerio Emancipación
+            {{ $heroTitle }}
           </h2>
 
           <p class="text-sm sm:text-base text-emerald-100/95 leading-relaxed">
-            Cada aporte voluntario es una semilla que se multiplica en transmisión de culto dominical, palabra diaria de vida, estudio bíblico gratuito y acompañamiento espiritual para nuestra comunidad y oyentes alrededor del mundo.
+            {{ $heroDescription }}
           </p>
 
           <blockquote class="rounded-2xl bg-black/25 border-l-4 border-amber-400 p-4 text-sm text-amber-100/95 italic">
-            “9 Honra a Jehová con tus bienes, y con las primicias de todos tus frutos; 10 y serán llenos tus graneros con abundancia, y tus lagares rebosarán de mosto.”
+            {{ $verseText }}
             <footer class="mt-2 not-italic font-bold text-amber-300 text-xs uppercase tracking-wider">
-              Proverbios 3:9-10 • RVR1960
+              {{ $verseReference }}
             </footer>
           </blockquote>
         </div>
 
         {{-- Imagen adjunta Bre-B --}}
         <div class="lg:col-span-6">
-          <a href="{{ asset('images/donate/bre-b-emancipacion.jpg') }}"
+          <a href="{{ $campaignImage }}"
              data-lightbox="donate-breb"
              data-title="Dona a Llave Bre-B {{ $brebKey }} — Ministerio Emancipación"
              class="block group relative rounded-2xl overflow-hidden shadow-2xl ring-2 ring-amber-400/50 hover:ring-amber-300 transition-all duration-300 bg-amber-400/10">
-            <img src="{{ asset('images/donate/bre-b-emancipacion.jpg') }}"
+            <img src="{{ $campaignImage }}"
                  alt="Dona a Llave Bre-B {{ $brebKey }} — Intercede, comparte y dona por el Ministerio Emancipación"
                  class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                  loading="eager"
@@ -228,6 +237,164 @@
       </p>
     </div>
   </section>
+
+  @if ($showReportForm)
+  {{-- Reportar transferencia Bre-B y petición de oración --}}
+  <section id="reportar-breb" class="rounded-3xl bg-white dark:bg-gray-800/95 border border-gray-200 dark:border-gray-700 shadow-lg p-6 sm:p-8 space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 dark:border-gray-700 pb-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <i class="fa-solid fa-receipt"></i>
+          Confirmación voluntaria
+        </span>
+        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-0.5">
+          ¿Ya realizaste tu aporte por Bre-B?
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
+          Registra tu comprobante o déjanos tu petición de oración para acompañarte y conciliar tu aporte.
+        </p>
+      </div>
+    </div>
+
+    @if (session('breb_reported'))
+      @php $reported = session('breb_reported'); @endphp
+      <div class="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 p-4 text-sm text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-lg mt-0.5 shrink-0"></i>
+        <div>
+          <div class="font-bold">¡Gracias, {{ $reported['name'] }}! Hemos registrado tu reporte de donación.</div>
+          <p class="text-xs mt-1 text-emerald-800 dark:text-emerald-300">
+            Referencia asignada: <strong class="font-mono">{{ $reported['reference'] }}</strong> &bull; Monto reportado: <strong>${{ $reported['amount'] }} COP</strong>. Nuestro equipo verificará la transferencia en el extracto Bre-B y estará orando por ti.
+          </p>
+        </div>
+      </div>
+    @endif
+
+    @if ($errors->any())
+      <div class="rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-4 text-sm text-rose-800 dark:text-rose-200">
+        <ul class="list-disc list-inside space-y-1">
+          @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
+
+    <form action="{{ route('donate.report_breb') }}" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      @csrf
+      <div>
+        <label for="breb_donor_name" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">
+          Nombre o Familia <span class="text-rose-500">*</span>
+        </label>
+        <input id="breb_donor_name" name="name" type="text" maxlength="64" required value="{{ old('name') }}"
+               placeholder="Ej. Familia Gómez / Iglesia local"
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500">
+      </div>
+
+      <div>
+        <label for="breb_donor_amount" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">
+          Monto transferido (COP) <span class="text-rose-500">*</span>
+        </label>
+        <input id="breb_donor_amount" name="amount" type="number" min="1000" step="500" required value="{{ old('amount') }}"
+               placeholder="Ej. 50000"
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500">
+      </div>
+
+      <div>
+        <label for="breb_receipt_code" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">
+          Número de comprobante / aprobación (opcional)
+        </label>
+        <input id="breb_receipt_code" name="receipt_code" type="text" maxlength="64" value="{{ old('receipt_code') }}"
+               placeholder="Ej. 00481920 o últimos dígitos"
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="breb_donor_email" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">
+            Correo (opcional)
+          </label>
+          <input id="breb_donor_email" name="email" type="email" maxlength="64" value="{{ old('email') }}"
+                 placeholder="tucorreo@ejemplo.com"
+                 class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="breb_donor_phone" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">
+            Teléfono (opcional)
+          </label>
+          <input id="breb_donor_phone" name="phone" type="text" maxlength="20" value="{{ old('phone') }}"
+                 placeholder="+57 300 000 0000"
+                 class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500">
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <label for="breb_donor_message" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">
+          Motivo de oración o nota (opcional)
+        </label>
+        <textarea id="breb_donor_message" name="message" rows="2" maxlength="500"
+                  placeholder="Cuéntanos por qué podemos orar contigo..."
+                  class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500">{{ old('message') }}</textarea>
+      </div>
+
+      <div class="md:col-span-2 flex justify-end">
+        <button type="submit"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Registrar comprobante y oración</span>
+        </button>
+      </div>
+    </form>
+  </section>
+  @endif
+
+  @if ($showPayuForm)
+  {{-- Pasarela alternativa PayU (habilitable desde el dashboard) --}}
+  <section class="rounded-3xl bg-white dark:bg-gray-800/95 border border-gray-200 dark:border-gray-700 shadow-lg p-6 sm:p-8 space-y-4">
+    <div>
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+        <i class="fa-solid fa-credit-card"></i>
+        Pasarela en línea
+      </span>
+      <h3 class="text-xl font-black text-gray-900 dark:text-white mt-0.5">Donar con tarjeta o PSE vía PayU</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $description }}</p>
+    </div>
+
+    <form action="{{ url('adddonor') }}" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      @csrf
+      <div>
+        <label for="payu_name" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Nombre completo *</label>
+        <input id="payu_name" name="name" type="text" maxlength="64" required
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
+      </div>
+      <div>
+        <label for="payu_donate" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Monto (COP) *</label>
+        <input id="payu_donate" name="donate" type="number" min="100" required
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
+      </div>
+      <div>
+        <label for="payu_email" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Correo electrónico *</label>
+        <input id="payu_email" name="email" type="email" maxlength="64" required
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
+      </div>
+      <div>
+        <label for="payu_phone" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Teléfono</label>
+        <input id="payu_phone" name="phone" type="text" maxlength="20"
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
+      </div>
+      <div class="md:col-span-2">
+        <label for="payu_message" class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Mensaje / oración</label>
+        <input id="payu_message" name="message" type="text" maxlength="500"
+               class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
+      </div>
+      <div class="md:col-span-2 flex justify-end">
+        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-lock"></i>
+          <span>Continuar a PayU</span>
+        </button>
+      </div>
+    </form>
+  </section>
+  @endif
 
 </div>
 

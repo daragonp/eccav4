@@ -28,7 +28,7 @@ class AdminController extends Controller
      */
     public function index()
     {
-        $cacheKey = 'dashboard:stats.v2:' . Auth::id();
+        $cacheKey = 'dashboard:stats.v3:' . Auth::id();
 
         // Cacheamos estadísticas globales y listados recientes
         $dashboardData = Cache::remember($cacheKey, now()->addMinutes(3), function () {
@@ -41,17 +41,26 @@ class AdminController extends Controller
                     ->get(['id', 'title', 'type', 'category_id', 'published', 'published_at'])
                 : collect();
 
+            $donationsPending = Schema::hasTable('donations')
+                ? \App\Models\Donation::where('status', 'pending')->count()
+                : 0;
+            $donationsVerifiedTotal = Schema::hasTable('donations')
+                ? (int) \App\Models\Donation::where('status', 'verified')->sum('amount')
+                : 0;
+
             return [
                 'stats' => [
-                    'users'             => User::count(),
-                    'verses'            => Verse::count(),
-                    'schedules'         => Schedule::count(),
-                    'banners'           => Banner::count(),
-                    'news'              => News::count(),
-                    'worships'          => Worship::count(),
-                    'podcasts'          => \App\Models\Podcast::count(),
-                    'library'           => $libraryTotal,
-                    'library_published' => $libraryPublished,
+                    'users'                    => User::count(),
+                    'verses'                   => Verse::count(),
+                    'schedules'                => Schedule::count(),
+                    'banners'                  => Banner::count(),
+                    'news'                     => News::count(),
+                    'worships'                 => Worship::count(),
+                    'podcasts'                 => \App\Models\Podcast::count(),
+                    'library'                  => $libraryTotal,
+                    'library_published'        => $libraryPublished,
+                    'donations_pending'        => $donationsPending,
+                    'donations_verified_total' => $donationsVerifiedTotal,
                 ],
                 'smartMetrics' => [
                     'worships_pending_ai'   => Worship::where('ai_processed', false)->count(),

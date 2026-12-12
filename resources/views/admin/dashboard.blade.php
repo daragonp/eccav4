@@ -173,7 +173,7 @@
             <span class="text-xs text-slate-400">Publicación directa de contenido</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {{-- Crear Versículo --}}
             <a href="{{ url('show-quote') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-green-50 dark:bg-slate-700/40 dark:hover:bg-green-950/30 border border-slate-200/70 hover:border-green-300 dark:border-slate-700 dark:hover:border-green-800 transition-all">
                 <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
@@ -219,7 +219,7 @@
             </a>
 
             {{-- Configurar Festivos / Parrilla --}}
-            <a href="{{ url('holiday-schedule') }}" class="col-span-2 sm:col-span-1 group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-purple-50 dark:bg-slate-700/40 dark:hover:bg-purple-950/30 border border-slate-200/70 hover:border-purple-300 dark:border-slate-700 dark:hover:border-purple-800 transition-all">
+            <a href="{{ url('holiday-schedule') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-purple-50 dark:bg-slate-700/40 dark:hover:bg-purple-950/30 border border-slate-200/70 hover:border-purple-300 dark:border-slate-700 dark:hover:border-purple-800 transition-all">
                 <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                     <i class="fas fa-calendar-days"></i>
                 </div>
@@ -228,6 +228,21 @@
                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Override de parrilla</div>
                 </div>
             </a>
+
+            {{-- Donaciones y Bre-B --}}
+            @if(\App\Support\PanelAccess::can(auth()->user(), 'view-donations'))
+            <a href="{{ route('admin.donations.index') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-amber-50 dark:bg-slate-700/40 dark:hover:bg-amber-950/30 border border-slate-200/70 hover:border-amber-300 dark:border-slate-700 dark:hover:border-amber-800 transition-all">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 truncate">Donaciones Bre-B</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {{ ($stats['donations_pending'] ?? 0) > 0 ? ($stats['donations_pending'] . ' por conciliar') : 'Historial y QR SHA-256' }}
+                    </div>
+                </div>
+            </a>
+            @endif
         </div>
     </div>
 
@@ -402,9 +417,9 @@
                 </span>
             @endif
             @if(!empty($integrations['breb']))
-                <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-medium">
+                <a href="{{ route('admin.donations.index') }}" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-medium hover:brightness-95 transition">
                     <i class="fas fa-shield-halved"></i> Bre-B SHA-256
-                </span>
+                </a>
             @endif
             <a href="{{ url('settings') }}" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600 font-medium transition">
                 <i class="fas fa-gear"></i> Diagnóstico
