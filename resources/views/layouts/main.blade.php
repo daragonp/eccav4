@@ -168,23 +168,23 @@
 <script src="https://kit.fontawesome.com/71f1c28685.js" crossorigin="anonymous"></script>
 </head>
 
-<body class="font-sans antialiased bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+<body class="min-h-svh flex flex-col font-sans antialiased bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
   
-  {{-- Componente Alpine de Privacidad con inicialización segura --}}
-  <div x-data="privacyNoticeApp()" style="display: contents;">
+  {{-- Componente Alpine de Privacidad con inicialización segura y sticky footer flex --}}
+  <div x-data="privacyNoticeApp()" class="flex-1 flex flex-col min-h-svh w-full">
     
     {{-- Header/Menu --}}
     @include('layouts.menu')
 
     {{-- Cabecera de página opcional --}}
     @hasSection('page-hero')
-      <div class="page-container page-hero">
+      <div class="w-full page-container page-hero shrink-0">
         @yield('page-hero')
       </div>
     @endif
 
-    {{-- Contenido principal --}}
-    <main class="page-container py-6 sm:py-10">
+    {{-- Contenido principal (flex-1 mantiene el footer anclado abajo en páginas cortas) --}}
+    <main class="page-container flex-1 w-full py-6 sm:py-10">
       @yield('content')
     </main>
 

@@ -1,91 +1,140 @@
 @extends('layouts.main')
 
-@section('title', 'Palabra de vida')
+@section('title', 'Palabra de vida · Historial')
+@section('meta_description', 'Archivo histórico de Palabras de Vida diarias de E.C.C.A: imágenes, textos bíblicos, audios y descargas en PDF organizadas por fecha.')
 
 @push('head')
-  {{-- (Opcional) Estilos específicos de esta página --}}
   <style>[x-cloak]{display:none!important}</style>
 @endpush
 
-@section('content')
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <input
-        type="date"
-        id="datePicker"
-        max="{{ date('Y-m-d') }}"
-        class="w-full sm:w-auto rounded-md border border-gray-300 bg-white text-gray-900
-               focus:ring-[var(--green-light)] focus:border-[var(--green-light)]
-               dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-      />
-      <h2 class="text-xl font-semibold text-[var(--green-dark)] dark:text-[var(--green-light)]">Historial</h2>
+@section('page-hero')
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+        <i class="fa-solid fa-book-bible text-emerald-600 dark:text-emerald-400"></i>
+        <span>Devocional Diario • Archivo</span>
+      </div>
+      <h1 class="page-title">Palabras de vida</h1>
+      <div class="hr-brand"></div>
+      <p class="page-subtle text-base max-w-2xl">
+        Explora reflexiones anteriores por mes o salta directamente a una fecha específica.
+      </p>
     </div>
 
-    @foreach ($verses as $month => $group)
-      <div class="text-start">
-        <span class="inline-block bg-[var(--green-dark)] text-white px-4 py-1 rounded-full text-base font-extrabold
-                     border-2 border-[var(--green-light)] shadow-md">
-          {{ $month }}
-        </span>
+    <div class="rounded-2xl bg-slate-50 dark:bg-gray-800/90 border border-slate-200 dark:border-gray-700 p-3 sm:p-4 flex items-center gap-3 shrink-0 shadow-2xs">
+      <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+        <i class="fa-regular fa-calendar-days"></i>
       </div>
+      <div>
+        <label for="datePicker" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Ir a una fecha
+        </label>
+        <input
+          type="date"
+          id="datePicker"
+          max="{{ date('Y-m-d') }}"
+          class="mt-0.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 px-2.5 py-1
+                 focus:ring-[var(--green-light)] focus:border-[var(--green-light)]
+                 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+        />
+      </div>
+    </div>
+  </div>
+@endsection
 
-      <div class="overflow-x-auto rounded-lg ring-1 ring-gray-200 dark:ring-gray-800">
-        <table class="w-full min-w-[640px] text-sm text-center">
-          <thead class="bg-[var(--green-dark)] text-white dark:bg-gray-800">
-            <tr>
-              <th class="px-3 py-2 font-semibold">Fecha</th>
-              <th class="px-3 py-2 font-semibold">Imagen</th>
-              <th class="px-3 py-2 font-semibold">Documento</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-gray-900">
-            @foreach ($group as $verse)
-              <tr class="hover:bg-black/5 dark:hover:bg-white/5">
-                <td class="px-3 py-2 whitespace-nowrap">
-                  {{ \Carbon\Carbon::parse($verse->date)->format('d/m/Y') }}
-                </td>
-                <td class="px-3 py-2">
-                  {{-- LIGHTBOX (desactivar Turbo en estos enlaces) --}}
-                  <a href="{{ asset('images/bible/' . $verse->image) }}"
-                     data-turbo="false"
-                     data-lightbox="verses"
-                     data-title="Derechos Reservados E.C.C.A. — {{ \Carbon\Carbon::parse($verse->date)->format('d/m/Y') }}">
-                    <img src="{{ asset('images/bible/' . $verse->image) }}"
-                         alt="Imagen"
-                         class="w-20 h-auto rounded-md shadow">
-                  </a>
-                </td>
-                <td class="px-3 py-2">
+@section('content')
+  <div class="space-y-8">
+    @forelse ($verses as $month => $group)
+      <section class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-gray-700/80 pb-2.5">
+          <span class="inline-flex items-center gap-2 bg-[#2a3d1f] dark:bg-emerald-900 text-white px-4 py-1.5 rounded-full text-sm font-extrabold border border-[#8aa446]/60 shadow-xs">
+            <i class="fa-regular fa-calendar text-amber-300"></i>
+            <span>{{ $month }}</span>
+          </span>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            {{ $group->count() }} {{ $group->count() === 1 ? 'publicación' : 'publicaciones' }}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          @foreach ($group as $verse)
+            @php
+              $vDate = \Carbon\Carbon::parse($verse->date);
+              $vIso = $vDate->format('Y-m-d');
+              $vText = trim(preg_replace('/\s+/', ' ', strip_tags((string) ($verse->text ?? ''))));
+            @endphp
+            <article class="rounded-2xl bg-white dark:bg-gray-800/90 border border-slate-200/85 dark:border-gray-700/80 shadow-xs hover:shadow-md transition overflow-hidden flex flex-col">
+              <div class="flex gap-4 p-4 items-start flex-1">
+                <a href="{{ asset('images/bible/' . $verse->image) }}"
+                   data-turbo="false"
+                   data-lightbox="verses"
+                   data-title="Derechos Reservados E.C.C.A. — {{ $vDate->format('d/m/Y') }}"
+                   class="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 dark:bg-gray-900 border border-slate-200 dark:border-gray-700 shrink-0 group">
+                  <img src="{{ asset('images/bible/' . $verse->image) }}"
+                       alt="Palabra de Vida {{ $vDate->format('d/m/Y') }}"
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                       loading="lazy" decoding="async">
+                </a>
+
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                      {{ $vDate->format('d/m/Y') }}
+                    </span>
+                    @if ($verse->audio)
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                        <i class="fa-solid fa-headphones"></i> Audio
+                      </span>
+                    @endif
+                  </div>
+
+                  @if ($verse->reference)
+                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                      {{ $verse->reference }}
+                    </h3>
+                  @endif
+
+                  @if ($vText !== '')
+                    <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                      {{ $vText }}
+                    </p>
+                  @else
+                    <p class="text-xs text-slate-400 italic">Imagen y documento del día disponibles.</p>
+                  @endif
+                </div>
+              </div>
+
+              <div class="px-4 py-3 bg-slate-50/90 dark:bg-gray-900/60 border-t border-slate-100 dark:border-gray-700/70 flex flex-wrap items-center justify-between gap-2">
+                <a href="{{ url('/single-feed/' . $vIso) }}"
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2a3d1f] dark:text-[#8aa446] hover:underline">
+                  <span>Ver reflexión</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+
+                <div class="flex items-center gap-2">
                   @if ($verse->video)
                     <button type="button"
-                      class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm
-                             border-black/20 hover:bg-black/5 transition
-                             focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-light)]
-                             focus-visible:ring-offset-2 focus-visible:ring-offset-white
-                             dark:border-white/20 dark:hover:bg-white/10
-                             dark:focus-visible:ring-offset-gray-900"
-                      title="Ver PDF"
+                      class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+                      title="Vista previa del PDF"
                       onclick="window.dispatchEvent(new CustomEvent('open-pdf', { detail: '{{ asset('documents/quote/' . $verse->video) }}' }))">
-                      <i class="fa-solid fa-file-pdf"></i>
-                      <strong>Ver PDF</strong>
+                      <i class="fa-solid fa-file-pdf text-rose-600 dark:text-rose-400"></i>
+                      <span>PDF</span>
                     </button>
                   @else
-                    <p class="text-gray-500 dark:text-gray-400">Pendiente de documento</p>
+                    <span class="text-[11px] text-slate-400">Sin PDF</span>
                   @endif
-                </td>
-              </tr>
-            @endforeach
-          </tbody>
-          <tfoot class="bg-[var(--green-dark)] text-white dark:bg-gray-800">
-            <tr>
-              <th class="px-3 py-2 font-semibold">Fecha</th>
-              <th class="px-3 py-2 font-semibold">Imagen</th>
-              <th class="px-3 py-2 font-semibold">Documento</th>
-            </tr>
-          </tfoot>
-        </table>
+                </div>
+              </div>
+            </article>
+          @endforeach
+        </div>
+      </section>
+    @empty
+      <div class="rounded-3xl bg-white dark:bg-gray-800/90 border border-slate-200 dark:border-gray-700 p-10 text-center space-y-2">
+        <i class="fa-solid fa-book-bible text-3xl text-slate-400"></i>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Aún no hay publicaciones registradas en el historial.</p>
       </div>
-    @endforeach
+    @endforelse
   </div>
 @endsection
 
@@ -133,15 +182,13 @@
 @push('scripts')
 <script data-turbo-eval="true">
 (function(){
-  // availableDates viene del servidor en formato 'YYYY-MM-DD'
   const AVAILABLE = new Set(@json($availableDates ?? []));
 
   function bindDatepicker() {
     const datePicker = document.getElementById('datePicker');
-    if (!datePicker || datePicker.dataset.bound === '1') return; // evita doble binding con Turbo
+    if (!datePicker || datePicker.dataset.bound === '1') return;
     datePicker.dataset.bound = '1';
 
-    // Max hoy (formato local sin zona horaria)
     const today = new Date();
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -150,7 +197,6 @@
     datePicker.setAttribute('max', todayStr);
 
     datePicker.addEventListener('change', function () {
-      // Usa el valor tal cual del input (YYYY-MM-DD) — sin toISOString()
       const selectedDate = this.value;
       if (!selectedDate) return;
 
@@ -163,8 +209,6 @@
             confirmButtonColor: '#2a3d1f',
             confirmButtonText: 'Entendido'
           });
-        } else {
-          alert('No puedes seleccionar una fecha futura.');
         }
         this.value = '';
         return;
@@ -172,7 +216,6 @@
 
       if (AVAILABLE.has(selectedDate)) {
         const url = '/single-feed/' + selectedDate;
-        // Navega en la misma pestaña (Turbo si está disponible)
         if (window.Turbo && typeof window.Turbo.visit === 'function') {
           window.Turbo.visit(url);
         } else {
@@ -187,15 +230,12 @@
             confirmButtonColor: '#2a3d1f',
             confirmButtonText: 'Aceptar'
           });
-        } else {
-          alert('No hay registro disponible para esa fecha.');
         }
         this.value = '';
       }
     });
   }
 
-  // Soporta primer load y navegaciones Turbo
   document.addEventListener('DOMContentLoaded', bindDatepicker);
   document.addEventListener('turbo:load', bindDatepicker);
 })();

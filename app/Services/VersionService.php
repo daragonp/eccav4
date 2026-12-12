@@ -325,6 +325,16 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.5',
+                'date'    => '2026-12-12',
+                'title'   => 'Sticky Footer Global y Rediseño Integral de Páginas Públicas e Institucionales',
+                'highlights' => [
+                    'Implementación de sticky footer moderno (min-h-svh flex flex-col + flex-1 en main) en layouts/main.blade.php y footer.blade.php para que el pie de página permanezca siempre anclado al fondo incluso en páginas con poco contenido.',
+                    'Rediseño moderno con tarjetas numeradas, modo oscuro nativo y navegación cruzada (partials/institutional-nav) en /mision, /objetivos, /declaracion, /meta, /mensajero, /herencia, /rights, /pqr y /ojos.',
+                    'Renovación visual del archivo /worship-home (tarjetas mensuales con cita bíblica, resumen, enlace directo a reflexión y selector de fecha) y migración de vistas heredadas (/lumbrera, /history, /newsweek, /opinion, /bischool-home y /search) desde Bootstrap antiguo a Tailwind CSS moderno con rutas de archivos corregidas.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.4',
                 'date'    => '2026-12-12',
                 'title'   => 'Slide Editorial para Palabra de Vida del Día y Optimización de Ancho en el Home',

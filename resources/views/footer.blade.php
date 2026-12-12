@@ -1,4 +1,4 @@
-<footer class="relative overflow-hidden bg-linear-to-b from-[#1f3016] via-[#172410] to-[#0f170a] text-white dark:from-gray-900 dark:via-gray-950 dark:to-black border-t border-white/10 text-left">
+<footer class="mt-auto shrink-0 relative overflow-hidden bg-linear-to-b from-[#1f3016] via-[#172410] to-[#0f170a] text-white dark:from-gray-900 dark:via-gray-950 dark:to-black border-t border-white/10 text-left">
   {{-- Línea decorativa superior --}}
   <div class="h-1 w-full bg-linear-to-r from-[#2a3d1f] via-amber-400 to-[#8aa446]"></div>
 
