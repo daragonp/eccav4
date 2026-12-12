@@ -38,14 +38,18 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', @json($googleTagId), { send_page_view: false });
-    document.addEventListener('turbo:load', function () {
-      gtag('event', 'page_view', {
-        page_title: document.title,
-        page_location: window.location.href,
-        page_path: window.location.pathname
+    gtag('config', @json($googleTagId));
+    (function(){
+      var initial = true;
+      document.addEventListener('turbo:load', function () {
+        if (initial) { initial = false; return; }
+        gtag('event', 'page_view', {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname
+        });
       });
-    });
+    })();
   </script>
 @endif
 
