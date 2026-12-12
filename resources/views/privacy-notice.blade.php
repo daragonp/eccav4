@@ -107,9 +107,9 @@
           Para ejercer cualquiera de estos derechos, contáctenos a:
         </p>
         <ul style="list-style: none; padding: 0;">
-          <li>📧 <strong>Correo:</strong> <a href="mailto:info@ecca.com">info@ecca.com</a></li>
-          <li>📞 <strong>Teléfono:</strong> +57 (1) XXXX-XXXX</li>
-          <li>📍 <strong>Dirección:</strong> Bogotá D.C., Colombia</li>
+          <li><i class="fa-solid fa-envelope"></i> <strong>Correo:</strong> <a href="mailto:radio@emancipacioncristianaafro.org">radio@emancipacioncristianaafro.org</a></li>
+          <li><i class="fa-solid fa-comments"></i> <strong>Atención en línea:</strong> <a href="{{ url('pqr') }}">Canal PQR Tez Brillante</a></li>
+          <li><i class="fa-solid fa-location-dot"></i> <strong>Ubicación:</strong> Bogotá D.C., Colombia</li>
         </ul>
       </section>
 
