@@ -8,6 +8,45 @@
 @section('og_image', $resource->cover_url)
 @endif
 
+@push('schema')
+@php
+  $libDesc  = \Illuminate\Support\Str::limit(trim(strip_tags((string) ($resource->description ?: $resource->title))), 240);
+  $libDate  = optional($resource->published_at ?: $resource->created_at)->toIso8601String();
+  $libThumb = $resource->cover_url ?: asset('images/logo/logo-og.png');
+
+  $libSchema = [
+    '@context'    => 'https://schema.org',
+    'name'        => $resource->title,
+    'description' => $libDesc,
+    'url'         => route('library.show', $resource->slug),
+    'image'       => $libThumb,
+  ];
+
+  if ($resource->type === 'video' && ($resource->embed_url || (!$resource->is_external && $resource->file_url))) {
+      $libSchema['@type']        = 'VideoObject';
+      $libSchema['thumbnailUrl'] = [$libThumb];
+      $libSchema['uploadDate']   = $libDate;
+      if ($resource->embed_url) {
+          $libSchema['embedUrl'] = $resource->embed_url;
+      } else {
+          $libSchema['contentUrl'] = $resource->file_url;
+      }
+  } elseif ($resource->type === 'audio' && $resource->media_src) {
+      $libSchema['@type']          = 'AudioObject';
+      $libSchema['contentUrl']     = $resource->media_src;
+      $libSchema['encodingFormat'] = $resource->media_mime ?: 'audio/mpeg';
+      $libSchema['uploadDate']     = $libDate;
+  } else {
+      $libSchema['@type']         = $resource->type === 'libro' ? 'Book' : 'CreativeWork';
+      $libSchema['datePublished'] = $libDate;
+      if ($resource->author) {
+          $libSchema['author'] = ['@type' => 'Person', 'name' => $resource->author];
+      }
+  }
+@endphp
+<script type="application/ld+json">{!! json_encode($libSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
+@endpush
+
 @section('content')
 <div class="max-w-5xl mx-auto">
     {{-- Migas de pan --}}

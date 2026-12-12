@@ -7,6 +7,32 @@
 @section('og_image', $verse->image_url)
 @endif
 
+@push('schema')
+@php
+  $verseDateIso = \Carbon\Carbon::parse($verse->date)->toIso8601String();
+  $verseGraph = [
+    [
+      '@type'            => 'Article',
+      'headline'         => 'Palabra de Vida · ' . \Carbon\Carbon::parse($verse->date)->locale('es')->isoFormat('D [de] MMMM [de] YYYY'),
+      'description'      => \Illuminate\Support\Str::limit(trim(strip_tags((string) ($verse->reference ?: $verse->text ?: 'Palabra de Vida E.C.C.A'))), 240),
+      'datePublished'    => $verseDateIso,
+      'image'            => [$verse->image_url ?: asset('images/logo/logo-og.png')],
+      'mainEntityOfPage' => url('/single-feed/' . \Carbon\Carbon::parse($verse->date)->format('Y-m-d')),
+    ],
+  ];
+  if ($verse->audio_url) {
+      $verseGraph[] = [
+          '@type'          => 'AudioObject',
+          'name'           => 'Palabra de Vida · ' . ($verse->reference ?: \Carbon\Carbon::parse($verse->date)->format('d/m/Y')),
+          'contentUrl'     => $verse->audio_url,
+          'encodingFormat' => 'audio/mpeg',
+          'uploadDate'     => $verseDateIso,
+      ];
+  }
+@endphp
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $verseGraph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
+@endpush
+
 @push('head')
   <style>[x-cloak]{display:none!important}</style>
 @endpush

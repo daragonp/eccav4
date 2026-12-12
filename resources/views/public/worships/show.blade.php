@@ -8,6 +8,61 @@
 @section('og_image', $worship->image_url)
 @endif
 
+@push('schema')
+@php
+  $worshipPlainDesc = \Illuminate\Support\Str::limit(trim(strip_tags((string) ($worship->ai_summary ?: $worship->abstract ?: $worship->title))), 240);
+  $worshipIsoDate   = $worship->broadcast ? \Carbon\Carbon::parse($worship->broadcast)->toIso8601String() : optional($worship->created_at)->toIso8601String();
+  $worshipThumb     = $worship->image_url ?: asset('images/logo/logo-og.png');
+  $ytId             = \App\Support\YouTube::extractId($worship->urlyt);
+
+  $worshipGraph = [
+    [
+      '@type'            => 'Article',
+      'headline'         => $worship->title,
+      'description'      => $worshipPlainDesc,
+      'datePublished'    => $worshipIsoDate,
+      'dateModified'     => optional($worship->updated_at)->toIso8601String() ?: $worshipIsoDate,
+      'image'            => [$worshipThumb],
+      'mainEntityOfPage' => route('worship.public.show', $worship->slug),
+      'author'           => ['@type' => 'Person', 'name' => $worship->autor ?: 'E.C.C.A'],
+      'publisher'        => ['@type' => 'Organization', 'name' => 'Emancipación Comunidad Cristiana Afro (E.C.C.A)', 'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo/logo.png')]],
+    ],
+  ];
+
+  if ($ytId) {
+      $worshipGraph[] = [
+          '@type'        => 'VideoObject',
+          'name'         => $worship->title,
+          'description'  => $worshipPlainDesc,
+          'thumbnailUrl' => [$worship->image_url ?: "https://i.ytimg.com/vi/{$ytId}/hqdefault.jpg"],
+          'uploadDate'   => $worshipIsoDate,
+          'embedUrl'     => "https://www.youtube.com/embed/{$ytId}",
+      ];
+  } elseif ($worship->video) {
+      $worshipGraph[] = [
+          '@type'        => 'VideoObject',
+          'name'         => $worship->title,
+          'description'  => $worshipPlainDesc,
+          'thumbnailUrl' => [$worshipThumb],
+          'uploadDate'   => $worshipIsoDate,
+          'contentUrl'   => asset('video/worship/' . $worship->video),
+      ];
+  }
+
+  if ($worship->audio_url) {
+      $worshipGraph[] = [
+          '@type'          => 'AudioObject',
+          'name'           => $worship->title,
+          'description'    => $worshipPlainDesc,
+          'contentUrl'     => $worship->audio_url,
+          'encodingFormat' => 'audio/mpeg',
+          'uploadDate'     => $worshipIsoDate,
+      ];
+  }
+@endphp
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $worshipGraph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
+@endpush
+
 @section('content')
 <div class="max-w-5xl mx-auto">
     <!-- Navegación de migas de pan -->

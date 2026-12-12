@@ -6,6 +6,35 @@
 @if($postpdf?->image_url)
 @section('og_image', $postpdf->image_url)
 @endif
+
+@if($postpdf)
+@push('schema')
+@php
+  $newsGraph = [
+    [
+      '@type'            => 'Article',
+      'headline'         => $postpdf->title,
+      'description'      => \Illuminate\Support\Str::limit(trim(strip_tags((string) ($postpdf->abstract ?: $postpdf->title))), 240),
+      'datePublished'    => optional($postpdf->created_at)->toIso8601String(),
+      'dateModified'     => optional($postpdf->updated_at ?: $postpdf->created_at)->toIso8601String(),
+      'image'            => [$postpdf->image_url ?: asset('images/logo/logo-og.png')],
+      'mainEntityOfPage' => url('/showpost/' . $postpdf->slug),
+      'author'           => ['@type' => 'Person', 'name' => $postpdf->autor ?: 'E.C.C.A'],
+    ],
+  ];
+  if ($postpdf->audio_url) {
+      $newsGraph[] = [
+          '@type'          => 'AudioObject',
+          'name'           => $postpdf->title,
+          'contentUrl'     => $postpdf->audio_url,
+          'encodingFormat' => 'audio/mpeg',
+          'uploadDate'     => optional($postpdf->created_at)->toIso8601String(),
+      ];
+  }
+@endphp
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $newsGraph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
+@endpush
+@endif
 <style>
     audio, h2, h5{
       text-align: center;

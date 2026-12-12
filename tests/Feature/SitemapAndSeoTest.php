@@ -11,19 +11,21 @@ class SitemapAndSeoTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_sitemap_xml_returns_valid_xml_with_public_and_dynamic_urls(): void
+    public function test_sitemap_xml_returns_valid_xml_with_video_and_dynamic_urls(): void
     {
         $worship = Worship::create([
             'title'     => 'Culto de Esperanza',
             'slug'      => 'culto-de-esperanza',
-            'abstract'  => 'Resumen del culto',
+            'abstract'  => 'Resumen del culto dominical',
+            'urlyt'     => 'https://www.youtube.com/watch?v=ABCDEF12345',
             'broadcast' => '2026-12-06',
         ]);
 
         $resource = LibraryResource::create([
-            'title'        => 'Guía de Oración',
-            'slug'         => 'guia-de-oracion',
-            'type'         => 'document',
+            'title'        => 'Estudio en Video',
+            'slug'         => 'estudio-en-video',
+            'type'         => 'video',
+            'external_url' => 'https://youtu.be/ZYXWVU98765',
             'published'    => true,
             'published_at' => '2026-12-01',
         ]);
@@ -34,10 +36,12 @@ class SitemapAndSeoTest extends TestCase
         $this->assertStringContainsString('application/xml', (string) $response->headers->get('Content-Type'));
 
         $content = $response->getContent();
-        $this->assertStringContainsString('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', $content);
+        $this->assertStringContainsString('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"', $content);
         $this->assertStringContainsString('/donate</loc>', $content);
         $this->assertStringContainsString('/worship/' . $worship->slug . '</loc>', $content);
         $this->assertStringContainsString('/library/' . $resource->slug . '</loc>', $content);
+        $this->assertStringContainsString('https://www.youtube.com/embed/ABCDEF12345', $content);
+        $this->assertStringContainsString('https://www.youtube.com/embed/ZYXWVU98765', $content);
         $this->assertNotFalse(@simplexml_load_string($content));
     }
 
@@ -56,5 +60,35 @@ class SitemapAndSeoTest extends TestCase
             ->assertSee('property="og:image:width" content="1024"', false)
             ->assertSee('application/ld+json', false)
             ->assertSee('RadioStation', false);
+    }
+
+    public function test_worship_detail_renders_video_audio_and_article_schema(): void
+    {
+        $worship = Worship::create([
+            'title'     => 'Culto Schema Rich',
+            'slug'      => 'culto-schema-rich',
+            'abstract'  => 'Palabra de aliento para la iglesia.',
+            'urlyt'     => 'https://www.youtube.com/watch?v=ABCDEF12345',
+            'audio'     => 'sermon.mp3',
+            'broadcast' => '2026-12-06',
+        ]);
+
+        $response = $this->get('/worship/' . $worship->slug);
+
+        $response->assertOk()
+            ->assertSee('"VideoObject"', false)
+            ->assertSee('"AudioObject"', false)
+            ->assertSee('"Article"', false)
+            ->assertSee('youtube.com/embed/ABCDEF12345', false)
+            ->assertSee('audio/worship/sermon.mp3', false);
+    }
+
+    public function test_google_analytics_renders_only_when_valid_id_is_configured(): void
+    {
+        config(['services.google_analytics.measurement_id' => null]);
+        $this->get('/donate')->assertOk()->assertDontSee('googletagmanager.com/gtag/js', false);
+
+        config(['services.google_analytics.measurement_id' => 'G-TEST123456']);
+        $this->get('/donate')->assertOk()->assertSee('googletagmanager.com/gtag/js?id=G-TEST123456', false);
     }
 }

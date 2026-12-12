@@ -3,6 +3,28 @@
 @section('title', 'Culto en Vivo')
 @section('meta_description', 'Mira el Culto Dominical en Vivo de Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante y accede a nuestras plataformas de transmisión en directo.')
 
+@if(!empty($state['is_live']) && !empty($state['embed_url']))
+@push('schema')
+@php
+  $liveVideoSchema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'VideoObject',
+    'name'        => $state['title'] ?: 'Culto Dominical en Vivo · E.C.C.A',
+    'description' => 'Transmisión en directo del culto dominical de Emancipación Comunidad Cristiana Afro (E.C.C.A).',
+    'thumbnailUrl'=> [asset('images/logo/logo-og.png')],
+    'embedUrl'    => $state['embed_url'],
+    'uploadDate'  => now()->toIso8601String(),
+    'publication' => [
+      '@type'           => 'BroadcastEvent',
+      'isLiveBroadcast' => true,
+      'startDate'       => now()->toIso8601String(),
+    ],
+  ];
+@endphp
+<script type="application/ld+json">{!! json_encode($liveVideoSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
+@endpush
+@endif
+
 @section('content')
 <section aria-labelledby="live-title" class="page-container mb-10">
     <div class="max-w-4xl mx-auto">

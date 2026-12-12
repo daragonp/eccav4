@@ -64,4 +64,8 @@ return [
         'qr_sha256'     => env('BREB_QR_SHA256'),
     ],
 
+    'google_analytics' => [
+        'measurement_id' => env('GA_MEASUREMENT_ID'),
+    ],
+
 ];

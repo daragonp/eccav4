@@ -116,6 +116,26 @@
 
 <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
 @stack('schema')
+@php
+  $gaMeasurementId = trim((string) config('services.google_analytics.measurement_id'));
+  $hasValidGaId = $gaMeasurementId !== '' && preg_match('/^G-[A-Z0-9]+$/i', $gaMeasurementId);
+@endphp
+@if($hasValidGaId)
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaMeasurementId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', @json($gaMeasurementId), { send_page_view: false });
+    document.addEventListener('turbo:load', function () {
+      gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname
+      });
+    });
+  </script>
+@endif
 @stack('head')
 <script src="https://kit.fontawesome.com/71f1c28685.js" crossorigin="anonymous"></script>
 </head>
