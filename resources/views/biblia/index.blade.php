@@ -1263,6 +1263,16 @@
         <button type="button" class="chip font-semibold cursor-pointer" @click="showSettings = !showSettings">
           <i class="fa-solid fa-sliders text-emerald-600 dark:text-emerald-400"></i> Lectura
         </button>
+        <button type="button"
+                class="chip font-semibold cursor-pointer"
+                :class="showSavedPanel ? '!bg-amber-100 !text-amber-900 !border-amber-300 dark:!bg-amber-950/60 dark:!text-amber-200' : ''"
+                @click="showSavedPanel = !showSavedPanel">
+          <i class="fa-solid fa-bookmark text-amber-500"></i>
+          <span>Mis guardados</span>
+          <span x-show="savedVerses.length"
+                class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950"
+                x-text="savedVerses.length"></span>
+        </button>
       </div>
     </div>
 
@@ -1379,6 +1389,124 @@
         <span class="text-xs font-mono text-slate-500 dark:text-slate-400 w-9" x-text="fontSize + 'px'"></span>
       </div>
     </div>
+  </div>
+
+  {{-- Panel desplegable rápido de Versículos Guardados en /biblia --}}
+  <div x-show="showSavedPanel" x-transition
+       class="rounded-3xl bg-white dark:bg-gray-800/95 border border-amber-200/90 dark:border-amber-800/60 p-5 sm:p-6 shadow-md space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-gray-700 pb-3.5">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Tu biblioteca bíblica personal</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+          Mis versículos guardados (<span x-text="savedVerses.length"></span>)
+        </h3>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        @if (auth()->check() && auth()->user()?->hasVerifiedEmail())
+          <a href="{{ route('account.verses') }}"
+             class="inline-flex items-center gap-1.5 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold transition">
+            <i class="fa-solid fa-up-right-from-square"></i>
+            <span>Vista completa (/mis-versiculos)</span>
+          </a>
+        @endif
+        <button type="button" @click="showSavedPanel = false" class="chip text-xs font-semibold cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+
+    @if (!(auth()->check() && auth()->user()?->hasVerifiedEmail()))
+      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+          Inicia sesión o crea una cuenta para guardar favoritos, notas y fechas de estudio en la nube y consultarlos desde cualquier dispositivo.
+        </p>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="{{ route('login') }}" class="rounded-xl bg-[#2a3d1f] text-white px-3.5 py-2 text-xs font-bold">Entrar</a>
+          @if (Route::has('register'))
+            <a href="{{ route('register') }}" class="chip text-xs font-semibold">Crear cuenta</a>
+          @endif
+        </div>
+      </div>
+    @else
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" @click="savedFilter = 'all'" class="chip text-xs cursor-pointer"
+                :class="savedFilter === 'all' ? '!bg-[#2a3d1f] !text-white dark:!bg-[#8aa446] dark:!text-slate-950' : ''">
+          Todos (<span x-text="savedVerses.length"></span>)
+        </button>
+        <button type="button" @click="savedFilter = 'favorites'" class="chip text-xs cursor-pointer"
+                :class="savedFilter === 'favorites' ? '!bg-amber-500 !text-white !border-amber-500' : ''">
+          ⭐ Favoritos (<span x-text="savedVerses.filter(v => v.is_favorite).length"></span>)
+        </button>
+        <button type="button" @click="savedFilter = 'dates'" class="chip text-xs cursor-pointer"
+                :class="savedFilter === 'dates' ? '!bg-emerald-600 !text-white !border-emerald-600' : ''">
+          📅 Con fechas (<span x-text="savedVerses.filter(v => Array.isArray(v.study_dates) && v.study_dates.length).length"></span>)
+        </button>
+        <button type="button" @click="savedFilter = 'colors'" class="chip text-xs cursor-pointer"
+                :class="savedFilter === 'colors' ? '!bg-blue-600 !text-white !border-blue-600' : ''">
+          🎨 Subrayados (<span x-text="savedVerses.filter(v => v.color).length"></span>)
+        </button>
+      </div>
+
+      <template x-if="filteredSavedVerses.length === 0">
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-gray-700 p-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Aún no tienes versículos en esta categoría. Toca <strong>Guardar ⭐</strong>, <strong>Fecha 📅</strong> o un color junto a cualquier versículo para añadirlo aquí.
+        </div>
+      </template>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[28rem] overflow-y-auto pr-1" x-show="filteredSavedVerses.length > 0">
+        <template x-for="item in filteredSavedVerses" :key="item.key">
+          <div class="rounded-2xl bg-slate-50 dark:bg-gray-900/70 border border-slate-200/80 dark:border-gray-700 p-3.5 space-y-2 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold text-[#2a3d1f] dark:text-[#8aa446]" x-text="item.pretty_ref"></span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span x-show="item.is_favorite" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                    <i class="fa-solid fa-star text-amber-500"></i> Favorito
+                  </span>
+                  <span x-show="item.color" class="w-3.5 h-3.5 rounded-full border border-black/20"
+                        :class="{
+                          'bg-yellow-400': item.color === 'yellow',
+                          'bg-green-400': item.color === 'green',
+                          'bg-blue-400': item.color === 'blue',
+                          'bg-red-400': item.color === 'red',
+                          'bg-orange-400': item.color === 'orange'
+                        }"
+                        :title="item.color"></span>
+                </div>
+              </div>
+
+              <p x-show="item.verse_text" class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 italic" x-text="item.verse_text"></p>
+
+              <p x-show="item.note" class="text-[11px] text-slate-700 dark:text-slate-200 bg-white dark:bg-gray-800 rounded-lg px-2 py-1 border border-slate-200/70 dark:border-gray-700">
+                <i class="fa-regular fa-note-sticky text-amber-500 mr-1"></i>
+                <span x-text="item.note"></span>
+              </p>
+
+              <div x-show="Array.isArray(item.study_dates) && item.study_dates.length" class="flex flex-wrap gap-1 pt-0.5">
+                <template x-for="d in (item.study_dates || [])" :key="item.key + '-' + d">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span x-text="formatDateChip(d)"></span>
+                  </span>
+                </template>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-end gap-2">
+              <button type="button"
+                      @click="q = ''; singleVerseMode = false; abrir({ book: item.book, chapter: item.chapter, verse: item.verse }, false); showSavedPanel = false;"
+                      class="rounded-lg bg-[#2a3d1f] hover:bg-emerald-800 text-white px-2.5 py-1 text-[11px] font-bold cursor-pointer transition">
+                Ir al versículo
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    @endif
   </div>
 
   {{-- Lector de capítulo --}}
@@ -1944,6 +2072,9 @@ function biblia() {
     
     // Subrayados, favoritos, notas y fechas de estudio (BD + localStorage)
     isAuthenticated: @json(auth()->check() && (bool) auth()->user()?->hasVerifiedEmail()),
+    savedVerses: [],
+    showSavedPanel: false,
+    savedFilter: 'all',
     highlights: {},      // {"libro-cap-vers": "color"}
     favorites: {},       // {"libro-cap-vers": true}
     studyDates: {},      // {"libro-cap-vers": ["YYYY-MM-DD", ...]}
@@ -1952,6 +2083,13 @@ function biblia() {
     activeDateValue: new Date().toISOString().slice(0, 10),
     activeNoteText: '',
     searchHistory: [],   // [{term: "palabra", count: 1}]
+
+    get filteredSavedVerses() {
+      if (this.savedFilter === 'favorites') return this.savedVerses.filter(v => v.is_favorite);
+      if (this.savedFilter === 'dates') return this.savedVerses.filter(v => Array.isArray(v.study_dates) && v.study_dates.length > 0);
+      if (this.savedFilter === 'colors') return this.savedVerses.filter(v => Boolean(v.color));
+      return this.savedVerses;
+    },
     
     // Estado de precarga offline
     preloadStatus: 'idle', // 'idle' | 'loading' | 'success'
@@ -3078,6 +3216,7 @@ function biblia() {
           if (Array.isArray(v.study_dates) && v.study_dates.length) nextDates[v.key] = v.study_dates;
           if (v.note) nextNotes[v.key] = v.note;
         });
+        this.savedVerses = Array.isArray(data.verses) ? data.verses : [];
         this.highlights = nextHighlights;
         this.favorites = nextFavorites;
         this.studyDates = nextDates;
@@ -3094,7 +3233,7 @@ function biblia() {
       const resolvedText = verseText ?? (this.versiculos.find(x => Number(x.n) === Number(vers))?.t || null);
       try {
         const csrf = document.querySelector('meta[name=csrf-token]')?.content || '';
-        await fetch('/biblia/api/user-verses', {
+        const res = await fetch('/biblia/api/user-verses', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
           body: JSON.stringify({
@@ -3109,6 +3248,14 @@ function biblia() {
             study_dates: this.studyDates[key] || []
           })
         });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.deleted) {
+            this.savedVerses = this.savedVerses.filter(v => v.key !== key);
+          } else if (data.verse) {
+            this.savedVerses = [data.verse, ...this.savedVerses.filter(v => v.key !== data.verse.key)];
+          }
+        }
       } catch (e) {
         console.warn('Error guardando versículo en BD:', e);
       }
