@@ -124,7 +124,7 @@ body::before {
    ========================================================================== */
 
 .panel-sidebar {
-  width: 16.75rem;
+  width: 17.5rem;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -149,6 +149,10 @@ body::before {
 
 /* Colapso en Desktop (>= 1024px) */
 @media (min-width: 1024px) {
+  #closeSidebar {
+    display: none !important;
+  }
+
   html.sidebar-collapsed .panel-sidebar,
   .panel-shell.sidebar-collapsed .panel-sidebar,
   .panel-sidebar.collapsed {
@@ -324,103 +328,105 @@ body::before {
 .table-wrap { @apply overflow-x-auto; }
 
 /* ---------------------
-   Botones
+   Botones (en layer components para respetar utilidades hidden/lg:hidden)
 ---------------------- */
-.btn {
-  @apply inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition;
-  will-change: transform, background-color;
-}
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition;
+    will-change: transform, background-color;
+  }
 
-.btn i { @apply mr-2; }
+  .btn i { @apply mr-2; }
 
-.btn-ghost {
-  @apply text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50;
-  transition: background-color .3s ease, color .3s ease;
-  will-change: background-color, color;
-}
+  .btn-ghost {
+    @apply text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50;
+    transition: background-color .3s ease, color .3s ease;
+    will-change: background-color, color;
+  }
 
-.dark .btn-ghost {
-  color: var(--dark-text-secondary);
-}
+  .dark .btn-ghost {
+    color: var(--dark-text-secondary);
+  }
 
-.dark .btn-ghost:hover {
-  background-color: var(--dark-surface-light);
-}
+  .dark .btn-ghost:hover {
+    background-color: var(--dark-surface-light);
+  }
 
-.btn-secondary {
-  @apply bg-gray-300 text-gray-900 hover:bg-gray-400 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600;
-  transition: background-color .3s ease, color .3s ease;
-  will-change: background-color, color;
-}
+  .btn-secondary {
+    @apply bg-gray-300 text-gray-900 hover:bg-gray-400 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600;
+    transition: background-color .3s ease, color .3s ease;
+    will-change: background-color, color;
+  }
 
-.dark .btn-secondary {
-  background-color: var(--dark-surface-light);
-  color: var(--dark-text-primary);
-}
+  .dark .btn-secondary {
+    background-color: var(--dark-surface-light);
+    color: var(--dark-text-primary);
+  }
 
-.dark .btn-secondary:hover {
-  background-color: var(--dark-border);
-}
+  .dark .btn-secondary:hover {
+    background-color: var(--dark-border);
+  }
 
-/* Marca */
-.btn-primary {
-  @apply text-white shadow;
-  background: linear-gradient(
-    135deg,
-    var(--brand-green),
-    color-mix(in oklab, var(--brand-green) 70%, var(--brand-yellow))
-  );
-  transition: filter .3s ease;
-  will-change: filter;
-}
+  /* Marca */
+  .btn-primary {
+    @apply text-white shadow;
+    background: linear-gradient(
+      135deg,
+      var(--brand-green),
+      color-mix(in oklab, var(--brand-green) 70%, var(--brand-yellow))
+    );
+    transition: filter .3s ease;
+    will-change: filter;
+  }
 
-.btn-primary:hover { filter: brightness(1.05); }
+  .btn-primary:hover { filter: brightness(1.05); }
 
-.btn-primary-plain {
-  @apply text-white;
-  background-color: var(--green-dark);
-  transition: background-color .3s ease;
-  will-change: background-color;
-}
+  .btn-primary-plain {
+    @apply text-white;
+    background-color: var(--green-dark);
+    transition: background-color .3s ease;
+    will-change: background-color;
+  }
 
-.btn-primary-plain:hover {
-  background-color: var(--green-light);
-}
+  .btn-primary-plain:hover {
+    background-color: var(--green-light);
+  }
 
-/* Variantes por color (acciones rápidas) */
-.btn-info {
-  @apply text-white;
-  background: linear-gradient(135deg, #2563eb, #3b82f6);
-  transition: filter .3s ease;
-  will-change: filter;
-}
+  /* Variantes por color (acciones rápidas) */
+  .btn-info {
+    @apply text-white;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    transition: filter .3s ease;
+    will-change: filter;
+  }
 
-.btn-success {
-  @apply text-white;
-  background: linear-gradient(135deg, #16a34a, #22c55e);
-  transition: filter .3s ease;
-  will-change: filter;
-}
+  .btn-success {
+    @apply text-white;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    transition: filter .3s ease;
+    will-change: filter;
+  }
 
-.btn-warning {
-  @apply text-black;
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
-  transition: filter .3s ease;
-  will-change: filter;
-}
+  .btn-warning {
+    @apply text-black;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    transition: filter .3s ease;
+    will-change: filter;
+  }
 
-.btn-danger {
-  @apply text-white;
-  background: linear-gradient(135deg, #dc2626, #ef4444);
-  transition: filter .3s ease;
-  will-change: filter;
-}
+  .btn-danger {
+    @apply text-white;
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    transition: filter .3s ease;
+    will-change: filter;
+  }
 
-.btn-info:hover,
-.btn-success:hover,
-.btn-warning:hover,
-.btn-danger:hover {
-  filter: brightness(1.05);
+  .btn-info:hover,
+  .btn-success:hover,
+  .btn-warning:hover,
+  .btn-danger:hover {
+    filter: brightness(1.05);
+  }
 }
 
 /* Chip tipo badge */
@@ -678,7 +684,7 @@ body::before {
 
 /* Elementos de navegación (sidebar expandido) */
 .nav-item {
-  @apply flex items-center gap-2.5 px-2.5 py-2 mx-2 my-0.5 rounded-xl text-[13px] transition-all duration-150;
+  @apply flex items-center gap-3 px-3 py-2.5 mx-2 my-0.5 rounded-xl text-[15px] leading-snug transition-all duration-150;
 }
 
 .nav-item:hover {
@@ -692,7 +698,7 @@ body::before {
 }
 
 .nav-icon {
-  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 text-xs
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 text-sm
          dark:bg-slate-800/90 dark:text-slate-400 transition-colors duration-150;
 }
 
@@ -716,7 +722,7 @@ body::before {
 .nav-section { @apply mt-3; }
 
 .nav-section-title {
-  @apply w-full flex items-center justify-between px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer;
+  @apply w-full flex items-center justify-between px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer;
 }
 
 /* Divisores de sección en modo colapsado */
@@ -1091,11 +1097,11 @@ hr,
   .nav-icon i { font-size: 1rem; }
 
   .nav-item { padding: .75rem; }
-  .nav-text { font-size: .9rem; }
+  .nav-text { font-size: .95rem; }
 
   .nav-section-title {
     padding: .5rem 1rem;
-    font-size: .7rem;
+    font-size: .75rem;
   }
 }
 

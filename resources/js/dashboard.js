@@ -156,7 +156,14 @@ function bindSidebarToggle() {
 
     if (closeBtn && closeBtn.dataset.bound !== '1') {
         closeBtn.dataset.bound = '1';
-        closeBtn.addEventListener('click', closeMobileSidebar);
+        closeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (window.innerWidth < 1024) {
+                closeMobileSidebar();
+            } else if (toggleBtn) {
+                toggleBtn.click();
+            }
+        });
     }
 
     if (toggleBtn && toggleBtn.dataset.bound !== '1') {

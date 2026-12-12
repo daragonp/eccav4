@@ -79,11 +79,11 @@
                         ECA
                     </div>
                     <div class="sidebar-full flex flex-col min-w-0">
-                        <span class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white leading-tight">ECCA Panel</span>
-                        <span class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 leading-tight">Tez Brillante</span>
+                        <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">ECCA Panel</span>
+                        <span class="text-xs font-medium text-emerald-700 dark:text-emerald-400 leading-tight">Tez Brillante</span>
                     </div>
                 </a>
-                <button id="closeSidebar" type="button" class="btn btn-ghost lg:hidden p-2 text-slate-500 hover:text-slate-800 dark:hover:text-white" aria-label="Cerrar menú">
+                <button id="closeSidebar" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 transition cursor-pointer" aria-label="Cerrar menú">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -96,8 +96,8 @@
                         <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full" title="Conectado"></span>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{{ $panelUserName }}</div>
-                        <div class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider truncate">{{ $panelRoleName }}</div>
+                        <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{{ $panelUserName }}</div>
+                        <div class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider truncate">{{ $panelRoleName }}</div>
                     </div>
                     <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 shrink-0"></i>
                 </a>
@@ -308,21 +308,21 @@
             <div class="p-3 border-t border-slate-200/80 dark:border-slate-800/80 shrink-0 bg-slate-50/70 dark:bg-slate-900/60">
                 <div class="sidebar-full grid grid-cols-3 gap-1.5">
                     <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
-                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
+                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
                        title="Abrir sitio web público">
-                        <i class="fa-solid fa-globe text-xs"></i>
+                        <i class="fa-solid fa-globe text-sm"></i>
                         <span>Web</span>
                     </a>
                     <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer"
-                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
+                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
                        title="Consola WideStream">
-                        <i class="fa-solid fa-radio text-xs"></i>
+                        <i class="fa-solid fa-radio text-sm"></i>
                         <span>WideStream</span>
                     </a>
                     <a href="{{ route('about') }}"
-                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-300 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
+                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
                        title="Acerca del Sistema ({{ $panelVersionStr }})">
-                        <i class="fa-solid fa-code-branch text-xs"></i>
+                        <i class="fa-solid fa-code-branch text-sm"></i>
                         <span>{{ $panelVersionStr }}</span>
                     </a>
                 </div>
@@ -395,7 +395,7 @@
 
                     {{-- Botón Paleta de Comandos (Ctrl+K) --}}
                     <button id="openCommandPalette" type="button"
-                            class="inline-flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 hover:text-slate-800 dark:hover:text-white transition cursor-pointer"
+                            class="inline-flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-xl text-[13px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 hover:text-slate-800 dark:hover:text-white transition cursor-pointer"
                             aria-label="Ir a cualquier módulo (Ctrl+K)"
                             title="Buscar módulo o acción rápida (Ctrl+K)">
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
@@ -406,9 +406,9 @@
                     {{-- Menú "+ Nuevo" --}}
                     <div class="relative">
                         <button id="quickCreateBtn" type="button"
-                                class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-bold bg-[#2a3d1f] hover:bg-[#375129] text-white shadow-xs transition cursor-pointer"
+                                class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-[13px] font-bold bg-[#2a3d1f] hover:bg-[#375129] text-white shadow-xs transition cursor-pointer"
                                 aria-haspopup="true" aria-expanded="false" title="Acceso directo a creación de contenido">
-                            <i class="fa-solid fa-plus text-[11px]"></i>
+                            <i class="fa-solid fa-plus text-xs"></i>
                             <span class="hidden sm:inline">Nuevo</span>
                         </button>
 
@@ -445,9 +445,9 @@
 
                     {{-- Ver Web --}}
                     <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
-                       class="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition"
+                       class="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-[13px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition"
                        title="Abrir sitio web público">
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500"></i>
                         <span>Web</span>
                     </a>
 
@@ -457,7 +457,7 @@
                                 class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 transition cursor-pointer"
                                 aria-haspopup="true" aria-expanded="false" aria-label="Elegir apariencia (Claro, Oscuro o Sistema)" title="Apariencia: Claro, Oscuro o Sistema">
                             <i id="panelThemeActiveIcon" class="fa-solid fa-desktop text-emerald-600 dark:text-emerald-400 text-sm"></i>
-                            <span id="panelThemeActiveLabel" class="hidden sm:inline text-xs font-semibold">Sistema</span>
+                            <span id="panelThemeActiveLabel" class="hidden sm:inline text-[13px] font-semibold">Sistema</span>
                         </button>
 
                         <div id="panelThemeMenu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-2 space-y-1 z-50" role="menu">
