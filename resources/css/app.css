@@ -260,18 +260,11 @@ ul>li {
 
 
 
-/* Footer */
-footer {
+/* Footer heredado (solo si usa .custom-footer) */
+.custom-footer {
     background: var(--green-dark);
     color: white;
-    text-align: center;
     padding-top: 1rem;
-}
-
-footer a {
-    color: white;
-    margin: 0 5px;
-    font-size: 1.2rem;
 }
 
 /* Daily Word Section */

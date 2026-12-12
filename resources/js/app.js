@@ -60,65 +60,66 @@ console.log('🎨 [APP] SweetAlert2 disponible')
 
 /**
  * ═══════════════════════════════════════════════════════════════════
- * TEMA (Dark/Light Mode)
+ * TEMA (Claro / Oscuro / Sistema)
  * ═══════════════════════════════════════════════════════════════════
  */
 const root = document.documentElement
 const THEME_KEY = 'theme'
+const VALID_MODES = ['light', 'dark', 'system']
 
-function applySavedTheme() {
+function getSavedThemeMode() {
   try {
     const saved = localStorage.getItem(THEME_KEY)
-    if (saved === 'dark') {
-      root.classList.add('dark')
-      console.log('🌙 [THEME] Tema oscuro aplicado')
-    }
-    if (saved === 'light') {
-      root.classList.remove('dark')
-      console.log('☀️ [THEME] Tema claro aplicado')
-    }
+    return VALID_MODES.includes(saved) ? saved : 'system'
   } catch (_) {
-    console.warn('⚠️ [THEME] Error leyendo localStorage')
+    return 'system'
   }
-  syncThemeIcon()
 }
 
-function syncThemeIcon() {
-  const icon = document.getElementById('publicThemeIcon')
-  if (!icon) return
-  icon.textContent = root.classList.contains('dark') ? '☀️' : '🌙'
+function resolveDark(mode) {
+  if (mode === 'dark') return true
+  if (mode === 'light') return false
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
-function bindThemeToggle() {
-  const btn = document.getElementById('publicThemeToggle')
-  if (!btn) return
+function applyThemeMode(mode) {
+  const normalized = VALID_MODES.includes(mode) ? mode : 'system'
+  try {
+    localStorage.setItem(THEME_KEY, normalized)
+  } catch (_) {}
 
-  // Limpiar handler previo (para evitar duplicados con Turbo)
-  btn.onclick = null
+  const isDark = resolveDark(normalized)
+  root.classList.toggle('dark', isDark)
+  root.dataset.themeMode = normalized
 
-  // Nuevo handler
-  btn.onclick = () => {
-    root.classList.toggle('dark')
-    localStorage.setItem(THEME_KEY, root.classList.contains('dark') ? 'dark' : 'light')
-    syncThemeIcon()
-    console.log('🔄 [THEME] Tema cambiado')
-  }
+  window.dispatchEvent(new CustomEvent('ecca-theme-changed', {
+    detail: { mode: normalized, dark: isDark }
+  }))
+}
 
-  syncThemeIcon()
+window.eccaTheme = {
+  getMode: getSavedThemeMode,
+  isDark: () => resolveDark(getSavedThemeMode()),
+  setMode: applyThemeMode,
+}
+
+// Reaccionar si cambia la preferencia del sistema operativo cuando está en modo 'system'
+if (window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (getSavedThemeMode() === 'system') {
+      applyThemeMode('system')
+    }
+  })
 }
 
 // Ejecutar en primer load
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('📄 [THEME] DOM cargado - aplicando tema')
-  applySavedTheme()
-  bindThemeToggle()
+  applyThemeMode(getSavedThemeMode())
 })
 
 // Re-ejecutar con cada navegación Turbo
 document.addEventListener('turbo:load', () => {
-  console.log('🔄 [THEME] Turbo navigó - re-aplicando tema')
-  applySavedTheme()
-  bindThemeToggle()
+  applyThemeMode(getSavedThemeMode())
 
   // También reiniciar Privacy Notice si es primera página
   initPrivacyNoticeOnTurboLoad()

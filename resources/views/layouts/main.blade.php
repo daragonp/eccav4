@@ -18,13 +18,17 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"
       crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-{{-- Pre-set dark antes del CSS (evita FOUC) --}}
+{{-- Pre-set dark antes del CSS (evita FOUC, soporta Claro / Oscuro / Sistema) --}}
 <script>
   (function() {
-    const theme = localStorage.getItem('theme') || 'light';
-    if (theme === 'dark') {
+    const theme = localStorage.getItem('theme') || 'system';
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (theme === 'dark' || (theme === 'system' && prefersDark)) {
       document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
     }
+    document.documentElement.dataset.themeMode = theme;
   })();
 </script>
 
