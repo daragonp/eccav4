@@ -1496,7 +1496,21 @@
               </div>
             </div>
 
-            <div class="pt-1 flex items-center justify-end gap-2">
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <button type="button"
+                        @click="toggleFavorite(item.book, item.chapter, item.verse, item.verse_text)"
+                        class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-200 dark:border-gray-700 text-xs cursor-pointer"
+                        :class="item.is_favorite ? 'bg-amber-100 text-amber-500' : 'bg-white dark:bg-gray-800 text-slate-400'"
+                        title="Alternar favorito ⭐">
+                  <i class="fa-star" :class="item.is_favorite ? 'fa-solid' : 'fa-regular'"></i>
+                </button>
+                <button type="button" @click="deleteSavedVerse(item)"
+                        class="w-7 h-7 rounded-lg flex items-center justify-center border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 hover:bg-rose-100 text-xs cursor-pointer"
+                        title="Eliminar de guardados">
+                  <i class="fa-solid fa-trash-can text-[11px]"></i>
+                </button>
+              </div>
               <button type="button"
                       @click="q = ''; singleVerseMode = false; abrir({ book: item.book, chapter: item.chapter, verse: item.verse }, false); showSavedPanel = false;"
                       class="rounded-lg bg-[#2a3d1f] hover:bg-emerald-800 text-white px-2.5 py-1 text-[11px] font-bold cursor-pointer transition">
@@ -3297,6 +3311,35 @@ function biblia() {
       localStorage.setItem('biblia-favorites', JSON.stringify(this.favorites));
       this.persistVerseToCloud(libro, cap, vers, verseText);
       this.showNotification(this.favorites[key] ? 'Añadido a tus favoritos ⭐' : 'Quitado de favoritos');
+    },
+    async deleteSavedVerse(item) {
+      if (!this.isAuthenticated || !item) return;
+      if (!confirm(`¿Eliminar ${item.pretty_ref || 'este versículo'} de tus guardados?`)) return;
+      try {
+        const csrf = document.querySelector('meta[name=csrf-token]')?.content || '';
+        const res = await fetch(`/biblia/api/user-verses/${encodeURIComponent(item.book)}/${Number(item.chapter)}/${Number(item.verse)}`, {
+          method: 'DELETE',
+          headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }
+        });
+        if (res.ok) {
+          const key = item.key || `${item.book}-${item.chapter}-${item.verse}`;
+          delete this.highlights[key];
+          delete this.favorites[key];
+          delete this.studyDates[key];
+          delete this.notes[key];
+          this.highlights = { ...this.highlights };
+          this.favorites = { ...this.favorites };
+          this.studyDates = { ...this.studyDates };
+          this.notes = { ...this.notes };
+          localStorage.setItem('biblia-highlights', JSON.stringify(this.highlights));
+          localStorage.setItem('biblia-favorites', JSON.stringify(this.favorites));
+          localStorage.setItem('biblia-study-dates', JSON.stringify(this.studyDates));
+          this.savedVerses = this.savedVerses.filter(v => v.key !== key);
+          this.showNotification('Versículo eliminado de tus guardados');
+        }
+      } catch (e) {
+        this.showNotification('No se pudo eliminar el versículo', 'error');
+      }
     },
     getStudyDates(libro, cap, vers) {
       const list = this.studyDates[`${libro}-${cap}-${vers}`];

@@ -114,23 +114,25 @@ class UserBibleVerseController extends Controller
             $chapter = (int) $m[2];
             $verse = (int) $m[3];
 
-            $existing = UserBibleVerse::where('user_id', $user->id)
-                ->where('book', $book)
-                ->where('chapter', $chapter)
-                ->where('verse', $verse)
-                ->first();
+            try {
+                $existing = UserBibleVerse::firstOrCreate(
+                    [
+                        'user_id' => $user->id,
+                        'book'    => $book,
+                        'chapter' => $chapter,
+                        'verse'   => $verse,
+                    ],
+                    [
+                        'pretty_ref' => ucfirst(str_replace('-', ' ', $book)) . " {$chapter}:{$verse}",
+                        'color'      => $color,
+                    ]
+                );
 
-            if (! $existing) {
-                UserBibleVerse::create([
-                    'user_id'    => $user->id,
-                    'book'       => $book,
-                    'chapter'    => $chapter,
-                    'verse'      => $verse,
-                    'pretty_ref' => ucfirst(str_replace('-', ' ', $book)) . " {$chapter}:{$verse}",
-                    'color'      => $color,
-                ]);
-            } elseif ($existing->color === null) {
-                $existing->forceFill(['color' => $color])->save();
+                if ($existing->color === null) {
+                    $existing->forceFill(['color' => $color])->save();
+                }
+            } catch (\Illuminate\Database\UniqueConstraintViolationException) {
+                // Petición concurrente de sincronización desde otra pestaña; ya quedó persistido.
             }
         }
 
@@ -160,6 +162,8 @@ class UserBibleVerseController extends Controller
     {
         $colorFilter = trim((string) $request->query('color', ''));
         $onlyFavorites = $request->boolean('favorites');
+        $onlyWithDates = $request->boolean('has_dates');
+        $onlyWithColor = $request->boolean('has_color');
         $dateFilter = trim((string) $request->query('date', ''));
         $q = trim((string) $request->query('q', ''));
 
@@ -167,6 +171,16 @@ class UserBibleVerseController extends Controller
 
         if ($onlyFavorites) {
             $query->where('is_favorite', true);
+        }
+
+        if ($onlyWithDates) {
+            $query->whereNotNull('study_dates')
+                ->where('study_dates', '!=', '[]')
+                ->where('study_dates', '!=', '');
+        }
+
+        if ($onlyWithColor) {
+            $query->whereNotNull('color');
         }
 
         if (in_array($colorFilter, array_keys(UserBibleVerse::COLORS), true)) {
@@ -193,7 +207,8 @@ class UserBibleVerseController extends Controller
         $stats = [
             'total'     => $request->user()->bibleVerses()->count(),
             'favorites' => $request->user()->bibleVerses()->where('is_favorite', true)->count(),
-            'withDates' => $request->user()->bibleVerses()->whereNotNull('study_dates')->count(),
+            'withDates' => $request->user()->bibleVerses()->whereNotNull('study_dates')->where('study_dates', '!=', '[]')->count(),
+            'withColor' => $request->user()->bibleVerses()->whereNotNull('color')->count(),
         ];
 
         return view('public.account.verses', [
@@ -201,6 +216,8 @@ class UserBibleVerseController extends Controller
             'colors'        => UserBibleVerse::COLORS,
             'colorFilter'   => $colorFilter,
             'onlyFavorites' => $onlyFavorites,
+            'onlyWithDates' => $onlyWithDates,
+            'onlyWithColor' => $onlyWithColor,
             'dateFilter'    => $dateFilter,
             'q'             => $q,
             'stats'         => $stats,
