@@ -325,6 +325,16 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.6',
+                'date'    => '2026-12-12',
+                'title'   => 'Corrección de Subrayados, Sticky Footer y Modernización de /biblia',
+                'highlights' => [
+                    'Corrección de llave @media sin cerrar en /biblia que impedía que los subrayados de versículos (Amarillo, Verde, Azul automático «Tez Brillante», Rojo y Naranja) y la paleta de puntos se aplicaran correctamente en escritorio.',
+                    'Aplicado --verse-font-size en la lista principal de versículos (.verse-content), eliminada la doble sangría de .page-container y corregidas clases heredadas de Tailwind v3 (brand-dark/brand-light) en botones de Modo lectura y Paginación.',
+                    'Nuevo encabezado hero para /biblia, tarjeta de bienvenida renovada con accesos bíblicos rápidos (Isaías 18, Génesis 1, Salmos 23, Proverbios 3, Juan 3, Romanos 8), navegación directa de Capítulo anterior/siguiente, cierre en ajustes y posición limpia sobre el reproductor fijo.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.5',
                 'date'    => '2026-12-12',
                 'title'   => 'Sticky Footer Global y Rediseño Integral de Páginas Públicas e Institucionales',

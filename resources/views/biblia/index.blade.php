@@ -179,7 +179,7 @@
     
     .verse-content {
       display: inline;
-      /* Aplicar variables CSS */
+      font-size: var(--verse-font-size, 16px);
       font-family: var(--verse-font-family, inherit);
       line-height: var(--verse-line-height, 1.6);
     }
@@ -474,23 +474,23 @@
       color: var(--green-dark);
     }
     
-    /* Estilos para el botón flotante de lectura */
+    /* Estilos para el botón flotante de lectura (elevado sobre reproductor fijo) */
     .floating-reading-button {
       position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: 3.5rem;
-      height: 3.5rem;
+      bottom: 5.75rem;
+      right: 1.5rem;
+      width: 3.25rem;
+      height: 3.25rem;
       border-radius: 50%;
       background: var(--green-dark);
       color: white;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      box-shadow: 0 8px 20px rgba(0,0,0,.22);
       cursor: pointer;
       transition: all 0.2s ease;
-      z-index: 50;
+      z-index: 45;
     }
     
     .floating-reading-button:hover {
@@ -501,24 +501,28 @@
     /* Estilos para el panel de configuración */
     .settings-panel {
       position: fixed;
-      top: 5rem;
+      top: 5.25rem;
       right: 1rem;
       width: 20rem;
+      max-height: calc(100vh - 11rem);
+      overflow-y: auto;
       background: white;
-      border-radius: 0.75rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,.15);
-      padding: 1.5rem;
-      z-index: 40;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 1rem;
+      box-shadow: 0 18px 36px rgba(0,0,0,.18);
+      padding: 1.25rem;
+      z-index: 55;
       transform: translateX(calc(100% + 2rem));
       transition: transform 0.3s ease;
     }
-    
+
     .settings-panel.open {
       transform: translateX(0);
     }
-    
+
     .dark .settings-panel {
       background: #1f2937;
+      border-color: rgba(255, 255, 255, 0.12);
       color: #e5e7eb;
     }
     
@@ -557,23 +561,30 @@
       color: #e5e7eb;
     }
     
-    /* Estilos para el botón de configuración */
+    /* Estilos para el botón de configuración (discreto junto a lectura inmersiva) */
     .settings-button {
       position: fixed;
-      top: 5rem;
-      right: 1rem;
-      width: 2.5rem;
-      height: 2.5rem;
+      bottom: 9.75rem;
+      right: 1.5rem;
+      width: 3rem;
+      height: 3rem;
       border-radius: 50%;
-      background: var(--green-dark);
-      color: white;
+      background: white;
+      color: var(--green-dark);
+      border: 1px solid rgba(42, 61, 31, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 8px rgba(0,0,0,.15);
+      box-shadow: 0 6px 16px rgba(0,0,0,.14);
       cursor: pointer;
       transition: all 0.2s ease;
-      z-index: 40;
+      z-index: 45;
+    }
+
+    .dark .settings-button {
+      background: #1f2937;
+      color: var(--green-light);
+      border-color: rgba(138, 164, 70, 0.35);
     }
     
     .settings-button:hover {
@@ -1025,19 +1036,21 @@
       .single-verse-content {
         font-size: 1.25rem;
       }
-    /* Estilos de subrayados personalizados */
-    .hl-yellow { background-color: rgba(254, 240, 138, 0.5); color: #111827; border-bottom: 2px solid #eab308; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-green { background-color: rgba(220, 252, 231, 0.5); color: #111827; border-bottom: 2px solid #22c55e; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-blue { background-color: rgba(219, 234, 254, 0.5); color: #111827; border-bottom: 2px solid #3b82f6; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-red { background-color: rgba(254, 226, 226, 0.5); color: #111827; border-bottom: 2px solid #ef4444; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-orange { background-color: rgba(255, 237, 213, 0.5); color: #111827; border-bottom: 2px solid #f97316; padding: 2px 4px; border-radius: 4px; display: inline; }
+    }
+
+    /* Estilos de subrayados personalizados (fuera de @media para escritorio y móvil) */
+    .hl-yellow { background-color: rgba(254, 240, 138, 0.55); color: #111827; border-bottom: 2px solid #eab308; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-green { background-color: rgba(220, 252, 231, 0.55); color: #111827; border-bottom: 2px solid #22c55e; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-blue { background-color: rgba(219, 234, 254, 0.55); color: #111827; border-bottom: 2px solid #3b82f6; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-red { background-color: rgba(254, 226, 226, 0.55); color: #111827; border-bottom: 2px solid #ef4444; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-orange { background-color: rgba(255, 237, 213, 0.55); color: #111827; border-bottom: 2px solid #f97316; padding: 2px 4px; border-radius: 4px; display: inline; }
 
     .dark .hl-yellow { background-color: rgba(234, 179, 8, 0.25); color: #fef08a; border-bottom: 2px solid #facc15; }
     .dark .hl-green { background-color: rgba(34, 197, 94, 0.25); color: #bbf7d0; border-bottom: 2px solid #4ade80; }
     .dark .hl-blue { background-color: rgba(59, 130, 246, 0.25); color: #bfdbfe; border-bottom: 2px solid #60a5fa; }
     .dark .hl-red { background-color: rgba(239, 68, 68, 0.25); color: #fecaca; border-bottom: 2px solid #f87171; }
     .dark .hl-orange { background-color: rgba(249, 115, 22, 0.25); color: #fed7aa; border-bottom: 2px solid #fb923c; }
-    
+
     /* Círculos de selección de colores */
     .color-dot {
       width: 1rem;
@@ -1055,50 +1068,87 @@
       width: 1.25rem;
       height: 1.25rem;
     }
-      }
-    }
   </style>
 @endpush
 
+@section('page-hero')
+  <div class="space-y-3">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+      <i class="fa-solid fa-book-bible text-emerald-600 dark:text-emerald-400"></i>
+      <span>Santa Biblia • RVR1960</span>
+    </div>
+    <h1 class="page-title">Biblia en línea</h1>
+    <div class="hr-brand"></div>
+    <p class="page-subtle text-base max-w-2xl">
+      Explora los 66 libros, busca palabras o citas exactas, subraya pasajes y lee sin distracciones o sin conexión.
+    </p>
+  </div>
+@endsection
+
 @section('content')
-<div class="page-container page-hero" x-data="biblia()" x-init="init()" x-cloak
+<div class="space-y-6" x-data="biblia()" x-init="init()" x-cloak
      @keydown.window.arrow-left.prevent="focusMode && prevVerse()"
      @keydown.window.arrow-right.prevent="focusMode && nextVerse()"
      @keydown.window.escape="focusMode && exitFocus()"
      :class="{ 'reading-mode': readingMode }">
 
-  <h1 class="page-title">Biblia</h1>
-  <div class="hr-brand"></div>
-
   {{-- Panel de bienvenida --}}
   <template x-if="!libro && !q && !singleVerseMode">
-    <div class="welcome-panel">
-      <h2 class="welcome-title">Bienvenido a la Biblia Online</h2>
-      <p class="welcome-text">Explora la Palabra de Dios con nuestra herramienta de lectura bíblica. Puedes buscar por libro, capítulo o versículo, o simplemente navegar por los diferentes libros de la Biblia.</p>
-      <div class="welcome-verse" x-text="startVerses.length ? startVerses[0].t : ''"></div>
-      <div class="welcome-reference" x-text="startVerses.length ? `${startPretty}:${startVerses[0].n}` : ''"></div>
-      <button class="action-button" @click="showBookSelector = true">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
-        </svg>
-        Explorar la Biblia
-      </button>
-      
-      {{-- Copyright en panel de bienvenida --}}
-      <div class="copyright-badge mt-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        Versión Reina-Valera 1960
+    <div class="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#1f3216] via-[#2a3d1f] to-emerald-950 text-white p-6 sm:p-10 shadow-xl border border-emerald-700/40">
+      <div class="relative z-10 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-sparkles text-amber-300"></i>
+              Lectura y Estudio Bíblico
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Bienvenido a la Biblia Online</h2>
+            <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+              Navega por los 66 libros del Antiguo y Nuevo Testamento, busca palabras clave o referencias exactas, resalta tus versículos favoritos y activa el modo lectura inmersiva.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" class="action-button cursor-pointer" @click="showBookSelector = true">
+              <i class="fa-solid fa-book-open text-sm"></i>
+              <span>Explorar 66 libros</span>
+            </button>
+            <button type="button"
+                    @click="selectQuickPassage('isaias', '18')"
+                    class="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 text-sm border border-white/25 transition cursor-pointer">
+              <i class="fa-solid fa-star text-amber-300"></i>
+              <span>Isaías 18 (Tez brillante)</span>
+            </button>
+          </div>
+        </div>
+
+        <template x-if="startVerses.length">
+          <div class="rounded-2xl bg-black/25 border-l-4 border-amber-400 p-4 sm:p-5 space-y-2">
+            <p class="text-sm sm:text-base italic text-amber-50/95 leading-relaxed" x-text="startVerses[0].t"></p>
+            <div class="flex items-center justify-between gap-2 text-xs text-amber-300 font-bold uppercase tracking-wider">
+              <span x-text="`${startPretty}:${startVerses[0].n}`"></span>
+              <span class="text-emerald-200/80 normal-case font-medium">Reina-Valera 1960</span>
+            </div>
+          </div>
+        </template>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-semibold text-emerald-200/80 mr-1">Accesos rápidos:</span>
+          <button type="button" @click="selectQuickPassage('genesis', '1')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Génesis 1</button>
+          <button type="button" @click="selectQuickPassage('salmos', '23')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Salmos 23</button>
+          <button type="button" @click="selectQuickPassage('proverbios', '3')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Proverbios 3</button>
+          <button type="button" @click="selectQuickPassage('juan', '3')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Juan 3</button>
+          <button type="button" @click="selectQuickPassage('romanos', '8')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Romanos 8</button>
+        </div>
       </div>
     </div>
   </template>
 
   {{-- Selector de libros --}}
-  <div class="panel" x-show="showBookSelector" x-transition>
+  <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-7 shadow-sm" x-show="showBookSelector" x-transition>
     <div class="flex justify-between items-center mb-4">
-      <h2 class="text-xl font-semibold text-brand-dark dark:text-brand-light">Selecciona un libro</h2>
-      <button class="chip" @click="showBookSelector = false">Cerrar</button>
+      <h2 class="text-xl font-extrabold text-[#2a3d1f] dark:text-[#8aa446]">Selecciona un libro</h2>
+      <button class="chip font-semibold cursor-pointer" @click="showBookSelector = false">Cerrar</button>
     </div>
     
     <div class="book-selector">
@@ -1125,12 +1175,12 @@
   </div>
 
   {{-- Selector de capítulos --}}
-  <div class="panel" x-show="showChapterSelector && libro" x-transition>
+  <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-7 shadow-sm" x-show="showChapterSelector && libro" x-transition>
     <div class="flex justify-between items-center mb-4">
-      <h2 class="text-xl font-semibold text-brand-dark dark:text-brand-light">
-        <span x-text="libros.find(b => b.slug === libro)?.name || ''"></span> - Selecciona un capítulo
+      <h2 class="text-xl font-extrabold text-[#2a3d1f] dark:text-[#8aa446]">
+        <span x-text="libros.find(b => b.slug === libro)?.name || ''"></span> — Selecciona un capítulo
       </h2>
-      <button class="chip" @click="showChapterSelector = false">Cerrar</button>
+      <button class="chip font-semibold cursor-pointer" @click="showChapterSelector = false">Cerrar</button>
     </div>
     <div class="chapter-selector">
       <template x-for="c in caps" :key="c">
@@ -1149,56 +1199,62 @@
   </div>
 
   {{-- Controles principales --}}
-  <div class="panel space-y-4" x-show="!showBookSelector && !showChapterSelector && !singleVerseMode">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div>
-        <label class="block text-sm font-medium mb-1">Libro</label>
-        <select x-model="libro" @change="cargarCapitulos()" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800">
-          <option value="">Seleccione…</option>
+  <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-6 shadow-sm space-y-5" x-show="!showBookSelector && !showChapterSelector && !singleVerseMode">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+      <div class="md:col-span-4">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Libro</label>
+        <select x-model="libro" @change="cargarCapitulos()" class="w-full rounded-xl border-slate-300 dark:border-gray-700 dark:bg-gray-900 text-sm">
+          <option value="">Seleccione un libro…</option>
           <template x-for="b in libros" :key="b.slug">
             <option :value="b.slug" x-text="b.name"></option>
           </template>
         </select>
       </div>
-      <div>
-        <label class="block text-sm font-medium mb-1">Capítulo</label>
-        <select x-model="cap" @change="cargarCapitulo()" :disabled="!libro" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800">
+      <div class="md:col-span-3">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Capítulo</label>
+        <select x-model="cap" @change="cargarCapitulo()" :disabled="!libro" class="w-full rounded-xl border-slate-300 dark:border-gray-700 dark:bg-gray-900 text-sm">
           <option value="">Seleccione…</option>
           <template x-for="c in caps" :key="c">
             <option :value="c" x-text="c"></option>
           </template>
         </select>
       </div>
-      <div class="flex items-end gap-2">
-        <button class="btn-brand" @click="copiarRefActual()" :disabled="!libro || !cap">
-          Copiar referencia
+      <div class="md:col-span-5 flex flex-wrap items-center gap-2">
+        <button type="button" class="btn-brand rounded-xl px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-50" @click="copiarRefActual()" :disabled="!libro || !cap">
+          <i class="fa-solid fa-copy mr-1.5"></i> Copiar cita
         </button>
-        <button class="chip" @click="showBookSelector = true" :disabled="libros.length === 0">
-          Ver todos
+        <button type="button" class="chip font-semibold cursor-pointer" @click="showBookSelector = true" :disabled="libros.length === 0">
+          <i class="fa-solid fa-book-bookmark"></i> Todos los libros
+        </button>
+        <button type="button" class="chip font-semibold cursor-pointer" @click="showSettings = !showSettings">
+          <i class="fa-solid fa-sliders text-emerald-600 dark:text-emerald-400"></i> Lectura
         </button>
       </div>
     </div>
 
     {{-- Buscador --}}
-    <div class="mt-4">
-      <label class="block text-sm font-medium mb-1">Buscar en toda la Biblia</label>
+    <div class="pt-1">
+      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Buscar en toda la Biblia</label>
       <div class="relative">
         <input type="text"
                x-model="q"
                @input="onSearchInput"
-               placeholder="Ej: dios amor, 'tez brillante', esperanza"
-               class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800 pr-10" />
-        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+               placeholder="Ej: dios amor, 'tez brillante', Juan 3:16, esperanza…"
+               class="w-full rounded-xl border-slate-300 dark:border-gray-700 dark:bg-gray-900 pr-10 text-sm" />
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 gap-2">
+          <button type="button" x-show="q.length" @click="q = ''; errorBusqueda = ''" class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer" title="Limpiar búsqueda">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
       </div>
-      <div class="mt-1 text-sm">
+      <div class="mt-1.5 text-sm">
         <span class="text-gray-500 dark:text-gray-400" x-show="q.length && !cargandoBusqueda && !errorBusqueda">
           <span x-text="resultado.total"></span> resultados para "<span x-text="resultado.q"></span>".
         </span>
-        <span class="text-brand-dark dark:text-brand-light" x-show="cargandoBusqueda">Cargando…</span>
+        <span class="text-[#2a3d1f] dark:text-[#8aa446] font-semibold" x-show="cargandoBusqueda">Buscando…</span>
         <span class="text-red-600 dark:text-red-400" x-show="errorBusqueda" x-text="errorBusqueda"></span>
       </div>
       
@@ -1211,23 +1267,23 @@
             </svg>
             Búsquedas frecuentes:
           </span>
-          <button class="text-[10px] text-red-500 hover:underline" @click="clearSearchHistory()">Limpiar</button>
+          <button class="text-[11px] text-rose-500 hover:underline cursor-pointer" @click="clearSearchHistory()">Limpiar</button>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <template x-for="item in searchHistory" :key="item.term">
-            <button class="chip text-xs bg-gray-100 hover:bg-brand-light dark:bg-gray-800 dark:hover:bg-brand-dark flex items-center gap-1.5"
+            <button class="chip text-xs bg-slate-100 hover:bg-emerald-50 dark:bg-gray-900 dark:hover:bg-gray-700 flex items-center gap-1.5 cursor-pointer"
                     @click="q = item.term; buscar()">
               <span x-text="item.term"></span>
-              <span class="badge bg-brand-dark dark:bg-brand-light text-white text-[9px] px-1.5 rounded-full" x-text="item.count"></span>
+              <span class="bg-[#2a3d1f] dark:bg-[#8aa446] text-white dark:text-slate-950 font-bold text-[10px] px-1.5 py-0.2 rounded-full" x-text="item.count"></span>
             </button>
           </template>
         </div>
       </div>
       
-      <!-- Bloque de anuncios Adsense -->
-      <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 flex justify-center">
+      <!-- Bloque de anuncios Adsense (colapsable sin hueco cuando está bloqueado) -->
+      <div class="mt-3 flex justify-center overflow-hidden">
         <ins class="adsbygoogle"
-             style="display:block; width:100%; min-height:90px;"
+             style="display:block; width:100%;"
              data-ad-format="fluid"
              data-ad-layout-key="-fb+5w+4e-db+86"
              data-ad-client="ca-pub-2633231257763494"
@@ -1239,15 +1295,15 @@
     </div>
 
     {{-- Opciones de visualización --}}
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-gray-700/70">
       <div class="flex items-center gap-2 flex-wrap">
-        <button class="chip" @click="toggleReadingMode" :class="{ 'bg-brand-dark text-white': readingMode }">
+        <button type="button" class="chip cursor-pointer" @click="toggleReadingMode" :class="readingMode ? '!bg-[#2a3d1f] !text-white !border-[#2a3d1f] dark:!bg-[#8aa446] dark:!text-slate-950' : ''">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
           Modo lectura
         </button>
-        <button class="chip" @click="togglePagination" :class="{ 'bg-brand-dark text-white': usePagination }" x-show="versiculos.length > 20">
+        <button type="button" class="chip cursor-pointer" @click="togglePagination" :class="usePagination ? '!bg-[#2a3d1f] !text-white !border-[#2a3d1f] dark:!bg-[#8aa446] dark:!text-slate-950' : ''" x-show="versiculos.length > 20">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V2" />
           </svg>
@@ -1255,7 +1311,7 @@
         </button>
         
         <!-- Botón de descarga offline -->
-        <button class="chip flex items-center gap-1.5" @click="preloadBible()" :disabled="preloadStatus === 'loading'" :class="{ 'bg-blue-600 text-white': preloadStatus === 'success', 'bg-yellow-500 text-black': preloadStatus === 'loading' }">
+        <button type="button" class="chip flex items-center gap-1.5 cursor-pointer" @click="preloadBible()" :disabled="preloadStatus === 'loading'" :class="{ '!bg-blue-600 !text-white !border-blue-600': preloadStatus === 'success', '!bg-amber-400 !text-slate-950': preloadStatus === 'loading' }">
           <template x-if="preloadStatus === 'idle'">
             <span class="flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1278,25 +1334,39 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              Biblia Descargada
+              Biblia Offline lista
             </span>
           </template>
         </button>
       </div>
       <div class="flex items-center gap-2">
-        <label class="text-sm font-medium">Tamaño de fuente:</label>
-        <input type="range" min="14" max="24" x-model="fontSize" @input="updateFontSize" class="w-24">
+        <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Letra:</label>
+        <input type="range" min="14" max="24" x-model="fontSize" @input="updateFontSize" class="w-24 accent-emerald-700">
+        <span class="text-xs font-mono text-slate-500 dark:text-slate-400 w-9" x-text="fontSize + 'px'"></span>
       </div>
     </div>
   </div>
 
   {{-- Lector de capítulo --}}
   <template x-if="versiculos.length && !q && !singleVerseMode">
-    <div class="panel mt-6">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-xl font-semibold text-brand-dark dark:text-brand-light" x-text="tituloCap"></h2>
-        <div class="text-sm text-gray-500 dark:text-gray-400" x-show="versiculos.length">
-          <span x-text="versiculos.length"></span> versículos
+    <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-7 shadow-sm mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-[#2a3d1f] dark:text-[#8aa446]" x-text="tituloCap"></h2>
+          <div class="text-xs text-gray-500 dark:text-gray-400" x-show="versiculos.length">
+            <span x-text="versiculos.length"></span> versículos
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" @click="prevChapter()" :disabled="!hasPrevChapter()"
+                  class="chip text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-chevron-left text-[10px]"></i> Cap. anterior
+          </button>
+          <button type="button" @click="nextChapter()" :disabled="!hasNextChapter()"
+                  class="chip text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            Cap. siguiente <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
         </div>
       </div>
       
@@ -1369,6 +1439,18 @@
         </button>
       </div>
       
+      {{-- Navegación inferior entre capítulos --}}
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-gray-700/70 flex items-center justify-between gap-3">
+        <button type="button" @click="prevChapter()" :disabled="!hasPrevChapter()"
+                class="chip text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i> Capítulo anterior
+        </button>
+        <button type="button" @click="nextChapter()" :disabled="!hasNextChapter()"
+                class="chip text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          Capítulo siguiente <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </button>
+      </div>
+
       {{-- Copyright en lector de capítulo --}}
       <div class="copyright-notice">
         <span class="bible-version">Biblia Reina-Valera 1960</span> - 
@@ -1406,8 +1488,8 @@
       </div>
       
       <!-- Coincidencia exacta -->
-      <div x-show="resultado.exact_match" class="mb-4 p-4 border border-brand-light bg-brand-light/10 dark:bg-brand-dark/20 rounded-lg">
-        <h4 class="text-md font-bold text-brand-dark dark:text-brand-light flex items-center gap-1.5">
+      <div x-show="resultado.exact_match" class="mb-4 p-4 border border-[#8aa446]/60 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-2xl">
+        <h4 class="text-md font-bold text-[#2a3d1f] dark:text-[#8aa446] flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
           </svg>
@@ -1634,7 +1716,12 @@
 
   {{-- PANEL DE CONFIGURACIÓN --}}
   <div class="settings-panel" :class="{ 'open': showSettings }">
-    <h3 class="settings-title">Configuración de lectura</h3>
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="settings-title !mb-0">Configuración de lectura</h3>
+      <button type="button" @click="showSettings = false" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-gray-700 flex items-center justify-center text-slate-500 cursor-pointer" aria-label="Cerrar ajustes">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
     
     <div class="settings-option">
       <label class="settings-label">Tamaño de fuente</label>
@@ -2404,6 +2491,45 @@ function biblia() {
       this.cap = chapter;
       this.showChapterSelector = false;
       this.cargarCapitulo();
+    },
+
+    selectQuickPassage(slug, chapter) {
+      this.libro = slug;
+      this.q = '';
+      this.cargarCapitulos().then(() => {
+        this.cap = String(chapter);
+        this.showBookSelector = false;
+        this.showChapterSelector = false;
+        this.cargarCapitulo();
+      });
+    },
+
+    hasPrevChapter() {
+      const idx = this.caps.map(String).indexOf(String(this.cap));
+      return idx > 0;
+    },
+
+    hasNextChapter() {
+      const idx = this.caps.map(String).indexOf(String(this.cap));
+      return idx !== -1 && idx < this.caps.length - 1;
+    },
+
+    prevChapter() {
+      const idx = this.caps.map(String).indexOf(String(this.cap));
+      if (idx > 0) {
+        this.cap = String(this.caps[idx - 1]);
+        this.cargarCapitulo();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+
+    nextChapter() {
+      const idx = this.caps.map(String).indexOf(String(this.cap));
+      if (idx !== -1 && idx < this.caps.length - 1) {
+        this.cap = String(this.caps[idx + 1]);
+        this.cargarCapitulo();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     },
 
     // ----- Hash tipo #Juan-3:16 -----

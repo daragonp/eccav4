@@ -27,6 +27,7 @@ class PublicPagesLayoutTest extends TestCase
             '/newsweek'    => 'Mensaje de la semana',
             '/opinion'     => 'Mirada Afro',
             '/bischool-home' => 'Estudios y cultos anteriores',
+            '/biblia'        => 'Biblia en línea',
         ];
 
         foreach ($routes as $uri => $expectedText) {
