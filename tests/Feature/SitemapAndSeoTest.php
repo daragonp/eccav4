@@ -86,9 +86,15 @@ class SitemapAndSeoTest extends TestCase
     public function test_google_analytics_renders_only_when_valid_id_is_configured(): void
     {
         config(['services.google_analytics.measurement_id' => null]);
-        $this->get('/donate')->assertOk()->assertDontSee('googletagmanager.com/gtag/js', false);
+        $this->get('/donate')
+            ->assertOk()
+            ->assertDontSee('googletagmanager.com/gtag/js', false)
+            ->assertDontSee('googletagmanager.com/gtm.js', false);
 
         config(['services.google_analytics.measurement_id' => 'G-TEST123456']);
         $this->get('/donate')->assertOk()->assertSee('googletagmanager.com/gtag/js?id=G-TEST123456', false);
+
+        config(['services.google_analytics.measurement_id' => 'GTM-5V4N6P8Q']);
+        $this->get('/donate')->assertOk()->assertSee('googletagmanager.com/gtm.js?id=GTM-5V4N6P8Q', false);
     }
 }

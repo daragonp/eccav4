@@ -6,6 +6,50 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 @php
+  $googleTagId  = trim((string) config('services.google_analytics.measurement_id'));
+  $isGtmTag     = $googleTagId !== '' && preg_match('/^GTM-[A-Z0-9]+$/i', $googleTagId) === 1;
+  $isGa4Tag     = $googleTagId !== '' && preg_match('/^G-[A-Z0-9]+$/i', $googleTagId) === 1;
+@endphp
+@if($isGtmTag)
+  {{-- Google Tag / Tag Manager --}}
+  <script async src="https://www.googletagmanager.com/gtm.js?id={{ $googleTagId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', @json($googleTagId));
+    (function(){
+      var initial = true;
+      document.addEventListener('turbo:load', function () {
+        if (initial) { initial = false; return; }
+        window.dataLayer.push({
+          event: 'page_view',
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname
+        });
+      });
+    })();
+  </script>
+@elseif($isGa4Tag)
+  {{-- Google Analytics 4 --}}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ $googleTagId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', @json($googleTagId), { send_page_view: false });
+    document.addEventListener('turbo:load', function () {
+      gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname
+      });
+    });
+  </script>
+@endif
+
+@php
   $seoPageTitle   = trim($__env->yieldContent('title', 'Tez Brillante'));
   $seoOgTitle     = trim($__env->yieldContent('og_title')) ?: ($seoPageTitle . ' - Emancipación Cristiana Afro');
   $seoDescription = trim($__env->yieldContent('meta_description')) ?: 'Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante: emisora cristiana 24/7, cultos dominicales, Palabras de Vida, Biblia en línea y recursos bíblicos.';
@@ -116,26 +160,6 @@
 
 <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
 @stack('schema')
-@php
-  $gaMeasurementId = trim((string) config('services.google_analytics.measurement_id'));
-  $hasValidGaId = $gaMeasurementId !== '' && preg_match('/^G-[A-Z0-9]+$/i', $gaMeasurementId);
-@endphp
-@if($hasValidGaId)
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaMeasurementId }}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', @json($gaMeasurementId), { send_page_view: false });
-    document.addEventListener('turbo:load', function () {
-      gtag('event', 'page_view', {
-        page_title: document.title,
-        page_location: window.location.href,
-        page_path: window.location.pathname
-      });
-    });
-  </script>
-@endif
 @stack('head')
 <script src="https://kit.fontawesome.com/71f1c28685.js" crossorigin="anonymous"></script>
 </head>
