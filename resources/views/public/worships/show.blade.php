@@ -1,6 +1,12 @@
 @extends('layouts.main')
 
-@section('title', $worship->title . ' - Emancipación Cristiana Afro')
+@section('title', $worship->title)
+@section('og_title', $worship->title . ' · Culto Dominical E.C.C.A')
+@section('og_type', 'article')
+@section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags((string) ($worship->ai_summary ?: $worship->abstract ?: 'Escucha y consulta este mensaje del Culto Dominical de Emancipación Comunidad Cristiana Afro (E.C.C.A).'))), 160))
+@if($worship->image_url)
+@section('og_image', $worship->image_url)
+@endif
 
 @section('content')
 <div class="max-w-5xl mx-auto">

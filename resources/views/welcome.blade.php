@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
-@section('title', 'Tez brillante')
+@section('title', 'Tez Brillante · Inicio')
+@section('meta_description', 'Portal oficial de Emancipación Comunidad Cristiana Afro (E.C.C.A): emisora cristiana 24/7, cultos dominicales, Palabra de Vida diaria, Biblia en línea y biblioteca espiritual.')
 
 @section('content')
   @include('partials.live-banner')

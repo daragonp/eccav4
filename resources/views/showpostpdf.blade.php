@@ -1,6 +1,11 @@
 @extends('layouts.main')
 
-@section('title', "$postpdf->title")
+@section('title', $postpdf?->title ?? 'Publicación')
+@section('og_type', 'article')
+@section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags((string) ($postpdf?->abstract ?: 'Artículo y documento publicado en Emancipación Comunidad Cristiana Afro (E.C.C.A).'))), 160))
+@if($postpdf?->image_url)
+@section('og_image', $postpdf->image_url)
+@endif
 <style>
     audio, h2, h5{
       text-align: center;

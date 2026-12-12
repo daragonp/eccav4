@@ -42,9 +42,69 @@
   'resources/js/radio-player.js',
 ])
 
+@php
+  $seoPageTitle   = trim($__env->yieldContent('title', 'Tez Brillante'));
+  $seoOgTitle     = trim($__env->yieldContent('og_title')) ?: ($seoPageTitle . ' - Emancipación Cristiana Afro');
+  $seoDescription = trim($__env->yieldContent('meta_description')) ?: 'Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante: emisora cristiana 24/7, cultos dominicales, Palabras de Vida, Biblia en línea y recursos bíblicos.';
+  $seoCanonical   = trim($__env->yieldContent('canonical')) ?: url()->current();
+  $seoImage       = trim($__env->yieldContent('og_image')) ?: asset('images/logo/logo.png');
+  $seoType        = trim($__env->yieldContent('og_type')) ?: 'website';
+  $seoRobots      = trim($__env->yieldContent('meta_robots')) ?: 'index, follow, max-image-preview:large';
+
+  $orgSchema = [
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+      [
+        '@type'  => ['Organization', 'RadioStation'],
+        'name'   => 'Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante',
+        'url'    => url('/'),
+        'logo'   => asset('images/logo/logo.png'),
+        'email'  => 'radio@emancipacioncristianaafro.org',
+        'sameAs' => [
+          'https://www.youtube.com/@tezbrillante',
+          'https://www.instagram.com/tez_brillante/',
+          'https://tunein.com/radio/Radio-Emancipacin-Cristiana-Afro-s292735/',
+        ],
+      ],
+      [
+        '@type' => 'WebSite',
+        'name'  => 'Tez Brillante · E.C.C.A',
+        'url'   => url('/'),
+        'inLanguage' => 'es-CO',
+        'potentialAction' => [
+          '@type' => 'SearchAction',
+          'target' => url('/search') . '?search={search_term_string}',
+          'query-input' => 'required name=search_term_string',
+        ],
+      ],
+    ],
+  ];
+@endphp
+
+<title>{{ $seoPageTitle }} - Emancipación Cristiana Afro</title>
+<meta name="description" content="{{ $seoDescription }}" />
+<meta name="robots" content="{{ $seoRobots }}" />
+<link rel="canonical" href="{{ $seoCanonical }}" />
+
+{{-- Open Graph (WhatsApp, Facebook, LinkedIn) --}}
+<meta property="og:site_name" content="Tez Brillante · E.C.C.A" />
+<meta property="og:locale" content="es_CO" />
+<meta property="og:type" content="{{ $seoType }}" />
+<meta property="og:title" content="{{ $seoOgTitle }}" />
+<meta property="og:description" content="{{ $seoDescription }}" />
+<meta property="og:url" content="{{ $seoCanonical }}" />
+<meta property="og:image" content="{{ $seoImage }}" />
+
+{{-- Twitter / X Cards --}}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $seoOgTitle }}" />
+<meta name="twitter:description" content="{{ $seoDescription }}" />
+<meta name="twitter:image" content="{{ $seoImage }}" />
+
+<script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}</script>
+@stack('schema')
 @stack('head')
 <script src="https://kit.fontawesome.com/71f1c28685.js" crossorigin="anonymous"></script>
-<title>@yield('title') - Emancipación Cristiana Afro</title>
 </head>
 
 <body class="font-sans antialiased bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">

@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
 @section('title', 'Política de Privacidad')
+@section('meta_description', 'Política de privacidad y tratamiento de datos personales de Emancipación Comunidad Cristiana Afro (E.C.C.A) conforme a la Ley 1581 de 2012 en Colombia.')
 
 @section('page-hero')
   <div class="space-y-4">

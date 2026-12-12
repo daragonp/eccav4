@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
-@section('title', 'Biblia')
+@section('title', 'Biblia en línea')
+@section('meta_description', 'Lee, busca y estudia los 66 libros de la Santa Biblia en español en Tez Brillante (E.C.C.A) con buscador por versículo, capítulo y exportación.')
 
 @push('head')
   <style>

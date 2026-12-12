@@ -1,6 +1,12 @@
 @extends('layouts.main')
 
-@section('title', $resource->title . ' - Biblioteca - Emancipación Cristiana Afro')
+@section('title', $resource->title . ' · Biblioteca')
+@section('og_title', $resource->title . ' · Biblioteca Tez Brillante')
+@section('og_type', 'article')
+@section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags((string) ($resource->description ?: 'Consulta y descarga este recurso bíblico y espiritual en la Biblioteca de Tez Brillante (E.C.C.A).'))), 160))
+@if($resource->cover_url)
+@section('og_image', $resource->cover_url)
+@endif
 
 @section('content')
 <div class="max-w-5xl mx-auto">

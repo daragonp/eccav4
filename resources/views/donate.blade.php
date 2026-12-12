@@ -1,6 +1,8 @@
 @extends('layouts.main')
 
 @section('title', 'Donaciones')
+@section('meta_description', 'Intercede, comparte y dona por el Ministerio Emancipación (E.C.C.A) usando Llave Bre-B @EMANCIPACION o PayU. Sostén nuestra emisora cristiana 24/7 y obra misionera.')
+@section('og_image', asset('images/donate/bre-b-emancipacion.jpg'))
 
 @section('page-hero')
   <div class="max-w-5xl mx-auto">

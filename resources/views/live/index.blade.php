@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
 @section('title', 'Culto en Vivo')
+@section('meta_description', 'Mira el Culto Dominical en Vivo de Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante y accede a nuestras plataformas de transmisión en directo.')
 
 @section('content')
 <section aria-labelledby="live-title" class="page-container mb-10">

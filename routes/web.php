@@ -24,6 +24,7 @@ use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\LiveController;
 use App\Http\Controllers\Admin\LiveSettingController;
+use App\Http\Controllers\SitemapController;
 
 
 require __DIR__ . '/auth.php';
@@ -323,6 +324,9 @@ Route::get('/library/{slug}', [LibraryController::class, 'publicShow'])
 
 // Ruta sobre el sistema, versión SemVer y stack tecnológico
 Route::get('/about', [AboutController::class, 'index'])->name('about');
+
+// Sitemap XML dinámico para buscadores (Google Search Console, Bing)
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Fallback al final de todas las rutas
 Route::fallback(function () {

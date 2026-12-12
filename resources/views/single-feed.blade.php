@@ -1,6 +1,11 @@
 @extends('layouts.main')
 
-@section('title', 'Versículo del día')
+@section('title', 'Palabra de Vida · ' . \Carbon\Carbon::parse($verse->date)->locale('es')->isoFormat('D [de] MMMM [de] YYYY'))
+@section('og_type', 'article')
+@section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags((string) ($verse->reference ?: $verse->text ?: 'Reflexión diaria Palabra de Vida de Emancipación Comunidad Cristiana Afro (E.C.C.A).'))), 160))
+@if($verse->image_url)
+@section('og_image', $verse->image_url)
+@endif
 
 @push('head')
   <style>[x-cloak]{display:none!important}</style>
