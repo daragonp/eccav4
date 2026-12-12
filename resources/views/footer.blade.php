@@ -1,136 +1,189 @@
-<footer class="custom-footer py-10 bg-[var(--green-dark)] text-white dark:bg-gray-900 dark:text-gray-100">
-  <div class="mx-auto max-w-7xl px-4">
+<footer class="relative overflow-hidden bg-linear-to-b from-[#1f3016] via-[#172410] to-[#0f170a] text-white dark:from-gray-900 dark:via-gray-950 dark:to-black border-t border-white/10">
+  {{-- Línea decorativa superior --}}
+  <div class="h-1 w-full bg-linear-to-r from-[#2a3d1f] via-amber-400 to-[#8aa446]"></div>
 
-    {{-- columnas principales --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  {{-- Glow ambiental --}}
+  <div class="pointer-events-none absolute -top-24 right-0 w-80 h-80 rounded-full bg-amber-400/5 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-emerald-400/5 blur-3xl"></div>
 
-      {{-- Legal --}}
-      <section aria-labelledby="footer-legal">
-        <h2 id="footer-legal" class="text-sm uppercase tracking-wide font-extrabold text-yellow-400 mb-4">
-          Legal
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+
+    {{-- Grid principal moderno en 4 columnas --}}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+
+      {{-- Columna 1: Identidad & Donaciones --}}
+      <section aria-labelledby="footer-brand" class="lg:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="{{ asset('images/logo/logo.png') }}" alt="ECCA Logo" class="h-11 w-auto rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
+          <div>
+            <h2 id="footer-brand" class="text-base font-black tracking-tight text-white">
+              Emancipación Cristiana Afro
+            </h2>
+            <p class="text-xs text-emerald-300/90 font-medium">E.C.C.A • Radio &amp; Ministerio</p>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-white/75 leading-relaxed max-w-sm">
+          Compartiendo la Palabra de Dios, culto dominical en vivo, estudio bíblico y alabanza continua las 24 horas.
+        </p>
+
+        <div class="pt-1">
+          <a href="{{ route('donate') }}"
+             class="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-md hover:brightness-105 transition">
+            <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
+            <span>Donar con Bre-B (@EMANCIPACION)</span>
+          </a>
+        </div>
+      </section>
+
+      {{-- Columna 2: Menú de navegación --}}
+      <section aria-labelledby="footer-nav" class="lg:col-span-3">
+        <h2 id="footer-nav" class="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-4 flex items-center gap-2">
+          <span class="w-4 h-0.5 bg-amber-400 rounded-full"></span>
+          Explorar
         </h2>
-        <ul class="space-y-2">
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
           <li>
-            <a href="{{ url('privacy') }}"
-               class="inline-flex items-center gap-2 text-white/90 hover:text-white focus:outline-none
-                      focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2
-                      focus-visible:ring-offset-[var(--green-dark)] dark:focus-visible:ring-offset-gray-900">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>Política de tratamiento de datos personales</span>
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i> Inicio
             </a>
           </li>
           <li>
-            <a href="{{ url('rights') }}"
-               class="inline-flex items-center gap-2 text-white/90 hover:text-white focus:outline-none
-                      focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2
-                      focus-visible:ring-offset-[var(--green-dark)] dark:focus-visible:ring-offset-gray-900">
-              <i class="fa-solid fa-gavel"></i>
-              <span>Derechos del titular</span>
+            <a href="{{ url('en-vivo') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-rose-400"></i> En Vivo
             </a>
           </li>
           <li>
-            <a href="{{ url('pqr') }}"
-               class="inline-flex items-center gap-2 text-white/90 hover:text-white focus:outline-none
-                      focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2
-                      focus-visible:ring-offset-[var(--green-dark)] dark:focus-visible:ring-offset-gray-900">
-              <i class="fa-solid fa-comments"></i>
-              <span>PQR en línea</span>
+            <a href="{{ url('worship') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i> Cultos
+            </a>
+          </li>
+          <li>
+            <a href="{{ url('worship-home') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i> Palabra
+            </a>
+          </li>
+          <li>
+            <a href="{{ url('biblia') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i> Biblia
+            </a>
+          </li>
+          <li>
+            <a href="{{ url('library') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i> Biblioteca
+            </a>
+          </li>
+          <li>
+            <a href="{{ url('lumbrera') }}" class="inline-flex items-center gap-1.5 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i> Programas
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('donate') }}" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i> Donaciones
             </a>
           </li>
         </ul>
       </section>
 
-      {{-- Contacto --}}
-      <section aria-labelledby="footer-contact">
-        <h2 id="footer-contact" class="text-sm uppercase tracking-wide font-extrabold text-yellow-400 mb-4">
-          Contáctanos
-        </h2>
-        <ul class="space-y-2">
-          <li>
-            <a href="mailto:radio@emancipacioncristianaafro.org"
-               class="inline-flex items-center gap-2 text-white/90 hover:text-white focus:outline-none
-                      focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2
-                      focus-visible:ring-offset-[var(--green-dark)] dark:focus-visible:ring-offset-gray-900">
-              <i class="fa-solid fa-envelope"></i>
-              <span>radio@emancipacioncristianaafro.org</span>
-            </a>
-          </li>
-        </ul>
+      {{-- Columna 3: Legal y Contacto --}}
+      <section aria-labelledby="footer-legal" class="lg:col-span-3 space-y-4">
+        <div>
+          <h2 id="footer-legal" class="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-3 flex items-center gap-2">
+            <span class="w-4 h-0.5 bg-amber-400 rounded-full"></span>
+            Legal &amp; Contacto
+          </h2>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="{{ url('privacy') }}"
+                 class="inline-flex items-center gap-2 text-white/80 hover:text-white transition">
+                <i class="fa-solid fa-shield-halved text-xs text-emerald-400"></i>
+                <span>Tratamiento de datos</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ url('rights') }}"
+                 class="inline-flex items-center gap-2 text-white/80 hover:text-white transition">
+                <i class="fa-solid fa-gavel text-xs text-emerald-400"></i>
+                <span>Derechos del titular</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ url('pqr') }}"
+                 class="inline-flex items-center gap-2 text-white/80 hover:text-white transition">
+                <i class="fa-solid fa-comments text-xs text-emerald-400"></i>
+                <span>PQR en línea</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:radio@emancipacioncristianaafro.org"
+                 class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition break-all">
+                <i class="fa-solid fa-envelope text-xs text-amber-300"></i>
+                <span>radio@emancipacioncristianaafro.org</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
 
-      {{-- Otros enlaces (chips) --}}
-      <section aria-labelledby="footer-links">
-        <h2 id="footer-links" class="text-sm uppercase tracking-wide font-extrabold text-yellow-400 mb-4">
-          Otros enlaces
+      {{-- Columna 4: Ecosistema & Acceso --}}
+      <section aria-labelledby="footer-links" class="lg:col-span-2">
+        <h2 id="footer-links" class="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-4 flex items-center gap-2">
+          <span class="w-4 h-0.5 bg-amber-400 rounded-full"></span>
+          Comunidad
         </h2>
 
         <div class="flex flex-wrap gap-2">
+          <a href="https://tunein.com/radio/Radio-Emancipacin-Cristiana-Afro-s292735/"
+             target="_blank" rel="noopener" title="TuneIn"
+             class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
+            <img src="{{ asset('images/brands/tunein.webp') }}" class="h-3.5 w-3.5" alt="TuneIn">
+            <span>TuneIn</span>
+          </a>
+
+          <a href="https://www.youtube.com/@tezbrillante"
+             target="_blank" rel="noopener" title="YouTube"
+             class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-red-600/80 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
+            <i class="fa-brands fa-youtube text-red-400"></i>
+            <span>YouTube</span>
+          </a>
+
+          <a href="https://www.instagram.com/tez_brillante/"
+             target="_blank" rel="noopener" title="Instagram"
+             class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-pink-600/70 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
+            <i class="fa-brands fa-instagram text-pink-300"></i>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://webmail1.hostinger.co/" target="_blank" rel="noopener" title="Correo"
+             class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
+            <i class="fa-solid fa-square-envelope text-amber-300"></i>
+            <span>Correo</span>
+          </a>
+
           @auth
             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
+
+            <a href="{{ url('dashboard') }}" title="Dashboard"
+               class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/30 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition">
+              <i class="fa-solid fa-table-columns"></i>
+              <span>Dashboard</span>
+            </a>
 
             <a href="#"
                onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                title="Cerrar sesión"
-               class="inline-flex items-center gap-2 rounded-full border border-white/35 px-3 py-1.5 text-sm
-                      hover:bg-white/10 dark:hover:bg-white/5 transition
-                      focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
-                      focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--green-dark)]
-                      dark:focus-visible:ring-offset-gray-900">
+               class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-rose-600/70 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
               <i class="fa-solid fa-right-from-bracket"></i>
-              Cerrar sesión
-            </a>
-
-            <a href="{{ url('dashboard') }}" title="Dashboard"
-               class="inline-flex items-center gap-2 rounded-full border border-white/35 px-3 py-1.5 text-sm
-                      hover:bg-white/10 dark:hover:bg-white/5 transition
-                      focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
-                      focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--green-dark)]
-                      dark:focus-visible:ring-offset-gray-900">
-              <i class="fa-solid fa-table-columns"></i>
-              Dashboard
+              <span>Salir</span>
             </a>
           @else
             <a href="{{ route('login') }}" title="Iniciar sesión"
-               class="inline-flex items-center gap-2 rounded-full border border-white/35 px-3 py-1.5 text-sm
-                      hover:bg-white/10 dark:hover:bg-white/5 transition
-                      focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
-                      focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--green-dark)]
-                      dark:focus-visible:ring-offset-gray-900">
-              <i class="fa-solid fa-right-to-bracket"></i>
-              Iniciar sesión
+               class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition">
+              <i class="fa-solid fa-right-to-bracket text-emerald-300"></i>
+              <span>Ingresar</span>
             </a>
           @endauth
-
-          <a href="https://webmail1.hostinger.co/" target="_blank" rel="noopener" title="Correo"
-             class="inline-flex items-center gap-2 rounded-full border border-white/35 px-3 py-1.5 text-sm
-                    hover:bg-white/10 dark:hover:bg-white/5 transition
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
-                    focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--green-dark)]
-                    dark:focus-visible:ring-offset-gray-900">
-            <i class="fa-solid fa-square-envelope"></i>
-            Correo
-          </a>
-
-          <a href="#" target="_blank" rel="noopener" title="Ayuda"
-             class="inline-flex items-center gap-2 rounded-full border border-white/35 px-3 py-1.5 text-sm
-                    hover:bg-white/10 dark:hover:bg-white/5 transition
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
-                    focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--green-dark)]
-                    dark:focus-visible:ring-offset-gray-900">
-            <i class="fa-solid fa-circle-question"></i>
-            Ayuda
-          </a>
-
-          <a href="https://tunein.com/radio/Radio-Emancipacin-Cristiana-Afro-s292735/"
-             target="_blank" rel="noopener" title="TuneIn"
-             class="inline-flex items-center gap-2 rounded-full border border-white/35 px-3 py-1.5 text-sm
-                    hover:bg-white/10 dark:hover:bg-white/5 transition
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
-                    focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--green-dark)]
-                    dark:focus-visible:ring-offset-gray-900">
-            <img src="{{ asset('images/brands/tunein.webp') }}" class="h-4 w-4" alt="TuneIn">
-            TuneIn
-          </a>
         </div>
       </section>
     </div>
@@ -142,25 +195,25 @@
       $footerCommitUrl = $versionService->getCommitUrl();
     @endphp
 
-    {{-- separador + barra inferior --}}
-    <hr class="mt-8 mb-4 border-white/25 dark:border-white/10">
+    {{-- Separador + barra inferior --}}
+    <hr class="mt-10 mb-5 border-white/15">
 
-    <div class="pt-1 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs md:text-sm">
-      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-        <span>&copy; {{ date('Y') }} Derechos Reservados - Emancipación Cristiana Afro</span>
-        <span class="opacity-60">|</span>
-        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-yellow-300 font-mono text-xs transition" title="Ver información del sistema y registro de cambios">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-white/75">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span>&copy; {{ date('Y') }} Emancipación Cristiana Afro • Todos los derechos reservados</span>
+        <span class="opacity-40">|</span>
+        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-amber-300 font-mono text-xs transition" title="Ver información del sistema y registro de cambios">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           {{ $footerVersion }}
         </a>
         @if($footerCommitUrl)
-          <a href="{{ $footerCommitUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 opacity-80 hover:opacity-100 hover:text-white transition font-mono text-xs" title="Ver compilación en GitHub">
+          <a href="{{ $footerCommitUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white transition font-mono text-xs" title="Ver compilación en GitHub">
             <i class="fa-brands fa-github text-xs"></i>
             <span>{{ $footerCommit }}</span>
           </a>
         @endif
       </div>
-      <img src="{{ asset('images/brands/logoda.png') }}" class="h-5 w-5 md:ml-auto" alt="Logo DA">
+      <img src="{{ asset('images/brands/logoda.png') }}" class="h-5 w-5 opacity-85 hover:opacity-100 transition" alt="Logo DA">
     </div>
 
   </div>

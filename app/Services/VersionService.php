@@ -325,6 +325,17 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.1',
+                'date'    => '2026-12-11',
+                'title'   => 'QR Bre-B Protegido con Integridad SHA-256 y Rediseño de Topbar y Footer',
+                'highlights' => [
+                    'Integración de escaneo por código QR Bre-B en /donate con verificación criptográfica SHA-256 en servidor (fijada en .env fuera de la base de datos), bloqueo automático ante alteraciones, guardia DOM en navegador y cabeceras anti-clickjacking.',
+                    'Nuevo comando Artisan `breb:pin` para fijar el hash SHA-256 del código QR oficial emitido por el banco.',
+                    'Rediseño moderno de la barra de navegación superior (topbar) en cápsula glassmorphic con indicador pulsante En Vivo y toggle de tema estilizado.',
+                    'Renovación del menú del pie de página (footer) en 4 columnas con navegación rápida, acceso directo a Donaciones Bre-B, redes y estado del sistema.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.0',
                 'date'    => '2026-12-11',
                 'title'   => 'Nuevo Slider de Un Solo Medio y Sección de Donaciones Bre-B',

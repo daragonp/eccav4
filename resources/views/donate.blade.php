@@ -17,12 +17,20 @@
 @endsection
 
 @section('content')
+@php
+  $brebKey    = $brebQr['key'] ?? '@EMANCIPACION';
+  $brebHolder = $brebQr['holder'] ?? 'Emancipación Comunidad Cristiana Afro';
+  $qrVerified = !empty($brebQr['verified']) && !empty($brebQr['data_uri']);
+  $qrTampered = !empty($brebQr['tampered']);
+@endphp
+
 <div class="max-w-5xl mx-auto space-y-8"
      x-data="{
         copied: false,
         shared: false,
+        qrCompromised: false,
         copyKey() {
-            navigator.clipboard.writeText('@EMANCIPACION').then(() => {
+            navigator.clipboard.writeText(@js($brebKey)).then(() => {
                 this.copied = true;
                 setTimeout(() => this.copied = false, 2500);
             });
@@ -30,7 +38,7 @@
         sharePage() {
             const shareData = {
                 title: 'Donaciones — Ministerio Emancipación (E.C.C.A)',
-                text: 'Intercede, comparte y dona por el Ministerio Emancipación a través de la llave Bre-B @EMANCIPACION.',
+                text: 'Intercede, comparte y dona por el Ministerio Emancipación a través de la llave Bre-B ' + @js($brebKey) + '.',
                 url: window.location.href
             };
             if (navigator.share) {
@@ -79,10 +87,10 @@
         <div class="lg:col-span-6">
           <a href="{{ asset('images/donate/bre-b-emancipacion.jpg') }}"
              data-lightbox="donate-breb"
-             data-title="Dona a Llave Bre-B @EMANCIPACION — Ministerio Emancipación"
+             data-title="Dona a Llave Bre-B {{ $brebKey }} — Ministerio Emancipación"
              class="block group relative rounded-2xl overflow-hidden shadow-2xl ring-2 ring-amber-400/50 hover:ring-amber-300 transition-all duration-300 bg-amber-400/10">
             <img src="{{ asset('images/donate/bre-b-emancipacion.jpg') }}"
-                 alt="Dona a Llave Bre-B @EMANCIPACION — Intercede, comparte y dona por el Ministerio Emancipación"
+                 alt="Dona a Llave Bre-B {{ $brebKey }} — Intercede, comparte y dona por el Ministerio Emancipación"
                  class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                  loading="eager"
                  decoding="async">
@@ -94,37 +102,90 @@
         </div>
       </div>
 
-      {{-- Barra interactiva de Llave Bre-B y compartir --}}
-      <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div class="space-y-1">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">
-            Llave Bre-B Oficial (Transferencia inmediata en Colombia)
-          </p>
+      {{-- Sección de pago: Llave Bre-B + Escaneo QR verificado contra alteraciones --}}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {{-- Panel izquierdo: Llave Bre-B interactiva --}}
+        <div class="lg:col-span-7 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              Llave Bre-B Oficial (Transferencia inmediata en Colombia)
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-2xl sm:text-3xl font-black tracking-wide text-white font-mono select-all">
+                {{ $brebKey }}
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-100 border border-emerald-400/40">
+                <i class="fa-solid fa-shield-halved text-emerald-300"></i>
+                Titular: {{ $brebHolder }}
+              </span>
+            </div>
+            <p class="text-xs text-emerald-100/85 leading-relaxed">
+              Al transferir o escanear el código QR desde tu app bancaria, verifica siempre en pantalla que la llave de destino sea <strong class="text-amber-300 font-mono">{{ $brebKey }}</strong> antes de confirmar.
+            </p>
+          </div>
+
           <div class="flex flex-wrap items-center gap-3">
-            <span class="text-2xl sm:text-3xl font-black tracking-wide text-white font-mono select-all">
-              @EMANCIPACION
-            </span>
-            <span class="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-100 border border-emerald-400/40">
-              <i class="fa-solid fa-circle-check text-emerald-300"></i>
-              Verificada
-            </span>
+            <button type="button"
+                    @click="copyKey()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-bold px-5 py-3 text-sm shadow-lg transition active:scale-95 cursor-pointer">
+              <i class="fa-solid" :class="copied ? 'fa-check text-emerald-800' : 'fa-copy'"></i>
+              <span x-text="copied ? '¡Llave copiada!' : 'Copiar llave {{ $brebKey }}'"></span>
+            </button>
+
+            <button type="button"
+                    @click="sharePage()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 text-sm border border-white/25 transition active:scale-95 cursor-pointer">
+              <i class="fa-solid" :class="shared ? 'fa-check text-amber-300' : 'fa-share-nodes'"></i>
+              <span x-text="shared ? '¡Enlace copiado!' : 'Compartir'"></span>
+            </button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button"
-                  @click="copyKey()"
-                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-bold px-5 py-3 text-sm shadow-lg transition active:scale-95 cursor-pointer">
-            <i class="fa-solid" :class="copied ? 'fa-check text-emerald-800' : 'fa-copy'"></i>
-            <span x-text="copied ? '¡Llave copiada!' : 'Copiar llave @EMANCIPACION'"></span>
-          </button>
+        {{-- Panel derecho: Código QR Bre-B protegido con verificación SHA-256 --}}
+        <div class="lg:col-span-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3">
+          @if ($qrVerified)
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-lock text-emerald-300"></i>
+              QR Bre-B Verificado (SHA-256)
+            </div>
 
-          <button type="button"
-                  @click="sharePage()"
-                  class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 text-sm border border-white/25 transition active:scale-95 cursor-pointer">
-            <i class="fa-solid" :class="shared ? 'fa-check text-amber-300' : 'fa-share-nodes'"></i>
-            <span x-text="shared ? '¡Enlace copiado!' : 'Compartir'"></span>
-          </button>
+            <div x-show="!qrCompromised" class="bg-white p-3 rounded-2xl shadow-xl ring-2 ring-amber-400/50">
+              <img id="brebOfficialQrImg"
+                   src="{{ $brebQr['data_uri'] }}"
+                   data-integrity-sha256="{{ $brebQr['sha256'] }}"
+                   alt="Código QR Bre-B oficial para donar a {{ $brebKey }}"
+                   class="w-44 h-44 sm:w-48 sm:h-48 object-contain select-none"
+                   draggable="false">
+            </div>
+
+            <div x-show="qrCompromised" x-cloak class="rounded-xl bg-rose-950/70 border border-rose-400/50 p-4 text-xs text-rose-100">
+              <i class="fa-solid fa-triangle-exclamation text-amber-300 text-base mb-1 block"></i>
+              Se detectó una alteración en el navegador sobre la imagen QR y fue ocultada por tu seguridad. Usa la llave verificada <strong class="font-mono">{{ $brebKey }}</strong>.
+            </div>
+
+            <p class="text-[11px] text-emerald-100/80 leading-snug">
+              Escanea desde tu app bancaria compatible con <strong>Bre-B</strong>.<br>
+              Huella digital: <span class="font-mono text-amber-200">{{ substr($brebQr['sha256'], 0, 12) }}…</span>
+            </p>
+          @elseif ($qrTampered)
+            <div class="rounded-xl bg-rose-950/70 border border-rose-400/50 p-4 space-y-2 text-xs text-rose-100">
+              <i class="fa-solid fa-shield-exclamation text-amber-300 text-2xl"></i>
+              <div class="font-bold text-sm text-white">QR bloqueado por verificación de integridad</div>
+              <p class="leading-relaxed">
+                Por protección antifraude, no mostramos el código QR si su firma SHA-256 en servidor no coincide. Dona de forma segura usando la llave oficial <strong class="font-mono text-amber-300">{{ $brebKey }}</strong>.
+              </p>
+            </div>
+          @else
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300">
+              <i class="fa-solid fa-qrcode text-2xl"></i>
+            </div>
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-white">Escaneo QR Bre-B protegido</div>
+              <p class="text-xs text-emerald-100/85 leading-relaxed max-w-xs">
+                Para evitar suplantaciones, el código QR oficial emitido por el banco solo se habilita tras ser fijado y verificado por hash <strong>SHA-256</strong> en el servidor. Mientras tanto, transfiere directo con la llave <strong class="font-mono text-amber-300">{{ $brebKey }}</strong>.
+              </p>
+            </div>
+          @endif
         </div>
       </div>
     </div>
@@ -146,9 +207,9 @@
       <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black text-lg mb-4">
         2
       </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-1.5">Escribe la llave Bre-B</h3>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-1.5">Escanea el QR o usa la llave</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-        Selecciona transferir con llave e ingresa <strong class="font-mono text-emerald-700 dark:text-emerald-300">@EMANCIPACION</strong>, verifica el titular y define tu aporte.
+        Elige pagar con <strong>QR Bre-B</strong> o ingresa la llave <strong class="font-mono text-emerald-700 dark:text-emerald-300">{{ $brebKey }}</strong>, verifica el titular y confirma tu aporte.
       </p>
     </div>
 
@@ -164,4 +225,35 @@
   </section>
 
 </div>
+
+@if ($qrVerified)
+@push('scripts')
+<script>
+(function () {
+    const img = document.getElementById('brebOfficialQrImg');
+    if (!img) return;
+    const expectedSrc = img.getAttribute('src');
+    const expectedSha = img.dataset.integritySha256;
+
+    const flagTamper = () => {
+        const root = img.closest('[x-data]');
+        if (root && root.__x && root.__x.$data) {
+            root.__x.$data.qrCompromised = true;
+        }
+        img.removeAttribute('src');
+        img.style.display = 'none';
+    };
+
+    const observer = new MutationObserver(() => {
+        if (img.getAttribute('src') !== expectedSrc || img.dataset.integritySha256 !== expectedSha) {
+            flagTamper();
+            observer.disconnect();
+        }
+    });
+
+    observer.observe(img, { attributes: true, attributeFilter: ['src', 'data-integrity-sha256'] });
+})();
+</script>
+@endpush
+@endif
 @endsection

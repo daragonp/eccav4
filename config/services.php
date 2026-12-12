@@ -57,4 +57,11 @@ return [
         'channel_id' => env('YOUTUBE_CHANNEL_ID'),
     ],
 
+    'breb' => [
+        'key'           => env('BREB_KEY', '@EMANCIPACION'),
+        'holder'        => env('BREB_HOLDER', 'Emancipación Comunidad Cristiana Afro'),
+        'qr_image_path' => env('BREB_QR_IMAGE_PATH'),
+        'qr_sha256'     => env('BREB_QR_SHA256'),
+    ],
+
 ];

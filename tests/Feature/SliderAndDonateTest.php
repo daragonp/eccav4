@@ -136,4 +136,31 @@ class SliderAndDonateTest extends TestCase
 
         $this->assertTrue(File::exists(public_path('images/donate/bre-b-emancipacion.jpg')));
     }
+
+    public function test_qr_breb_verifica_integridad_sha256_y_bloquea_alteraciones(): void
+    {
+        // Sin QR configurado, la página responde OK con encabezados de seguridad y modo seguro
+        $res = $this->get('/donate');
+        $res->assertOk();
+        $res->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+        $res->assertSee('Escaneo QR Bre-B protegido');
+
+        // Con imagen válida + SHA-256 coincidente, muestra el QR verificado
+        $validHash = hash_file('sha256', public_path('images/donate/bre-b-emancipacion.jpg'));
+        config()->set('services.breb.qr_image_path', 'images/donate/bre-b-emancipacion.jpg');
+        config()->set('services.breb.qr_sha256', $validHash);
+
+        $okRes = $this->get('/donate');
+        $okRes->assertOk();
+        $okRes->assertSee('QR Bre-B Verificado (SHA-256)');
+        $okRes->assertSee('data:image/jpeg;base64,', false);
+
+        // Si un atacante altera el hash o el archivo, el QR se bloquea por seguridad
+        config()->set('services.breb.qr_sha256', str_repeat('0', 64));
+
+        $tamperedRes = $this->get('/donate');
+        $tamperedRes->assertOk();
+        $tamperedRes->assertSee('QR bloqueado por verificación de integridad');
+        $tamperedRes->assertDontSee('data:image/jpeg;base64,', false);
+    }
 }

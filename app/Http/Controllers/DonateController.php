@@ -3,23 +3,30 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
+use App\Services\BrebQrService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 
 class DonateController extends Controller
 {
-    //
-    public function index(){
-
+    public function index(BrebQrService $brebQrService)
+    {
         $description = 'Procesamiento de pagos con PayU';
         $merchantId = config('services.payu.merchant');
         $accountId = config('services.payu.account_id');
+        $brebQr = $brebQrService->resolve();
 
-        return view('donate', compact('description', 'merchantId', 'accountId'));
+        return response()
+            ->view('donate', compact('description', 'merchantId', 'accountId', 'brebQr'))
+            ->header('X-Frame-Options', 'SAMEORIGIN')
+            ->header('X-Content-Type-Options', 'nosniff')
+            ->header('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->header('Content-Security-Policy', "frame-ancestors 'self'");
     }
 
-    public function create(Request $request){
+    public function create(Request $request)
+    {
         $validated = $request->validate([
             'name' => 'required|string|max:64',
             'donate' => 'required|numeric|min:100',
