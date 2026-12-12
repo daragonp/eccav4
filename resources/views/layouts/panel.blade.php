@@ -14,14 +14,16 @@
     <link rel="manifest" href="{{ asset('images/fav/site.webmanifest') }}" />
     <title>@yield('title', 'Panel') — Emancipación Cristiana Afro</title>
 
-    {{-- Pre-set dark & sidebar collapsed antes del render para evitar FOUC --}}
+    {{-- Pre-set tema (Claro / Oscuro / Sistema) y sidebar colapsado antes del primer render --}}
     <script>
       (function() {
         try {
-          const theme = localStorage.getItem('theme') || 'light';
-          if (theme === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
+          const mode = localStorage.getItem('theme') || 'system';
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = mode === 'dark' || (mode !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.dataset.themeMode = ['light', 'dark', 'system'].includes(mode) ? mode : 'system';
+
           const sidebarCollapsed = localStorage.getItem('sidebar_collapsed');
           if (sidebarCollapsed === '1' && window.innerWidth >= 1024) {
             document.documentElement.classList.add('sidebar-collapsed');
@@ -34,319 +36,454 @@
 </head>
 
 <body class="antialiased font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    @php
+        $panelUser = auth()->user();
+        $panelUserName = $panelUser?->name ?? 'Usuario';
+        $panelUserEmail = $panelUser?->email ?? '';
+        $panelAvatar = $panelUser?->avatar_url ?? asset('images/logo/logo.png');
+        $panelRoleName = $panelUser?->roles->first()?->name ?? 'Administrador';
+        $isSuperAdmin = (int) ($panelUser->role_id ?? 0) === 1;
+        if (!$isSuperAdmin) {
+            $roleNames = collect(optional($panelUser)->roles ?? [])
+                ->pluck('name')
+                ->map(fn ($name) => mb_strtolower((string) $name));
+            $isSuperAdmin = $roleNames->contains('superadministrador') || $roleNames->contains('super-admin') || $roleNames->contains('super admin');
+        }
+
+        $panelVersionService = app(\App\Services\VersionService::class);
+        $panelVersionStr = $panelVersionService->getVersion();
+        $panelCommitShort = $panelVersionService->getShortCommit();
+        $panelCommitUrl = $panelVersionService->getCommitUrl();
+
+        $panelLiveActive = false;
+        try {
+            $panelLiveActive = (bool) app(\App\Services\LiveStreamService::class)->isLive();
+        } catch (\Throwable) {
+            $panelLiveActive = false;
+        }
+    @endphp
+
     <div class="panel-shell">
         {{-- Backdrop para mobile drawer --}}
         <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-        {{-- Sidebar Principal Unificado --}}
+        {{-- ===================================================================== --}}
+        {{-- SIDEBAR ORGANIZADO POR DOMINIOS                                       --}}
+        {{-- ===================================================================== --}}
         <aside id="sidebar" class="panel-sidebar transition-all duration-300 ease-in-out" aria-label="Navegación principal">
-            @php
-                $panelUser = auth()->user();
-                $panelUserName = $panelUser?->name ?? 'Usuario';
-                $panelUserEmail = $panelUser?->email ?? '';
-                $panelAvatar = $panelUser?->avatar_url ?? asset('images/logo/logo.png');
-                $panelRoleName = $panelUser?->roles->first()?->name ?? 'Administrador';
-                $isSuperAdmin = (int) ($panelUser->role_id ?? 0) === 1;
-                if (!$isSuperAdmin) {
-                    $roleNames = collect(optional($panelUser)->roles ?? [])
-                        ->pluck('name')
-                        ->map(fn ($name) => mb_strtolower((string) $name));
-                    $isSuperAdmin = $roleNames->contains('superadministrador') || $roleNames->contains('super-admin') || $roleNames->contains('super admin');
-                }
-            @endphp
 
-            {{-- 1. Cabecera del Sidebar (Logo y Marca) --}}
-            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
-                <a href="{{ url('dashboard') }}" class="flex items-center gap-3 overflow-hidden group">
-                    <div class="w-10 h-10 shrink-0 rounded-xl bg-linear-to-br from-emerald-600 to-green-700 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 group-hover:scale-105 transition-transform">
+            {{-- 1. Cabecera del Sidebar --}}
+            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 shrink-0">
+                <a href="{{ url('dashboard') }}" class="flex items-center gap-3 overflow-hidden group !m-0 !p-0 hover:!bg-transparent">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-linear-to-br from-[#2a3d1f] via-emerald-700 to-[#8aa446] flex items-center justify-center text-white font-black text-xs shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
                         ECA
                     </div>
-                    <div class="sidebar-full flex flex-col min-w-0 transition-opacity duration-200">
-                        <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">ECCA v4</span>
-                        <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 leading-tight">Radio & Contenidos</span>
+                    <div class="sidebar-full flex flex-col min-w-0">
+                        <span class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white leading-tight">ECCA Panel</span>
+                        <span class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 leading-tight">Tez Brillante</span>
                     </div>
                 </a>
-                <button id="closeSidebar" class="btn btn-ghost lg:hidden p-2 text-slate-500 hover:text-slate-800 dark:hover:text-white" aria-label="Cerrar menú">
+                <button id="closeSidebar" type="button" class="btn btn-ghost lg:hidden p-2 text-slate-500 hover:text-slate-800 dark:hover:text-white" aria-label="Cerrar menú">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
-            {{-- 2. Tarjeta Rápida de Usuario --}}
-            <div class="p-3 border-b border-slate-200/80 dark:border-slate-800/80">
-                {{-- Versión expandida --}}
-                <div class="sidebar-full flex items-center gap-3 p-2 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60">
+            {{-- 2. Tarjeta de Usuario --}}
+            <div class="p-3 border-b border-slate-200/80 dark:border-slate-800/80 shrink-0">
+                <a href="{{ url('profile') }}" class="sidebar-full flex items-center gap-3 p-2 !mx-0 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700/60 transition" title="Ver mi perfil">
                     <div class="relative shrink-0">
-                        <img src="{{ $panelAvatar }}" alt="{{ $panelUserName }}" class="w-10 h-10 rounded-lg object-cover shadow-xs">
-                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full" title="Conectado"></span>
+                        <img src="{{ $panelAvatar }}" alt="{{ $panelUserName }}" class="w-9 h-9 rounded-lg object-cover shadow-xs">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full" title="Conectado"></span>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{{ $panelUserName }}</div>
-                        <div class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider truncate">{{ $panelRoleName }}</div>
+                        <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{{ $panelUserName }}</div>
+                        <div class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider truncate">{{ $panelRoleName }}</div>
                     </div>
-                </div>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 shrink-0"></i>
+                </a>
 
-                {{-- Versión compacta (solo icono/avatar centrado) --}}
-                <div class="sidebar-compact hidden justify-center py-1">
-                    <div class="relative" title="{{ $panelUserName }} ({{ $panelRoleName }})">
-                        <img src="{{ $panelAvatar }}" alt="{{ $panelUserName }}" class="w-10 h-10 rounded-xl object-cover shadow-xs ring-2 ring-emerald-500/40">
-                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+                {{-- Versión compacta (sidebar colapsado) --}}
+                <a href="{{ url('profile') }}" class="sidebar-compact hidden justify-center py-1 !mx-0" title="{{ $panelUserName }} ({{ $panelRoleName }})">
+                    <div class="relative">
+                        <img src="{{ $panelAvatar }}" alt="{{ $panelUserName }}" class="w-9 h-9 rounded-xl object-cover shadow-xs ring-2 ring-emerald-500/40">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
                     </div>
-                </div>
+                </a>
             </div>
 
-            {{-- 3. Navegación Principal Organizada --}}
-            <nav class="flex-1 overflow-y-auto px-2 py-3 space-y-4" aria-label="Menú lateral">
+            {{-- 3. Navegación Principal --}}
+            <nav class="flex-1 overflow-y-auto px-1 py-3 space-y-2" aria-label="Menú lateral">
 
-                {{-- SECCIÓN: GENERAL --}}
+                {{-- DOMINIO 1: PRINCIPAL --}}
                 <div class="nav-group">
-                    <div class="nav-section-title">General</div>
-                    <div class="nav-section-divider"></div>
-
                     <a href="{{ url('dashboard') }}" class="nav-item group {{ request()->is('dashboard') ? 'active' : '' }}" title="Panel Principal">
                         <div class="nav-icon">
                             <i class="fa-solid fa-gauge-high"></i>
                         </div>
                         <span class="nav-text">Panel Principal</span>
                     </a>
-
-                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="nav-item group" title="Ver Sitio Web Público">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-globe"></i>
-                        </div>
-                        <span class="nav-text">Ver Sitio Web</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 ml-auto sidebar-full"></i>
-                    </a>
                 </div>
 
-                {{-- SECCIÓN: RADIO & EMISIÓN --}}
-                <div class="nav-group">
-                    <div class="nav-section-title">Radio & Emisión</div>
+                {{-- DOMINIO 2: EMISIÓN & CULTOS --}}
+                <div class="nav-group pt-1">
+                    <button type="button" data-nav-group-toggle="emision" class="nav-section-title" aria-expanded="true">
+                        <span>Emisión &amp; Cultos</span>
+                        <i data-nav-group-chevron class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                    </button>
                     <div class="nav-section-divider"></div>
 
-                    <a href="{{ url('show-schedule') }}" class="nav-item group {{ request()->is('show-schedule*') || request()->is('schedule*') ? 'active' : '' }}" title="Programación de Radio">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-calendar-week"></i>
-                        </div>
-                        <span class="nav-text">Programación</span>
-                    </a>
+                    <div class="nav-group-items">
+                        <a href="{{ url('show-live') }}" class="nav-item group {{ request()->is('show-live*') ? 'active' : '' }}" title="Culto en Vivo (Transmisión)">
+                            <div class="nav-icon {{ $panelLiveActive ? '!bg-rose-100 !text-rose-600 dark:!bg-rose-950/60 dark:!text-rose-400' : '' }}">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <span class="nav-text">Culto en Vivo</span>
+                            @if($panelLiveActive)
+                                <span class="sidebar-full ml-auto inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-600 text-white uppercase tracking-wide">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                                    Vivo
+                                </span>
+                            @endif
+                        </a>
 
-                    <a href="{{ url('/holiday-schedule') }}" class="nav-item group {{ request()->is('holiday-schedule*') ? 'active' : '' }}" title="Parrilla Días Festivos">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-calendar-day"></i>
-                        </div>
-                        <span class="nav-text">Días Festivos</span>
-                    </a>
+                        <a href="{{ url('show-worship') }}" class="nav-item group {{ request()->is('show-worship*') || request()->is('view-worship*') ? 'active' : '' }}" title="Cultos Dominicales con IA">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-church"></i>
+                            </div>
+                            <span class="nav-text">Cultos Dominicales</span>
+                        </a>
 
-                    <a href="{{ url('show-worship') }}" class="nav-item group {{ request()->is('show-worship*') ? 'active' : '' }}" title="Cultos Dominicales con IA">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-church"></i>
-                        </div>
-                        <span class="nav-text">Cultos Dominicales</span>
-                    </a>
+                        <a href="{{ url('show-schedule') }}" class="nav-item group {{ request()->is('show-schedule*') || request()->is('view-schedule*') || request()->is('import-schedule*') ? 'active' : '' }}" title="Programación de Radio">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-calendar-week"></i>
+                            </div>
+                            <span class="nav-text">Programación Radio</span>
+                        </a>
 
-                    <a href="{{ url('show-live') }}" class="nav-item group {{ request()->is('show-live*') ? 'active' : '' }}" title="Culto en Vivo (Transmisión Dominical)">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-video"></i>
-                        </div>
-                        <span class="nav-text">Culto en Vivo</span>
-                    </a>
+                        <a href="{{ url('/holiday-schedule') }}" class="nav-item group {{ request()->is('holiday-schedule*') ? 'active' : '' }}" title="Parrilla Días Festivos">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-calendar-day"></i>
+                            </div>
+                            <span class="nav-text">Días Festivos</span>
+                        </a>
 
-                    <a href="{{ url('show-categories') }}" class="nav-item group {{ request()->is('show-categories*') || request()->is('*-podcast*') ? 'active' : '' }}" title="Podcasts & Audios">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-podcast"></i>
-                        </div>
-                        <span class="nav-text">Podcasts</span>
-                    </a>
-
-                    <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer" class="nav-item group" title="Consola WideStream (Transmisión 24/7)">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-tower-broadcast"></i>
-                        </div>
-                        <span class="nav-text">Consola Streaming</span>
-                        <span class="sidebar-full ml-auto flex h-2 w-2 relative">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                    </a>
+                        <a href="{{ url('show-categories') }}" class="nav-item group {{ request()->is('show-categories*') || request()->is('*-podcast*') || request()->is('*-category*') ? 'active' : '' }}" title="Podcasts & Series">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-podcast"></i>
+                            </div>
+                            <span class="nav-text">Podcasts &amp; Series</span>
+                        </a>
+                    </div>
                 </div>
 
-                {{-- SECCIÓN: CONTENIDO & PRENSA --}}
-                <div class="nav-group">
-                    <div class="nav-section-title">Contenido & Medios</div>
+                {{-- DOMINIO 3: CONTENIDOS & BIBLIOTECA --}}
+                <div class="nav-group pt-1">
+                    <button type="button" data-nav-group-toggle="contenidos" class="nav-section-title" aria-expanded="true">
+                        <span>Contenidos &amp; Biblioteca</span>
+                        <i data-nav-group-chevron class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                    </button>
                     <div class="nav-section-divider"></div>
 
-                    <a href="{{ url('show-quote') }}" class="nav-item group {{ request()->is('show-quote*') ? 'active' : '' }}" title="Palabra de Vida (Versículo Diario)">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-book-bible"></i>
-                        </div>
-                        <span class="nav-text">Palabra de Vida</span>
-                    </a>
+                    <div class="nav-group-items">
+                        <a href="{{ url('show-library') }}" class="nav-item group {{ request()->is('show-library*') && !request()->is('show-library-categories*') || request()->is('view-library*') ? 'active' : '' }}" title="Biblioteca Digital (Libros, Videos y Audios)">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <span class="nav-text">Biblioteca</span>
+                        </a>
 
-                    <a href="{{ url('show-news') }}" class="nav-item group {{ request()->is('show-news*') ? 'active' : '' }}" title="Mensaje de la Semana / Noticias">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-newspaper"></i>
-                        </div>
-                        <span class="nav-text">Mensaje de la Semana</span>
-                    </a>
+                        <a href="{{ url('show-library-categories') }}" class="nav-item group {{ request()->is('show-library-categories*') ? 'active' : '' }}" title="Categorías de Biblioteca">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-folder-tree"></i>
+                            </div>
+                            <span class="nav-text">Categorías Biblioteca</span>
+                        </a>
 
-                    <a href="{{ url('show-looks') }}" class="nav-item group {{ request()->is('show-looks*') ? 'active' : '' }}" title="Mirada Afro (Artículos)">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-earth-africa"></i>
-                        </div>
-                        <span class="nav-text">Mirada Afro</span>
-                    </a>
+                        <a href="{{ url('show-quote') }}" class="nav-item group {{ request()->is('show-quote*') || request()->is('view-quote*') ? 'active' : '' }}" title="Palabra de Vida (Versículo Diario)">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-book-bible"></i>
+                            </div>
+                            <span class="nav-text">Palabra de Vida</span>
+                        </a>
 
-                    <a href="{{ url('show-slider') }}" class="nav-item group {{ request()->is('show-slider*') ? 'active' : '' }}" title="Banner Carrusel de Portada">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-images"></i>
-                        </div>
-                        <span class="nav-text">Banner Carrusel</span>
-                    </a>
+                        <a href="{{ url('show-news') }}" class="nav-item group {{ request()->is('show-news*') || request()->is('admin/news*') || request()->is('view-news*') ? 'active' : '' }}" title="Mensaje de la Semana / Noticias">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                            <span class="nav-text">Mensaje de la Semana</span>
+                        </a>
+
+                        <a href="{{ url('show-looks') }}" class="nav-item group {{ request()->is('show-looks*') ? 'active' : '' }}" title="Mirada Afro (Artículos)">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-earth-africa"></i>
+                            </div>
+                            <span class="nav-text">Mirada Afro</span>
+                        </a>
+
+                        <a href="{{ url('show-slider') }}" class="nav-item group {{ request()->is('show-slider*') || request()->is('view-slider*') ? 'active' : '' }}" title="Banner Carrusel de Portada">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-images"></i>
+                            </div>
+                            <span class="nav-text">Banner Carrusel</span>
+                        </a>
+                    </div>
                 </div>
 
-                {{-- SECCIÓN: ADMINISTRACIÓN --}}
-                <div class="nav-group">
-                    <div class="nav-section-title">Administración</div>
+                {{-- DOMINIO 4: ADMINISTRACIÓN & SISTEMA --}}
+                <div class="nav-group pt-1">
+                    <button type="button" data-nav-group-toggle="sistema" class="nav-section-title" aria-expanded="true">
+                        <span>Sistema &amp; Accesos</span>
+                        <i data-nav-group-chevron class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                    </button>
                     <div class="nav-section-divider"></div>
 
-                    <a href="{{ url('show-users') }}" class="nav-item group {{ request()->is('show-users*') || request()->is('*-user*') ? 'active' : '' }}" title="Gestión de Usuarios">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <span class="nav-text">Usuarios</span>
-                    </a>
+                    <div class="nav-group-items">
+                        <a href="{{ url('show-users') }}" class="nav-item group {{ request()->is('show-users*') || request()->is('view-user*') || request()->is('*-user*') ? 'active' : '' }}" title="Gestión de Usuarios">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <span class="nav-text">Usuarios</span>
+                        </a>
 
-                    <a href="{{ url('show-roles') }}" class="nav-item group {{ request()->is('show-roles*') || request()->is('*-role*') ? 'active' : '' }}" title="Roles y Permisos">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <span class="nav-text">Roles & Permisos</span>
-                    </a>
+                        <a href="{{ url('show-roles') }}" class="nav-item group {{ request()->is('show-roles*') || request()->is('*-role*') ? 'active' : '' }}" title="Roles y Permisos">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <span class="nav-text">Roles &amp; Permisos</span>
+                        </a>
 
-                    @if($isSuperAdmin)
-                    <a href="{{ route('access.control') }}" class="nav-item group {{ request()->is('access-control*') ? 'active' : '' }}" title="Control de Accesos Avanzado">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-key"></i>
-                        </div>
-                        <span class="nav-text">Control de Accesos</span>
-                    </a>
-                    @endif
-                </div>
+                        @if($isSuperAdmin)
+                        <a href="{{ route('access.control') }}" class="nav-item group {{ request()->is('access-control*') ? 'active' : '' }}" title="Control de Accesos Avanzado">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-user-lock"></i>
+                            </div>
+                            <span class="nav-text">Control de Accesos</span>
+                        </a>
+                        @endif
 
-                {{-- SECCIÓN: SISTEMA & SOPORTE --}}
-                <div class="nav-group">
-                    <div class="nav-section-title">Sistema & Soporte</div>
-                    <div class="nav-section-divider"></div>
+                        <a href="{{ url('show-api-clients') }}" class="nav-item group {{ request()->is('show-api-clients*') || request()->is('*api-client*') ? 'active' : '' }}" title="Claves de API (emisora)">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <span class="nav-text">Claves de API</span>
+                        </a>
 
-                    <a href="{{ route('about') }}" class="nav-item group {{ request()->is('about*') ? 'active' : '' }}" title="Acerca del Sistema & Versión SemVer">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </div>
-                        <span class="nav-text">Acerca del Sistema</span>
-                        <span class="sidebar-full ml-auto px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
-                            {{ app(\App\Services\VersionService::class)->getVersion() }}
-                        </span>
-                    </a>
+                        <a href="{{ url('api-stats') }}" class="nav-item group {{ request()->is('api-stats*') ? 'active' : '' }}" title="Estadísticas de uso de la API">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <span class="nav-text">Estadísticas API</span>
+                        </a>
 
-                    <a href="{{ url('suggestions') }}" class="nav-item group {{ request()->is('suggestions*') ? 'active' : '' }}" title="Buzón de Sugerencias">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-comment-dots"></i>
-                        </div>
-                        <span class="nav-text">Sugerencias</span>
-                    </a>
+                        <a href="{{ url('settings') }}" class="nav-item group {{ request()->is('settings*') ? 'active' : '' }}" title="Configuración y Diagnóstico">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-gear"></i>
+                            </div>
+                            <span class="nav-text">Configuración</span>
+                        </a>
 
-                    <a href="{{ url('settings') }}" class="nav-item group {{ request()->is('settings*') ? 'active' : '' }}" title="Configuración del Sistema">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-gear"></i>
-                        </div>
-                        <span class="nav-text">Configuración</span>
-                    </a>
-
-                    <a href="{{ url('show-api-clients') }}" class="nav-item group {{ request()->is('show-api-clients*') || request()->is('*api-client*') ? 'active' : '' }}" title="Claves de API (emisora)">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-key"></i>
-                        </div>
-                        <span class="nav-text">Claves de API</span>
-                    </a>
-
-                    <a href="{{ url('api-stats') }}" class="nav-item group {{ request()->is('api-stats*') ? 'active' : '' }}" title="Estadísticas de uso de la API">
-                        <div class="nav-icon">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <span class="nav-text">Estadísticas API</span>
-                    </a>
+                        <a href="{{ url('suggestions') }}" class="nav-item group {{ request()->is('suggestions*') ? 'active' : '' }}" title="Buzón de Sugerencias">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-comment-dots"></i>
+                            </div>
+                            <span class="nav-text">Sugerencias</span>
+                        </a>
+                    </div>
                 </div>
             </nav>
+
+            {{-- 4. Pie Fijo del Sidebar (Accesos Externos + Versión) --}}
+            <div class="p-3 border-t border-slate-200/80 dark:border-slate-800/80 shrink-0 bg-slate-50/70 dark:bg-slate-900/60">
+                <div class="sidebar-full grid grid-cols-3 gap-1.5">
+                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
+                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
+                       title="Abrir sitio web público">
+                        <i class="fa-solid fa-globe text-xs"></i>
+                        <span>Web</span>
+                    </a>
+                    <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer"
+                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
+                       title="Consola WideStream">
+                        <i class="fa-solid fa-radio text-xs"></i>
+                        <span>WideStream</span>
+                    </a>
+                    <a href="{{ route('about') }}"
+                       class="!m-0 flex flex-col items-center justify-center gap-1 py-2 rounded-xl text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-300 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition"
+                       title="Acerca del Sistema ({{ $panelVersionStr }})">
+                        <i class="fa-solid fa-code-branch text-xs"></i>
+                        <span>{{ $panelVersionStr }}</span>
+                    </a>
+                </div>
+
+                {{-- Versión compacta en sidebar colapsado --}}
+                <div class="sidebar-compact hidden justify-center">
+                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
+                       class="!m-0 w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition"
+                       title="Ver Sitio Web Público">
+                        <i class="fa-solid fa-globe text-sm"></i>
+                    </a>
+                </div>
+            </div>
         </aside>
 
-        {{-- 4. Área Principal (Main + Topbar + Contenido + Footer) --}}
+        {{-- ===================================================================== --}}
+        {{-- ÁREA PRINCIPAL: TOPBAR + CONTENIDO + FOOTER                           --}}
+        {{-- ===================================================================== --}}
         <main class="panel-main flex flex-col min-h-screen">
-            {{-- Topbar Superior --}}
+
+            {{-- Topbar Superior Modernizado --}}
             <header class="panel-topbar">
-                {{-- Sección Izquierda Topbar --}}
-                <div class="flex items-center gap-3">
-                    <button id="toggleSidebar" class="btn-topbar-toggle" aria-label="Colapsar o expandir menú" title="Alternar menú (Ctrl+B)">
+                {{-- Izquierda: Toggle + Breadcrumb + Estado En Vivo --}}
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <button id="toggleSidebar" type="button" class="btn-topbar-toggle shrink-0" aria-label="Colapsar o expandir menú" title="Alternar menú (Ctrl+B)">
                         <i class="fa-solid fa-bars-staggered text-slate-700 dark:text-slate-300"></i>
                     </button>
 
-                    {{-- Migas de pan / Título --}}
-                    <div class="flex items-center gap-2 text-xs sm:text-sm">
-                        <span class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            ECCA v4
-                        </span>
-                        <span class="text-slate-400">/</span>
-                        <h1 class="font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[150px] sm:max-w-xs m-0 text-xs sm:text-sm">
+                    {{-- Breadcrumb interactivo --}}
+                    <nav aria-label="Ruta actual" class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm min-w-0">
+                        <a href="{{ url('dashboard') }}" class="font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition shrink-0">
+                            Panel
+                        </a>
+                        <span class="text-slate-300 dark:text-slate-600 shrink-0">/</span>
+                        <h1 class="font-bold text-slate-900 dark:text-white truncate max-w-[140px] sm:max-w-xs m-0 text-xs sm:text-sm">
                             @yield('pageheading', 'Panel')
                         </h1>
-                    </div>
+                    </nav>
 
-                    {{-- Indicador Radio En Vivo --}}
-                    <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition shadow-2xs" title="Emisora en vivo (Clic para abrir consola de streaming WideStream)">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span>RADIO EN VIVO</span>
-                    </a>
+                    {{-- Estado rápido Culto en Vivo + Radio --}}
+                    <div class="hidden xl:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200 dark:border-slate-700/80">
+                        <a href="{{ url('show-live') }}"
+                           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition shadow-2xs {{ $panelLiveActive ? 'bg-rose-600 text-white hover:bg-rose-700 shadow-rose-500/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/80' }}"
+                           title="Estado de la transmisión del Culto en Vivo">
+                            <span class="relative flex h-2 w-2">
+                                @if($panelLiveActive)
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                                @else
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-slate-400"></span>
+                                @endif
+                            </span>
+                            <span>{{ $panelLiveActive ? 'CULTO EN VIVO' : 'Culto: En espera' }}</span>
+                        </a>
+
+                        <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition shadow-2xs"
+                           title="Abrir consola WideStream (Radio 24/7)">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span>Radio 24/7</span>
+                        </a>
+                    </div>
                 </div>
 
-                {{-- Sección Derecha Topbar --}}
-                <div class="flex items-center gap-2 sm:gap-3">
-                    {{-- Acceso rápido al sitio público --}}
-                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition shadow-2xs" title="Ver sitio web público">
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500"></i>
-                        <span>Ver Web</span>
-                    </a>
+                {{-- Derecha: Búsqueda rápida (Ctrl+K) + "+ Nuevo" + Ver Web + Apariencia + Usuario --}}
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
-                    {{-- Insignia SemVer --}}
-                    <a href="{{ route('about') }}" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition" title="Versión del sistema y build de GitHub">
-                        <i class="fa-solid fa-code-branch text-[11px]"></i>
-                        <span>{{ app(\App\Services\VersionService::class)->getVersion() }}</span>
-                    </a>
-
-                    {{-- Selector de tema Claro / Oscuro --}}
-                    <button id="themeToggle" class="btn btn-ghost w-9 h-9 p-0 flex items-center justify-center rounded-xl" aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">
-                        <i id="themeIcon" class="fas fa-moon"></i>
+                    {{-- Botón Paleta de Comandos (Ctrl+K) --}}
+                    <button id="openCommandPalette" type="button"
+                            class="inline-flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 hover:text-slate-800 dark:hover:text-white transition cursor-pointer"
+                            aria-label="Ir a cualquier módulo (Ctrl+K)"
+                            title="Buscar módulo o acción rápida (Ctrl+K)">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        <span class="hidden md:inline">Ir a…</span>
+                        <kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-700">⌘K</kbd>
                     </button>
+
+                    {{-- Menú "+ Nuevo" --}}
+                    <div class="relative">
+                        <button id="quickCreateBtn" type="button"
+                                class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-bold bg-[#2a3d1f] hover:bg-[#375129] text-white shadow-xs transition cursor-pointer"
+                                aria-haspopup="true" aria-expanded="false" title="Acceso directo a creación de contenido">
+                            <i class="fa-solid fa-plus text-[11px]"></i>
+                            <span class="hidden sm:inline">Nuevo</span>
+                        </button>
+
+                        <div id="quickCreateMenu" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-1.5 z-50" role="menu">
+                            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Acceso rápido a módulos</div>
+                            <a href="{{ url('show-quote') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-book-bible w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
+                                <span>Palabra de Vida</span>
+                            </a>
+                            <a href="{{ url('show-worship') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-church w-4 text-center text-amber-600 dark:text-amber-400"></i>
+                                <span>Culto Dominical</span>
+                            </a>
+                            <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-book-open w-4 text-center text-blue-600 dark:text-blue-400"></i>
+                                <span>Recurso en Biblioteca</span>
+                            </a>
+                            <a href="{{ url('show-news') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-newspaper w-4 text-center text-indigo-600 dark:text-indigo-400"></i>
+                                <span>Mensaje de la Semana</span>
+                            </a>
+                            <a href="{{ url('show-slider') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-purple-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-images w-4 text-center text-purple-600 dark:text-purple-400"></i>
+                                <span>Slide del Carrusel</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    {{-- Ver Web --}}
+                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
+                       class="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition"
+                       title="Abrir sitio web público">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500"></i>
+                        <span>Web</span>
+                    </a>
+
+                    {{-- Selector unificado de Apariencia (Claro / Oscuro / Sistema) --}}
+                    <div class="relative">
+                        <button id="panelThemeMenuBtn" type="button"
+                                class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 transition cursor-pointer"
+                                aria-haspopup="true" aria-expanded="false" aria-label="Elegir apariencia (Claro, Oscuro o Sistema)" title="Apariencia: Claro, Oscuro o Sistema">
+                            <i id="panelThemeActiveIcon" class="fa-solid fa-desktop text-emerald-600 dark:text-emerald-400 text-sm"></i>
+                            <span id="panelThemeActiveLabel" class="hidden sm:inline text-xs font-semibold">Sistema</span>
+                        </button>
+
+                        <div id="panelThemeMenu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-2 space-y-1 z-50" role="menu">
+                            <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Apariencia del panel</div>
+                            <button type="button" data-panel-theme-option="light" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" role="menuitem">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-sun text-amber-500 w-4 text-center"></i>
+                                    <span>Modo Claro</span>
+                                </span>
+                                <i data-panel-theme-check class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs opacity-0"></i>
+                            </button>
+                            <button type="button" data-panel-theme-option="dark" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" role="menuitem">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-moon text-indigo-400 w-4 text-center"></i>
+                                    <span>Modo Oscuro</span>
+                                </span>
+                                <i data-panel-theme-check class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs opacity-0"></i>
+                            </button>
+                            <button type="button" data-panel-theme-option="system" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" role="menuitem">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-desktop text-emerald-600 dark:text-emerald-400 w-4 text-center"></i>
+                                    <span>Automático (Sistema)</span>
+                                </span>
+                                <i data-panel-theme-check class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs opacity-0"></i>
+                            </button>
+                        </div>
+                    </div>
 
                     {{-- Menú de usuario desplegable --}}
                     <div class="relative">
-                        <button id="userMenuBtn" class="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition" aria-haspopup="true" aria-expanded="false" title="Menú de usuario">
+                        <button id="userMenuBtn" type="button" class="flex items-center gap-2 p-1 pr-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition cursor-pointer" aria-haspopup="true" aria-expanded="false" title="Menú de usuario">
                             <div class="relative">
                                 <img src="{{ $panelAvatar }}" alt="{{ $panelUserName }}" class="w-8 h-8 rounded-lg object-cover shadow-xs">
                                 <div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900"></div>
                             </div>
                             <div class="hidden md:flex flex-col items-start text-left">
-                                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight max-w-[120px] truncate">{{ $panelUserName }}</span>
+                                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-tight max-w-[110px] truncate">{{ $panelUserName }}</span>
                                 <span class="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">{{ $panelRoleName }}</span>
                             </div>
-                            <i class="fas fa-chevron-down text-[10px] text-slate-400 ml-0.5"></i>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-0.5"></i>
                         </button>
 
                         <div id="userMenu" class="absolute right-0 mt-2 w-64 card hidden shadow-2xl z-50 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700" role="menu" aria-label="Menú de usuario">
-                            {{-- Cabecera del desplegable --}}
-                            <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                            <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ $panelAvatar }}" alt="{{ $panelUserName }}" class="w-10 h-10 rounded-xl object-cover shadow-sm">
                                     <div class="min-w-0">
@@ -359,7 +496,6 @@
                                 </div>
                             </div>
 
-                            {{-- Enlaces del menú --}}
                             <div class="py-2 text-xs">
                                 <a href="{{ url('profile') }}" class="menu-item" role="menuitem">
                                     <i class="fa-solid fa-user w-5 text-slate-500 text-center"></i>
@@ -373,15 +509,7 @@
                                     <i class="fa-solid fa-gear w-5 text-slate-500 text-center"></i>
                                     <div>
                                         <div class="font-semibold text-slate-800 dark:text-slate-200">Configuración</div>
-                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Preferencias del sistema</div>
-                                    </div>
-                                </a>
-
-                                <a href="{{ url('suggestions') }}" class="menu-item" role="menuitem">
-                                    <i class="fa-solid fa-comment-dots w-5 text-slate-500 text-center"></i>
-                                    <div>
-                                        <div class="font-semibold text-slate-800 dark:text-slate-200">Sugerencias</div>
-                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Comentarios del equipo</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Diagnóstico y entorno</div>
                                     </div>
                                 </a>
 
@@ -389,22 +517,13 @@
                                     <i class="fa-solid fa-circle-info w-5 text-emerald-600 text-center"></i>
                                     <div>
                                         <div class="font-semibold text-slate-800 dark:text-slate-200">Acerca del sistema</div>
-                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Versión {{ app(\App\Services\VersionService::class)->getVersion() }} &bull; SemVer</div>
-                                    </div>
-                                </a>
-
-                                <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
-                                    <i class="fa-solid fa-tower-broadcast w-5 text-indigo-500 text-center"></i>
-                                    <div>
-                                        <div class="font-semibold text-slate-800 dark:text-slate-200">Dashboard Emisora</div>
-                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Servidor streaming WideStream</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Versión {{ $panelVersionStr }} &bull; SemVer</div>
                                     </div>
                                 </a>
                             </div>
 
-                            {{-- Botón de Cierre de Sesión --}}
-                            <div class="p-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                                <button id="logout-button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition" role="menuitem">
+                            <div class="p-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
+                                <button id="logout-button" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer" role="menuitem">
                                     <i class="fa-solid fa-right-from-bracket"></i>
                                     <span>Cerrar sesión</span>
                                 </button>
@@ -457,16 +576,10 @@
             </div>
 
             {{-- 6. Footer del Panel con SemVer y Build Info --}}
-            @php
-                $panelVersionService = app(\App\Services\VersionService::class);
-                $panelVersionStr = $panelVersionService->getVersion();
-                $panelCommitShort = $panelVersionService->getShortCommit();
-                $panelCommitUrl = $panelVersionService->getCommitUrl();
-            @endphp
             <footer class="mt-auto px-4 lg:px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xs text-xs text-slate-500 dark:text-slate-400">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                        <span class="font-bold text-slate-800 dark:text-slate-200">ECCA v4</span>
+                        <span class="font-bold text-slate-800 dark:text-slate-200">ECCA Panel</span>
                         <span>&bull;</span>
                         <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 transition" title="Ver información del sistema y notas de entrega">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -489,6 +602,61 @@
                 </div>
             </footer>
         </main>
+    </div>
+
+    {{-- Paleta de Comandos / Búsqueda Rápida (Ctrl+K / Cmd+K) --}}
+    <div id="panelCommandPalette" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true" aria-label="Búsqueda rápida de módulos">
+        <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm"></i>
+                <input id="commandPaletteInput" type="text" placeholder="Escribe el módulo a abrir (ej. biblioteca, cultos, usuarios…)"
+                       class="flex-1 bg-transparent border-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-0 focus:outline-none">
+                <button id="closeCommandPalette" type="button" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">ESC</button>
+            </div>
+
+            <div id="commandPaletteResults" class="max-h-80 overflow-y-auto p-2 space-y-0.5">
+                @php
+                    $cmdModules = [
+                        ['url' => url('dashboard'), 'icon' => 'fa-gauge-high', 'label' => 'Panel Principal', 'section' => 'Principal', 'kw' => 'dashboard inicio resumen cockpit radio'],
+                        ['url' => url('show-live'), 'icon' => 'fa-tower-broadcast', 'label' => 'Culto en Vivo', 'section' => 'Emisión', 'kw' => 'en vivo youtube directo transmision'],
+                        ['url' => url('show-worship'), 'icon' => 'fa-church', 'label' => 'Cultos Dominicales', 'section' => 'Emisión', 'kw' => 'cultos dominicales ia predicaciones'],
+                        ['url' => url('show-schedule'), 'icon' => 'fa-calendar-week', 'label' => 'Programación Radio', 'section' => 'Emisión', 'kw' => 'programacion parrilla radio horarios'],
+                        ['url' => url('import-schedule'), 'icon' => 'fa-file-csv', 'label' => 'Importar Parrilla CSV', 'section' => 'Emisión', 'kw' => 'importar csv parrilla horarios'],
+                        ['url' => url('/holiday-schedule'), 'icon' => 'fa-calendar-day', 'label' => 'Días Festivos', 'section' => 'Emisión', 'kw' => 'festivos override programacion especial'],
+                        ['url' => url('show-categories'), 'icon' => 'fa-podcast', 'label' => 'Podcasts & Series', 'section' => 'Emisión', 'kw' => 'podcasts series categorias audios'],
+                        ['url' => url('show-library'), 'icon' => 'fa-book-open', 'label' => 'Biblioteca Digital', 'section' => 'Contenidos', 'kw' => 'biblioteca libros pdf videos audios'],
+                        ['url' => url('show-library-categories'), 'icon' => 'fa-folder-tree', 'label' => 'Categorías de Biblioteca', 'section' => 'Contenidos', 'kw' => 'biblioteca categorias'],
+                        ['url' => url('show-quote'), 'icon' => 'fa-book-bible', 'label' => 'Palabra de Vida', 'section' => 'Contenidos', 'kw' => 'versiculo diario palabra de vida biblia'],
+                        ['url' => url('show-news'), 'icon' => 'fa-newspaper', 'label' => 'Mensaje de la Semana', 'section' => 'Contenidos', 'kw' => 'noticias boletin mensaje semanal'],
+                        ['url' => url('show-looks'), 'icon' => 'fa-earth-africa', 'label' => 'Mirada Afro', 'section' => 'Contenidos', 'kw' => 'mirada afro opinion articulos'],
+                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners donaciones'],
+                        ['url' => url('show-users'), 'icon' => 'fa-users', 'label' => 'Usuarios', 'section' => 'Sistema', 'kw' => 'usuarios cuentas miembros'],
+                        ['url' => url('show-roles'), 'icon' => 'fa-user-shield', 'label' => 'Roles & Permisos', 'section' => 'Sistema', 'kw' => 'roles permisos'],
+                        ['url' => url('show-api-clients'), 'icon' => 'fa-key', 'label' => 'Claves de API', 'section' => 'Sistema', 'kw' => 'api keys tokens clientes'],
+                        ['url' => url('api-stats'), 'icon' => 'fa-chart-line', 'label' => 'Estadísticas API', 'section' => 'Sistema', 'kw' => 'estadisticas metricas api'],
+                        ['url' => url('settings'), 'icon' => 'fa-gear', 'label' => 'Configuración & Diagnóstico', 'section' => 'Sistema', 'kw' => 'configuracion diagnostico entorno php'],
+                        ['url' => url('suggestions'), 'icon' => 'fa-comment-dots', 'label' => 'Sugerencias', 'section' => 'Sistema', 'kw' => 'sugerencias soporte comentarios'],
+                        ['url' => url('profile'), 'icon' => 'fa-user', 'label' => 'Mi Perfil', 'section' => 'Cuenta', 'kw' => 'perfil contraseña avatar'],
+                    ];
+                    if ($isSuperAdmin) {
+                        $cmdModules[] = ['url' => route('access.control'), 'icon' => 'fa-user-lock', 'label' => 'Control de Accesos', 'section' => 'Sistema', 'kw' => 'control accesos superadmin permisos'];
+                    }
+                @endphp
+                @foreach($cmdModules as $cmd)
+                    <a href="{{ $cmd['url'] }}" data-cmd-item data-cmd-keywords="{{ $cmd['kw'] }} {{ $cmd['label'] }} {{ $cmd['section'] }}"
+                       class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
+                        <span class="flex items-center gap-3 font-semibold text-slate-800 dark:text-slate-200">
+                            <i class="fa-solid {{ $cmd['icon'] }} w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
+                            <span>{{ $cmd['label'] }}</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-400">{{ $cmd['section'] }}</span>
+                    </a>
+                @endforeach
+                <div id="commandPaletteEmpty" class="hidden py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                    No se encontraron módulos con ese criterio.
+                </div>
+            </div>
+        </div>
     </div>
 
     {{-- Backdrop global para modales --}}
@@ -525,7 +693,7 @@
                 </button>
             </header>
             <div class="tw-modal-body">
-                ¿Está seguro que desea cerrar sesión en el sistema ECCA v4?
+                ¿Está seguro que desea cerrar sesión en el sistema ECCA Panel?
             </div>
             <footer class="tw-modal-footer">
                 <button id="cancelLogout" type="button" class="btn btn-secondary">Cancelar</button>
@@ -541,55 +709,5 @@
 
     {{-- Contenedor para inyección dinámica de modales de edición --}}
     <div id="dynamic-modal-container"></div>
-
-    {{-- Toggle de tema claro/oscuro: binding robusto e independiente de dashboard.js.
-         Para evitar un doble toggle (dashboard.js liga un listener directo al mismo
-         botón), al preparar la vista se CLONA el botón #themeToggle para descartar
-         cualquier listener previo y se liga aquí el único handler. Funciona aunque el
-         bundle falle y se re-aplica en cada navegación de Turbo. --}}
-    <script>
-      (function () {
-        function applyTheme(theme) {
-          const root = document.documentElement;
-          root.classList.toggle('dark', theme === 'dark');
-          try { localStorage.setItem('theme', theme); } catch (e) {}
-          const icon = document.getElementById('themeIcon');
-          if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-        }
-
-        function bindThemeToggle() {
-          const btn = document.getElementById('themeToggle');
-          if (!btn) return;
-
-          // Clona el botón para eliminar listeners previos (incluido el de dashboard.js)
-          // y garantizar un único handler que alterne el tema una sola vez por clic.
-          const fresh = btn.cloneNode(true);
-          btn.parentNode.replaceChild(fresh, btn);
-          fresh.dataset.bound = '1';
-
-          fresh.addEventListener('click', function (e) {
-            e.preventDefault();
-            const isDark = document.documentElement.classList.contains('dark');
-            applyTheme(isDark ? 'light' : 'dark');
-          });
-
-          // Sincroniza el ícono con el estado actual (aplicado por el pre-set del head).
-          const icon = document.getElementById('themeIcon');
-          if (icon) {
-            icon.className = document.documentElement.classList.contains('dark') ? 'fas fa-sun' : 'fas fa-moon';
-          }
-        }
-
-        // Se ejecuta después de dashboard.js (que corre en DOMContentLoaded/turbo:load):
-        // al clonar el botón, el listener directo que dashboard.js pudo haber añadido
-        // queda descartado, dejando este como único.
-        if (document.readyState !== 'loading') {
-          setTimeout(bindThemeToggle, 0);
-        } else {
-          document.addEventListener('DOMContentLoaded', function () { setTimeout(bindThemeToggle, 0); });
-        }
-        document.addEventListener('turbo:load', function () { setTimeout(bindThemeToggle, 0); });
-      })();
-    </script>
 </body>
 </html>
