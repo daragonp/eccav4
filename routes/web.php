@@ -25,6 +25,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\LiveController;
 use App\Http\Controllers\Admin\LiveSettingController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\IndexNowController;
 
 
 require __DIR__ . '/auth.php';
@@ -327,6 +328,11 @@ Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 // Sitemap XML dinámico para buscadores (Google Search Console, Bing)
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
+// Archivo de verificación de clave IndexNow (/{key}.txt)
+Route::get('/{key}.txt', [IndexNowController::class, 'keyFile'])
+    ->where('key', '[A-Za-z0-9\-]{8,128}')
+    ->name('indexnow.key');
 
 // Fallback al final de todas las rutas
 Route::fallback(function () {

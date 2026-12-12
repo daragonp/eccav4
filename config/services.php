@@ -68,4 +68,9 @@ return [
         'measurement_id' => env('GA_MEASUREMENT_ID'),
     ],
 
+    'indexnow' => [
+        'key'      => env('INDEXNOW_KEY'),
+        'endpoint' => env('INDEXNOW_ENDPOINT', 'https://api.indexnow.org/indexnow'),
+    ],
+
 ];
