@@ -194,7 +194,7 @@
                 if (file) {
                     // Validar tamaño
                     if (file.size > 10 * 1024 * 1024) {
-                        alert('El archivo es demasiado grande. Máximo 10MB.');
+                        if (window.eccaToast) eccaToast('El archivo es demasiado grande. Máximo 10MB.', 'warning');
                         this.value = '';
                         return;
                     }
@@ -205,7 +205,7 @@
                     const isValid = validExtensions.some(ext => fileName.endsWith(ext));
                     
                     if (!isValid) {
-                        alert('Por favor selecciona un archivo CSV válido.');
+                        if (window.eccaToast) eccaToast('Por favor selecciona un archivo CSV válido.', 'warning');
                         this.value = '';
                         return;
                     }

@@ -22,41 +22,13 @@
 
 @section('datatable')
   {{-- Tarjeta de información --}}
-  <div class="card mb-6">
-    <div class="card-body p-4">
-      <div class="flex items-start gap-3">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-green/10 flex items-center justify-center">
-          <i class="fas fa-user-shield text-brand-green"></i>
-        </div>
-        <div>
-          <h3 class="font-semibold text-slate-900 dark:text-white">Roles de Usuario</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Administra los roles del sistema y sus permisos asociados. Usa el botón "Nuevo rol" para crear nuevos perfiles de acceso o las acciones por fila para editar o eliminar roles existentes.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+  <x-admin.page-header
+      title="Roles de Usuario"
+      subtitle='Administra los roles del sistema y sus permisos asociados. Usa el botón "Nuevo rol" para crear nuevos perfiles de acceso o las acciones por fila para editar o eliminar roles existentes.'
+      icon="fas fa-user-shield" />
 
   {{-- Buscador --}}
-  <form method="GET" action="{{ url()->current() }}" class="flex flex-col sm:flex-row gap-2 mb-4">
-    <div class="relative flex-1">
-      <input 
-        type="text" 
-        name="search" 
-        value="{{ request('search') }}" 
-        placeholder="Buscar roles por nombre..." 
-        class="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-10 py-2 text-sm text-slate-900 dark:text-white"
-      >
-      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
-      </div>
-    </div>
-    <button type="submit" class="btn btn-secondary">Buscar</button>
-    @if(request('search'))
-      <a href="{{ url()->current() }}" class="btn btn-ghost">Limpiar</a>
-    @endif
-  </form>
+  <x-admin.search-bar placeholder="Buscar roles por nombre..." />
 
   {{-- Tarjeta de la tabla --}}
   <div class="card">

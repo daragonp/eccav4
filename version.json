@@ -1,15 +1,15 @@
 {
-    "version": "4.14.1",
+    "version": "4.14.2",
     "major": 4,
     "minor": 14,
-    "patch": 1,
+    "patch": 2,
     "prerelease": null,
     "build": null,
     "branch": "master",
     "commit_hash": "eb86976",
     "commit_short": "eb86976",
-    "commit_date": "2026-12-11T19:45:00-05:00",
-    "release_date": "2026-12-11",
+    "commit_date": "2026-12-12T14:40:00-05:00",
+    "release_date": "2026-12-12",
     "repository": "https://github.com/daragonp/eccav4",
     "github_run": null
 }

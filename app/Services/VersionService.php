@@ -325,6 +325,17 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.2',
+                'date'    => '2026-12-12',
+                'title'   => 'Rediseño Completo del Dashboard Administrativo, Modularización CRUD y Permisos Granulares',
+                'highlights' => [
+                    'Fase 1 — Sidebar y Topbar modernizados con acceso rápido a Biblioteca Digital y Categorías, paleta de comandos (⌘K), menú + Nuevo, selector de tema Claro/Oscuro/Sistema y badge de transmisión En Vivo.',
+                    'Fase 2 — Limpieza de CSS obsoleto y polyfills conflictivos en modo oscuro, sistema unificado de confirmaciones (#confirmActionModal) y notificaciones toast (eccaToast) sin diálogos nativos del navegador, y división del modal universal de edición en 10 parciales modulares por entidad.',
+                    'Fase 3 — Estandarización de cabeceras y buscadores CRUD con componentes Blade (<x-admin.search-bar>, <x-admin.page-header>, <x-admin.status-badge>), diagnóstico real de entorno StackCP e integraciones (GA4, IndexNow SEO, YouTube Live, WideStream, Bre-B SHA-256) en /settings, corrección de ruta /topbar y eliminación de residuos heredados.',
+                    'Fase 4 — Cockpit administrativo en /dashboard con KPI y widget de Biblioteca Reciente, corrección de enlace de edición rápida de noticias (405 → modal dinámico) y aplicación de permisos granulares Spatie mediante PanelAccess y middleware panel.can en rutas y navegación.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.1',
                 'date'    => '2026-12-11',
                 'title'   => 'QR Bre-B Protegido con Integridad SHA-256 y Rediseño de Topbar y Footer',

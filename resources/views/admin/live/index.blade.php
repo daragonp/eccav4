@@ -64,7 +64,9 @@
                         @endif
                     </form>
                     <form action="{{ route('live.admin.archive') }}" method="POST"
-                          onsubmit="return confirm('¿Archivar la grabación actual como un culto dominical?');">
+                          data-confirm="¿Archivar la grabación actual como un culto dominical?"
+                          data-confirm-tone="primary"
+                          data-confirm-label="Archivar culto">
                         @csrf
                         <button type="submit" class="btn btn-secondary">
                             <i class="fa-solid fa-box-archive mr-2"></i> Archivar como culto

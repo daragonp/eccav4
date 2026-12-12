@@ -47,7 +47,7 @@
   @if(isset($activate) && isset($softdelete))
     <span class="text-slate-300 dark:text-slate-700">|</span>
     @if (!$isActive)
-      <form action="{{ $activate }}" method="POST" onsubmit="return confirm('¿Desea activar este elemento?');" class="inline">
+      <form action="{{ $activate }}" method="POST" data-confirm="¿Desea activar este elemento?" data-confirm-tone="primary" data-confirm-label="Activar" class="inline">
         @csrf
         <button type="submit"
            class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:hover:bg-emerald-900/30 transition-all duration-200 group"
@@ -56,7 +56,7 @@
         </button>
       </form>
     @else
-      <form action="{{ $softdelete }}" method="POST" onsubmit="return confirm('¿Desea desactivar este elemento?');" class="inline">
+      <form action="{{ $softdelete }}" method="POST" data-confirm="¿Desea desactivar este elemento?" data-confirm-tone="danger" data-confirm-label="Desactivar" class="inline">
         @csrf
         <button type="submit"
            class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-900/20 dark:text-amber-400 dark:hover:bg-amber-900/30 transition-all duration-200 group"
@@ -70,7 +70,7 @@
   {{-- Eliminar Definitivo (para inactivos con realdelete) --}}
   @if(isset($realdelete) && !$isActive)
     <span class="text-slate-300 dark:text-slate-700">|</span>
-    <form action="{{ $realdelete }}" method="POST" onsubmit="return confirm('¿Está seguro de eliminar PERMANENTEMENTE este elemento? Esta acción no se puede deshacer.');" class="inline">
+    <form action="{{ $realdelete }}" method="POST" data-confirm="¿Está seguro de eliminar PERMANENTEMENTE este elemento? Esta acción no se puede deshacer." data-confirm-tone="danger" data-confirm-label="Eliminar definitivamente" class="inline">
       @csrf
       @method('DELETE')
       <button type="submit"
@@ -82,7 +82,7 @@
   {{-- Eliminar directo (para recursos estándar sin softdeletes) --}}
   @elseif(isset($delete))
     <span class="text-slate-300 dark:text-slate-700">|</span>
-    <form action="{{ $delete }}" method="POST" onsubmit="return confirm('¿Está seguro de eliminar este elemento?');" class="inline">
+    <form action="{{ $delete }}" method="POST" data-confirm="¿Está seguro de eliminar este elemento?" data-confirm-tone="danger" data-confirm-label="Eliminar" class="inline">
       @csrf
       <button type="submit"
          class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30 transition-all duration-200 group"

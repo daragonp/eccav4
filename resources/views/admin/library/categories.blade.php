@@ -50,7 +50,7 @@
                       <i class="fa-solid fa-pen-to-square text-sm"></i>
                     </button>
                     <form action="{{ url('delete-library-category', $category->id) }}" method="POST"
-                          onsubmit="return confirm('¿Desea eliminar esta categoría?');" class="inline">
+                          data-confirm="¿Desea eliminar esta categoría?" data-confirm-tone="danger" data-confirm-label="Eliminar" class="inline">
                       @csrf
                       <button type="submit"
                               class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 transition-all"

@@ -52,41 +52,13 @@
 
 @section('datatable')
   {{-- Tarjeta de información --}}
-  <div class="card mb-6">
-    <div class="card-body p-4">
-      <div class="flex items-start gap-3">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-green/10 flex items-center justify-center">
-          <i class="fas fa-users text-brand-green"></i>
-        </div>
-        <div>
-          <h3 class="font-semibold text-slate-900 dark:text-white">Usuarios del Sistema</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Administra las cuentas de usuario del sistema. Usa el botón "Nuevo usuario" para crear nuevas cuentas o las acciones por fila para ver, editar o eliminar usuarios existentes.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+  <x-admin.page-header
+      title="Usuarios del Sistema"
+      subtitle='Administra las cuentas de usuario del sistema. Usa el botón "Nuevo usuario" para crear nuevas cuentas o las acciones por fila para ver, editar o eliminar usuarios existentes.'
+      icon="fas fa-users" />
 
   {{-- Buscador --}}
-  <form method="GET" action="{{ url()->current() }}" class="flex flex-col sm:flex-row gap-2 mb-4">
-    <div class="relative flex-1">
-      <input 
-        type="text" 
-        name="search" 
-        value="{{ request('search') }}" 
-        placeholder="Buscar usuarios por nombre o correo electrónico..." 
-        class="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-10 py-2 text-sm text-slate-900 dark:text-white"
-      >
-      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
-      </div>
-    </div>
-    <button type="submit" class="btn btn-secondary">Buscar</button>
-    @if(request('search'))
-      <a href="{{ url()->current() }}" class="btn btn-ghost">Limpiar</a>
-    @endif
-  </form>
+  <x-admin.search-bar placeholder="Buscar usuarios por nombre o correo electrónico..." />
 
   {{-- Tarjeta de la tabla --}}
   <div class="card">

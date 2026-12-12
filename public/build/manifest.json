@@ -25,7 +25,7 @@
     "isEntry": true
   },
   "resources/css/dashboard.css": {
-    "file": "assets/dashboard-D3Emy5ei.css",
+    "file": "assets/dashboard-CjqQQrVg.css",
     "name": "dashboard",
     "names": [
       "dashboard.css"
@@ -58,7 +58,7 @@
     "isEntry": true
   },
   "resources/css/tw.css": {
-    "file": "assets/tw-DsyTFgp9.css",
+    "file": "assets/tw-CcUVmmyA.css",
     "name": "tw",
     "names": [
       "tw.css"
@@ -77,7 +77,7 @@
     ]
   },
   "resources/js/dashboard.js": {
-    "file": "assets/dashboard-DpL2lFJT.js",
+    "file": "assets/dashboard-BlU5tuz3.js",
     "name": "dashboard",
     "src": "resources/js/dashboard.js",
     "isEntry": true

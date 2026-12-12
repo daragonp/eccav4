@@ -173,7 +173,7 @@
             <span class="text-xs text-slate-400">Publicación directa de contenido</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {{-- Crear Versículo --}}
             <a href="{{ url('show-quote') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-green-50 dark:bg-slate-700/40 dark:hover:bg-green-950/30 border border-slate-200/70 hover:border-green-300 dark:border-slate-700 dark:hover:border-green-800 transition-all">
                 <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
@@ -196,6 +196,17 @@
                 </div>
             </a>
 
+            {{-- Biblioteca Digital --}}
+            <a href="{{ url('show-library') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-teal-50 dark:bg-slate-700/40 dark:hover:bg-teal-950/30 border border-slate-200/70 hover:border-teal-300 dark:border-slate-700 dark:hover:border-teal-800 transition-all">
+                <div class="w-10 h-10 rounded-lg bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-400 truncate">Biblioteca</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">+ Libro, audio o video</div>
+                </div>
+            </a>
+
             {{-- Redactar Noticia --}}
             <a href="{{ url('show-news') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-700/40 dark:hover:bg-indigo-950/30 border border-slate-200/70 hover:border-indigo-300 dark:border-slate-700 dark:hover:border-indigo-800 transition-all">
                 <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
@@ -208,7 +219,7 @@
             </a>
 
             {{-- Configurar Festivos / Parrilla --}}
-            <a href="{{ url('holiday-schedule') }}" class="group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-purple-50 dark:bg-slate-700/40 dark:hover:bg-purple-950/30 border border-slate-200/70 hover:border-purple-300 dark:border-slate-700 dark:hover:border-purple-800 transition-all">
+            <a href="{{ url('holiday-schedule') }}" class="col-span-2 sm:col-span-1 group flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-purple-50 dark:bg-slate-700/40 dark:hover:bg-purple-950/30 border border-slate-200/70 hover:border-purple-300 dark:border-slate-700 dark:hover:border-purple-800 transition-all">
                 <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                     <i class="fas fa-calendar-days"></i>
                 </div>
@@ -223,7 +234,7 @@
     {{-- ========================================================================= --}}
     {{-- 3. TARJETAS DE ESTADÍSTICAS INTELIGENTES (SMART KPIS)                    --}}
     {{-- ========================================================================= --}}
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
         <!-- Usuarios -->
         <div class="stat-card relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl shadow-xs hover:shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-all duration-300">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
@@ -318,8 +329,31 @@
             </div>
         </div>
 
+        <!-- Biblioteca Digital -->
+        <div class="stat-card relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl shadow-xs hover:shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-all duration-300">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-teal-500"></div>
+            <div class="p-4 sm:p-5">
+                <div class="flex items-center justify-between">
+                    <div class="p-2.5 bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 rounded-xl">
+                        <i class="fas fa-book-open text-lg"></i>
+                    </div>
+                    <a href="{{ url('show-library') }}" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 text-xs">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+                <div class="mt-3">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{{ $stats['library'] ?? 0 }}</span>
+                    <h4 class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Biblioteca Digital</h4>
+                </div>
+                <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <span>Publicados</span>
+                    <span class="font-semibold text-teal-600 dark:text-teal-400">{{ $stats['library_published'] ?? 0 }} activos</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Noticias & Podcasts -->
-        <div class="stat-card col-span-2 sm:col-span-1 relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl shadow-xs hover:shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-all duration-300">
+        <div class="stat-card relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl shadow-xs hover:shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-all duration-300">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
             <div class="p-4 sm:p-5">
                 <div class="flex items-center justify-between">
@@ -354,12 +388,27 @@
             <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
             <span><strong>Laravel:</strong> v{{ $smartMetrics['laravel_version'] ?? '13' }}</span>
             <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
-            <span><strong>Caché:</strong> Redis</span>
+            <span><strong>Caché:</strong> {{ $smartMetrics['cache_driver'] ?? 'FILE' }}</span>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-medium">
-                <i class="fas fa-shield-halved"></i> Modo Seguro
-            </span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+            @if(!empty($integrations['ga']))
+                <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-medium">
+                    <i class="fas fa-chart-simple"></i> GA4
+                </span>
+            @endif
+            @if(!empty($integrations['indexnow']))
+                <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-medium">
+                    <i class="fas fa-bolt"></i> IndexNow
+                </span>
+            @endif
+            @if(!empty($integrations['breb']))
+                <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-medium">
+                    <i class="fas fa-shield-halved"></i> Bre-B SHA-256
+                </span>
+            @endif
+            <a href="{{ url('settings') }}" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600 font-medium transition">
+                <i class="fas fa-gear"></i> Diagnóstico
+            </a>
         </div>
     </div>
 
@@ -546,9 +595,9 @@
                                 <a href="{{ url('view-news/'.$n->id) }}" class="btn-action btn-action-info text-xs" title="Ver">
                                     <i class="fas fa-eye text-xs"></i>
                                 </a>
-                                <a href="{{ url('update-news/'.$n->id) }}" class="btn-action btn-action-secondary text-xs" title="Editar">
+                                <button type="button" onclick="openDynamicEditModal('news', {{ $n->id }})" class="btn-action btn-action-secondary text-xs cursor-pointer" title="Editar">
                                     <i class="fas fa-pen text-xs"></i>
-                                </a>
+                                </button>
                             </div>
                         </div>
                         @empty
@@ -557,6 +606,48 @@
                     </div>
                 </div>
             </div>
+
+            {{-- Biblioteca Digital Reciente --}}
+            @if(isset($latestLibrary) && $latestLibrary->count() > 0)
+            <div class="card group hover:shadow-md transition-all duration-300">
+                <div class="card-body p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 rounded-xl">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">Biblioteca Digital</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Últimos recursos incorporados</p>
+                            </div>
+                        </div>
+                        <a href="{{ url('show-library') }}" class="chip-brand text-xs font-semibold">
+                            Ver todos <i class="fas fa-arrow-right text-[10px] ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        @foreach($latestLibrary as $lib)
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 transition-all">
+                            <div class="min-w-0 flex-1 pr-3">
+                                <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">{{ $lib->title }}</h4>
+                                <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                    <span class="uppercase font-semibold text-teal-700 dark:text-teal-400">{{ $lib->type }}</span>
+                                    @if($lib->category)
+                                        <span>• {{ $lib->category->name }}</span>
+                                    @endif
+                                    <span>• {{ $lib->published ? 'Publicado' : 'Oculto' }}</span>
+                                </div>
+                            </div>
+                            <a href="{{ url('view-library/' . $lib->id) }}" class="btn-action btn-action-info text-xs shrink-0" title="Ver recurso">
+                                <i class="fas fa-eye text-xs"></i>
+                            </a>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            @endif
 
             {{-- Podcasts Recientes --}}
             @if(isset($latestPodcasts) && $latestPodcasts->count() > 0)

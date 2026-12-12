@@ -42,13 +42,13 @@
         $panelUserEmail = $panelUser?->email ?? '';
         $panelAvatar = $panelUser?->avatar_url ?? asset('images/logo/logo.png');
         $panelRoleName = $panelUser?->roles->first()?->name ?? 'Administrador';
-        $isSuperAdmin = (int) ($panelUser->role_id ?? 0) === 1;
-        if (!$isSuperAdmin) {
-            $roleNames = collect(optional($panelUser)->roles ?? [])
-                ->pluck('name')
-                ->map(fn ($name) => mb_strtolower((string) $name));
-            $isSuperAdmin = $roleNames->contains('superadministrador') || $roleNames->contains('super-admin') || $roleNames->contains('super admin');
-        }
+        $isSuperAdmin = \App\Support\PanelAccess::isSuperAdmin($panelUser);
+        $canViewWorships = \App\Support\PanelAccess::can($panelUser, 'view-worships');
+        $canViewSchedules = \App\Support\PanelAccess::can($panelUser, 'view-schedules');
+        $canViewVerses = \App\Support\PanelAccess::can($panelUser, 'view-verses');
+        $canViewNews = \App\Support\PanelAccess::can($panelUser, 'view-news');
+        $canViewUsers = \App\Support\PanelAccess::can($panelUser, 'view-users');
+        $canViewRoles = \App\Support\PanelAccess::can($panelUser, 'view-roles');
 
         $panelVersionService = app(\App\Services\VersionService::class);
         $panelVersionStr = $panelVersionService->getVersion();
@@ -146,13 +146,16 @@
                             @endif
                         </a>
 
+                        @if($canViewWorships)
                         <a href="{{ url('show-worship') }}" class="nav-item group {{ request()->is('show-worship*') || request()->is('view-worship*') ? 'active' : '' }}" title="Cultos Dominicales con IA">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-church"></i>
                             </div>
                             <span class="nav-text">Cultos Dominicales</span>
                         </a>
+                        @endif
 
+                        @if($canViewSchedules)
                         <a href="{{ url('show-schedule') }}" class="nav-item group {{ request()->is('show-schedule*') || request()->is('view-schedule*') || request()->is('import-schedule*') ? 'active' : '' }}" title="Programación de Radio">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-calendar-week"></i>
@@ -166,6 +169,7 @@
                             </div>
                             <span class="nav-text">Días Festivos</span>
                         </a>
+                        @endif
 
                         <a href="{{ url('show-categories') }}" class="nav-item group {{ request()->is('show-categories*') || request()->is('*-podcast*') || request()->is('*-category*') ? 'active' : '' }}" title="Podcasts & Series">
                             <div class="nav-icon">
@@ -199,13 +203,16 @@
                             <span class="nav-text">Categorías Biblioteca</span>
                         </a>
 
+                        @if($canViewVerses)
                         <a href="{{ url('show-quote') }}" class="nav-item group {{ request()->is('show-quote*') || request()->is('view-quote*') ? 'active' : '' }}" title="Palabra de Vida (Versículo Diario)">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-book-bible"></i>
                             </div>
                             <span class="nav-text">Palabra de Vida</span>
                         </a>
+                        @endif
 
+                        @if($canViewNews)
                         <a href="{{ url('show-news') }}" class="nav-item group {{ request()->is('show-news*') || request()->is('admin/news*') || request()->is('view-news*') ? 'active' : '' }}" title="Mensaje de la Semana / Noticias">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-newspaper"></i>
@@ -219,6 +226,7 @@
                             </div>
                             <span class="nav-text">Mirada Afro</span>
                         </a>
+                        @endif
 
                         <a href="{{ url('show-slider') }}" class="nav-item group {{ request()->is('show-slider*') || request()->is('view-slider*') ? 'active' : '' }}" title="Banner Carrusel de Portada">
                             <div class="nav-icon">
@@ -238,19 +246,23 @@
                     <div class="nav-section-divider"></div>
 
                     <div class="nav-group-items">
+                        @if($canViewUsers)
                         <a href="{{ url('show-users') }}" class="nav-item group {{ request()->is('show-users*') || request()->is('view-user*') || request()->is('*-user*') ? 'active' : '' }}" title="Gestión de Usuarios">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-users"></i>
                             </div>
                             <span class="nav-text">Usuarios</span>
                         </a>
+                        @endif
 
+                        @if($canViewRoles)
                         <a href="{{ url('show-roles') }}" class="nav-item group {{ request()->is('show-roles*') || request()->is('*-role*') ? 'active' : '' }}" title="Roles y Permisos">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-user-shield"></i>
                             </div>
                             <span class="nav-text">Roles &amp; Permisos</span>
                         </a>
+                        @endif
 
                         @if($isSuperAdmin)
                         <a href="{{ route('access.control') }}" class="nav-item group {{ request()->is('access-control*') ? 'active' : '' }}" title="Control de Accesos Avanzado">
@@ -402,22 +414,28 @@
 
                         <div id="quickCreateMenu" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-1.5 z-50" role="menu">
                             <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Acceso rápido a módulos</div>
+                            @if($canViewVerses)
                             <a href="{{ url('show-quote') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-book-bible w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
                                 <span>Palabra de Vida</span>
                             </a>
+                            @endif
+                            @if($canViewWorships)
                             <a href="{{ url('show-worship') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-church w-4 text-center text-amber-600 dark:text-amber-400"></i>
                                 <span>Culto Dominical</span>
                             </a>
+                            @endif
                             <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-book-open w-4 text-center text-blue-600 dark:text-blue-400"></i>
                                 <span>Recurso en Biblioteca</span>
                             </a>
+                            @if($canViewNews)
                             <a href="{{ url('show-news') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-newspaper w-4 text-center text-indigo-600 dark:text-indigo-400"></i>
                                 <span>Mensaje de la Semana</span>
                             </a>
+                            @endif
                             <a href="{{ url('show-slider') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-purple-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-images w-4 text-center text-purple-600 dark:text-purple-400"></i>
                                 <span>Slide del Carrusel</span>
@@ -617,30 +635,31 @@
             <div id="commandPaletteResults" class="max-h-80 overflow-y-auto p-2 space-y-0.5">
                 @php
                     $cmdModules = [
-                        ['url' => url('dashboard'), 'icon' => 'fa-gauge-high', 'label' => 'Panel Principal', 'section' => 'Principal', 'kw' => 'dashboard inicio resumen cockpit radio'],
-                        ['url' => url('show-live'), 'icon' => 'fa-tower-broadcast', 'label' => 'Culto en Vivo', 'section' => 'Emisión', 'kw' => 'en vivo youtube directo transmision'],
-                        ['url' => url('show-worship'), 'icon' => 'fa-church', 'label' => 'Cultos Dominicales', 'section' => 'Emisión', 'kw' => 'cultos dominicales ia predicaciones'],
-                        ['url' => url('show-schedule'), 'icon' => 'fa-calendar-week', 'label' => 'Programación Radio', 'section' => 'Emisión', 'kw' => 'programacion parrilla radio horarios'],
-                        ['url' => url('import-schedule'), 'icon' => 'fa-file-csv', 'label' => 'Importar Parrilla CSV', 'section' => 'Emisión', 'kw' => 'importar csv parrilla horarios'],
-                        ['url' => url('/holiday-schedule'), 'icon' => 'fa-calendar-day', 'label' => 'Días Festivos', 'section' => 'Emisión', 'kw' => 'festivos override programacion especial'],
-                        ['url' => url('show-categories'), 'icon' => 'fa-podcast', 'label' => 'Podcasts & Series', 'section' => 'Emisión', 'kw' => 'podcasts series categorias audios'],
-                        ['url' => url('show-library'), 'icon' => 'fa-book-open', 'label' => 'Biblioteca Digital', 'section' => 'Contenidos', 'kw' => 'biblioteca libros pdf videos audios'],
-                        ['url' => url('show-library-categories'), 'icon' => 'fa-folder-tree', 'label' => 'Categorías de Biblioteca', 'section' => 'Contenidos', 'kw' => 'biblioteca categorias'],
-                        ['url' => url('show-quote'), 'icon' => 'fa-book-bible', 'label' => 'Palabra de Vida', 'section' => 'Contenidos', 'kw' => 'versiculo diario palabra de vida biblia'],
-                        ['url' => url('show-news'), 'icon' => 'fa-newspaper', 'label' => 'Mensaje de la Semana', 'section' => 'Contenidos', 'kw' => 'noticias boletin mensaje semanal'],
-                        ['url' => url('show-looks'), 'icon' => 'fa-earth-africa', 'label' => 'Mirada Afro', 'section' => 'Contenidos', 'kw' => 'mirada afro opinion articulos'],
-                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners donaciones'],
-                        ['url' => url('show-users'), 'icon' => 'fa-users', 'label' => 'Usuarios', 'section' => 'Sistema', 'kw' => 'usuarios cuentas miembros'],
-                        ['url' => url('show-roles'), 'icon' => 'fa-user-shield', 'label' => 'Roles & Permisos', 'section' => 'Sistema', 'kw' => 'roles permisos'],
-                        ['url' => url('show-api-clients'), 'icon' => 'fa-key', 'label' => 'Claves de API', 'section' => 'Sistema', 'kw' => 'api keys tokens clientes'],
-                        ['url' => url('api-stats'), 'icon' => 'fa-chart-line', 'label' => 'Estadísticas API', 'section' => 'Sistema', 'kw' => 'estadisticas metricas api'],
-                        ['url' => url('settings'), 'icon' => 'fa-gear', 'label' => 'Configuración & Diagnóstico', 'section' => 'Sistema', 'kw' => 'configuracion diagnostico entorno php'],
-                        ['url' => url('suggestions'), 'icon' => 'fa-comment-dots', 'label' => 'Sugerencias', 'section' => 'Sistema', 'kw' => 'sugerencias soporte comentarios'],
-                        ['url' => url('profile'), 'icon' => 'fa-user', 'label' => 'Mi Perfil', 'section' => 'Cuenta', 'kw' => 'perfil contraseña avatar'],
+                        ['url' => url('dashboard'), 'icon' => 'fa-gauge-high', 'label' => 'Panel Principal', 'section' => 'Principal', 'kw' => 'dashboard inicio resumen cockpit radio', 'allow' => true],
+                        ['url' => url('show-live'), 'icon' => 'fa-tower-broadcast', 'label' => 'Culto en Vivo', 'section' => 'Emisión', 'kw' => 'en vivo youtube directo transmision', 'allow' => true],
+                        ['url' => url('show-worship'), 'icon' => 'fa-church', 'label' => 'Cultos Dominicales', 'section' => 'Emisión', 'kw' => 'cultos dominicales ia predicaciones', 'allow' => $canViewWorships],
+                        ['url' => url('show-schedule'), 'icon' => 'fa-calendar-week', 'label' => 'Programación Radio', 'section' => 'Emisión', 'kw' => 'programacion parrilla radio horarios', 'allow' => $canViewSchedules],
+                        ['url' => url('import-schedule'), 'icon' => 'fa-file-csv', 'label' => 'Importar Parrilla CSV', 'section' => 'Emisión', 'kw' => 'importar csv parrilla horarios', 'allow' => $canViewSchedules],
+                        ['url' => url('/holiday-schedule'), 'icon' => 'fa-calendar-day', 'label' => 'Días Festivos', 'section' => 'Emisión', 'kw' => 'festivos override programacion especial', 'allow' => $canViewSchedules],
+                        ['url' => url('show-categories'), 'icon' => 'fa-podcast', 'label' => 'Podcasts & Series', 'section' => 'Emisión', 'kw' => 'podcasts series categorias audios', 'allow' => true],
+                        ['url' => url('show-library'), 'icon' => 'fa-book-open', 'label' => 'Biblioteca Digital', 'section' => 'Contenidos', 'kw' => 'biblioteca libros pdf videos audios', 'allow' => true],
+                        ['url' => url('show-library-categories'), 'icon' => 'fa-folder-tree', 'label' => 'Categorías de Biblioteca', 'section' => 'Contenidos', 'kw' => 'biblioteca categorias', 'allow' => true],
+                        ['url' => url('show-quote'), 'icon' => 'fa-book-bible', 'label' => 'Palabra de Vida', 'section' => 'Contenidos', 'kw' => 'versiculo diario palabra de vida biblia', 'allow' => $canViewVerses],
+                        ['url' => url('show-news'), 'icon' => 'fa-newspaper', 'label' => 'Mensaje de la Semana', 'section' => 'Contenidos', 'kw' => 'noticias boletin mensaje semanal', 'allow' => $canViewNews],
+                        ['url' => url('show-looks'), 'icon' => 'fa-earth-africa', 'label' => 'Mirada Afro', 'section' => 'Contenidos', 'kw' => 'mirada afro opinion articulos', 'allow' => $canViewNews],
+                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners donaciones', 'allow' => true],
+                        ['url' => url('show-users'), 'icon' => 'fa-users', 'label' => 'Usuarios', 'section' => 'Sistema', 'kw' => 'usuarios cuentas miembros', 'allow' => $canViewUsers],
+                        ['url' => url('show-roles'), 'icon' => 'fa-user-shield', 'label' => 'Roles & Permisos', 'section' => 'Sistema', 'kw' => 'roles permisos', 'allow' => $canViewRoles],
+                        ['url' => url('show-api-clients'), 'icon' => 'fa-key', 'label' => 'Claves de API', 'section' => 'Sistema', 'kw' => 'api keys tokens clientes', 'allow' => true],
+                        ['url' => url('api-stats'), 'icon' => 'fa-chart-line', 'label' => 'Estadísticas API', 'section' => 'Sistema', 'kw' => 'estadisticas metricas api', 'allow' => true],
+                        ['url' => url('settings'), 'icon' => 'fa-gear', 'label' => 'Configuración & Diagnóstico', 'section' => 'Sistema', 'kw' => 'configuracion diagnostico entorno php', 'allow' => true],
+                        ['url' => url('suggestions'), 'icon' => 'fa-comment-dots', 'label' => 'Sugerencias', 'section' => 'Sistema', 'kw' => 'sugerencias soporte comentarios', 'allow' => true],
+                        ['url' => url('profile'), 'icon' => 'fa-user', 'label' => 'Mi Perfil', 'section' => 'Cuenta', 'kw' => 'perfil contraseña avatar', 'allow' => true],
                     ];
                     if ($isSuperAdmin) {
-                        $cmdModules[] = ['url' => route('access.control'), 'icon' => 'fa-user-lock', 'label' => 'Control de Accesos', 'section' => 'Sistema', 'kw' => 'control accesos superadmin permisos'];
+                        $cmdModules[] = ['url' => route('access.control'), 'icon' => 'fa-user-lock', 'label' => 'Control de Accesos', 'section' => 'Sistema', 'kw' => 'control accesos superadmin permisos', 'allow' => true];
                     }
+                    $cmdModules = array_values(array_filter($cmdModules, fn ($m) => !empty($m['allow'])));
                 @endphp
                 @foreach($cmdModules as $cmd)
                     <a href="{{ $cmd['url'] }}" data-cmd-item data-cmd-keywords="{{ $cmd['kw'] }} {{ $cmd['label'] }} {{ $cmd['section'] }}"
@@ -701,6 +720,31 @@
             </footer>
         </div>
     </section>
+
+    <!-- Modal Confirmación de Acción Unificado -->
+    <section id="confirmActionModal" class="tw-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmActionTitle" aria-hidden="true">
+        <div class="tw-modal-panel transform scale-95 opacity-0 transition-all duration-200 max-w-md">
+            <header class="tw-modal-header">
+                <h3 id="confirmActionTitle" class="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <i id="confirmActionIcon" class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                    <span>Confirmar acción</span>
+                </h3>
+                <button id="confirmActionClose" type="button" class="btn btn-ghost" aria-label="Cerrar confirmación">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+            <div id="confirmActionMessage" class="tw-modal-body text-sm text-slate-600 dark:text-slate-300">
+                ¿Deseas continuar con esta acción?
+            </div>
+            <footer class="tw-modal-footer">
+                <button id="confirmActionCancel" type="button" class="btn btn-secondary">Cancelar</button>
+                <button id="confirmActionAccept" type="button" class="btn btn-primary bg-rose-600 hover:bg-rose-700 border-rose-600 text-white">Confirmar</button>
+            </footer>
+        </div>
+    </section>
+
+    {{-- Contenedor de Notificaciones Toast --}}
+    <div id="panelToastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Formulario oculto para el logout -->
     <form id="logoutForm" action="{{ route('logout') }}" method="POST" style="display: none;">

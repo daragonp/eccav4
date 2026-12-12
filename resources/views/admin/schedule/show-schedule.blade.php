@@ -228,27 +228,16 @@
     </div>
 
     {{-- Buscador y Controles --}}
-    <form method="GET" action="{{ url()->current() }}" class="flex flex-col sm:flex-row gap-2 mb-4">
+    <x-admin.search-bar
+        placeholder="Buscar programas por nombre o conductor(a)..."
+        clearLabel="Limpiar Filtros"
+        :hasFilters="(bool) request('day')">
         @if(request('day'))
-            <input type="hidden" name="day" value="{{ request('day') }}">
+            <x-slot:hidden>
+                <input type="hidden" name="day" value="{{ request('day') }}">
+            </x-slot:hidden>
         @endif
-        <div class="relative flex-1">
-            <input 
-                type="text" 
-                name="search" 
-                value="{{ request('search') }}" 
-                placeholder="Buscar programas por nombre o conductor(a)..." 
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-10 py-2.5 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
-            >
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
-        </div>
-        <button type="submit" class="btn btn-secondary px-5">Buscar</button>
-        @if(request('search') || request('day'))
-            <a href="{{ url()->current() }}" class="btn btn-ghost">Limpiar Filtros</a>
-        @endif
-    </form>
+    </x-admin.search-bar>
 
     {{-- Tarjeta de la tabla --}}
     <div class="card">

@@ -203,14 +203,14 @@ document.addEventListener('DOMContentLoaded', function() {
                         </button>
 
                         @if ($slider->active)
-                            <form action="{{ url('delete-slider', $slider->id) }}" method="POST" class="w-full" onsubmit="return confirm('¿Desea desactivar este slide?');">
+                            <form action="{{ url('delete-slider', $slider->id) }}" method="POST" class="w-full" data-confirm="¿Desea desactivar este slide?" data-confirm-tone="danger" data-confirm-label="Desactivar">
                                 @csrf
                                 <button type="submit" class="btn btn-warning w-full justify-center">
                                     <i class="fas fa-power-off mr-2"></i> Desactivar
                                 </button>
                             </form>
                         @else
-                            <form action="{{ url('activate-slider', $slider->id) }}" method="POST" class="w-full" onsubmit="return confirm('¿Desea activar este slide?');">
+                            <form action="{{ url('activate-slider', $slider->id) }}" method="POST" class="w-full" data-confirm="¿Desea activar este slide?" data-confirm-tone="primary" data-confirm-label="Activar">
                                 @csrf
                                 <button type="submit" class="btn btn-success w-full justify-center">
                                     <i class="fas fa-toggle-on mr-2"></i> Activar
@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </form>
                         @endif
 
-                        <form action="{{ url('realdelete-slider', $slider->id) }}" method="POST" onsubmit="return confirm('¿Está seguro de que desea eliminar este slide permanentemente?');" class="inline w-full">
+                        <form action="{{ url('realdelete-slider', $slider->id) }}" method="POST" data-confirm="¿Está seguro de que desea eliminar este slide permanentemente?" data-confirm-tone="danger" data-confirm-label="Eliminar" class="inline w-full">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger w-full justify-center">

@@ -46,19 +46,19 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     // ===================================================================
 
     // Programación regular
-    Route::get('/show-schedule', [ScheduleController::class, 'show'])->name('schedule.index');
-    Route::post('/addschedule', [ScheduleController::class, 'store'])->name('schedule.store');
-    Route::get('/view-schedule/{id}', [ScheduleController::class, 'view'])->name('schedule.view');
-    Route::post('/update-schedule/{id}', [ScheduleController::class, 'edit'])->name('schedule.update');
-    Route::post('/delete-schedule/{id}', [ScheduleController::class, 'delete'])->name('schedule.softDelete');
-    Route::post('/activate-schedule/{id}', [ScheduleController::class, 'activate'])->name('schedule.activate');
-    Route::delete('/realdelete-schedule/{id}', [ScheduleController::class, 'destroy'])->name('schedule.destroy');
+    Route::get('/show-schedule', [ScheduleController::class, 'show'])->middleware('panel.can:view-schedules')->name('schedule.index');
+    Route::post('/addschedule', [ScheduleController::class, 'store'])->middleware('panel.can:create-schedules')->name('schedule.store');
+    Route::get('/view-schedule/{id}', [ScheduleController::class, 'view'])->middleware('panel.can:view-schedules')->name('schedule.view');
+    Route::post('/update-schedule/{id}', [ScheduleController::class, 'edit'])->middleware('panel.can:edit-schedules')->name('schedule.update');
+    Route::post('/delete-schedule/{id}', [ScheduleController::class, 'delete'])->middleware('panel.can:deactivate-schedules')->name('schedule.softDelete');
+    Route::post('/activate-schedule/{id}', [ScheduleController::class, 'activate'])->middleware('panel.can:activate-schedules')->name('schedule.activate');
+    Route::delete('/realdelete-schedule/{id}', [ScheduleController::class, 'destroy'])->middleware('panel.can:delete-schedules')->name('schedule.destroy');
 
     // Importación CSV
     Route::get('/import-schedule', function () {
         return view('admin.schedule.import-schedule');
-    })->name('schedule.import.view');
-    Route::post('/import-schedule-csv', [ScheduleController::class, 'importFromCSV'])->name('schedule.import');
+    })->middleware('panel.can:create-schedules')->name('schedule.import.view');
+    Route::post('/import-schedule-csv', [ScheduleController::class, 'importFromCSV'])->middleware('panel.can:create-schedules')->name('schedule.import');
 
     // API para obtener programa actual (para reproductor web)
     Route::get('/api/current-program', [ScheduleController::class, 'getCurrentProgram'])->name('api.current.program');
@@ -67,26 +67,26 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     // ===================================================================
     // RUTAS PARA DÍAS FESTIVOS Y PROGRAMACIÓN ESPECIAL
     // ===================================================================
-Route::get('/holiday-schedule', [ScheduleOverrideController::class, 'index'])->name('override.index');
-Route::post('/add-override', [ScheduleOverrideController::class, 'store'])->name('override.store');
-Route::post('/update-override/{id}', [ScheduleOverrideController::class, 'update'])->name('override.update');
-Route::post('/duplicate-override/{id}', [ScheduleOverrideController::class, 'duplicate'])->name('override.duplicate');
-Route::post('/toggle-override/{id}', [ScheduleOverrideController::class, 'toggleActive'])->name('override.toggle');
-Route::delete('/delete-override/{id}', [ScheduleOverrideController::class, 'destroy'])->name('override.destroy');
+Route::get('/holiday-schedule', [ScheduleOverrideController::class, 'index'])->middleware('panel.can:view-schedules')->name('override.index');
+Route::post('/add-override', [ScheduleOverrideController::class, 'store'])->middleware('panel.can:create-schedules')->name('override.store');
+Route::post('/update-override/{id}', [ScheduleOverrideController::class, 'update'])->middleware('panel.can:edit-schedules')->name('override.update');
+Route::post('/duplicate-override/{id}', [ScheduleOverrideController::class, 'duplicate'])->middleware('panel.can:create-schedules')->name('override.duplicate');
+Route::post('/toggle-override/{id}', [ScheduleOverrideController::class, 'toggleActive'])->middleware('panel.can:edit-schedules')->name('override.toggle');
+Route::delete('/delete-override/{id}', [ScheduleOverrideController::class, 'destroy'])->middleware('panel.can:delete-schedules')->name('override.destroy');
 
 
     // API para obtener programación considerando overrides
     Route::get('/api/schedule/date/{date}', [ScheduleOverrideController::class, 'getScheduleForDate'])->name('api.date.schedule');
 
     //Rutas para administrador: Culto dominical
-Route::get('/show-worship', [WorshipController::class, 'show']);
-Route::post('/addworship', [WorshipController::class, 'store']);
-Route::get('/view-worship/{id}', [WorshipController::class, 'view']);
-Route::post('update-worship/{id}', [WorshipController::class, 'edit']);
-Route::post('/delete-worship/{id}', [WorshipController::class, 'destroy']);      // Soft delete
-Route::post('/activate-worship/{id}', [WorshipController::class, 'activate']);   // Activar
-Route::delete('/realdelete-worship/{id}', [WorshipController::class, 'delete']); // Eliminación permanente
-Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWithAI']);
+Route::get('/show-worship', [WorshipController::class, 'show'])->middleware('panel.can:view-worships');
+Route::post('/addworship', [WorshipController::class, 'store'])->middleware('panel.can:create-worships');
+Route::get('/view-worship/{id}', [WorshipController::class, 'view'])->middleware('panel.can:view-worships');
+Route::post('update-worship/{id}', [WorshipController::class, 'edit'])->middleware('panel.can:edit-worships');
+Route::post('/delete-worship/{id}', [WorshipController::class, 'destroy'])->middleware('panel.can:deactivate-worships');      // Soft delete
+Route::post('/activate-worship/{id}', [WorshipController::class, 'activate'])->middleware('panel.can:activate-worships');   // Activar
+Route::delete('/realdelete-worship/{id}', [WorshipController::class, 'delete'])->middleware('panel.can:delete-worships'); // Eliminación permanente
+Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWithAI'])->middleware('panel.can:edit-worships');
 
     //Rutas para administrador: Culto en Vivo (transmisión dominical)
     Route::get('/show-live', [LiveSettingController::class, 'show'])->name('live.admin.show');
@@ -113,13 +113,13 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
 
 
     //Rutas para administrador: Versículo
-    Route::get('/show-quote', [VerseController::class, 'show']);
-    Route::post('/addverse', [VerseController::class, 'store']);
-    Route::get('/view-quote/{id}', [VerseController::class, 'view']);
-    Route::post('/update-quote/{id}', [VerseController::class, 'edit']);
-    Route::post('/delete-quote/{id}', [VerseController::class, 'destroy']);
-    Route::post('/activate-quote/{id}', [VerseController::class, 'activate']);
-    Route::delete('/realdelete-quote/{id}', [VerseController::class, 'delete']);
+    Route::get('/show-quote', [VerseController::class, 'show'])->middleware('panel.can:view-verses');
+    Route::post('/addverse', [VerseController::class, 'store'])->middleware('panel.can:create-verses');
+    Route::get('/view-quote/{id}', [VerseController::class, 'view'])->middleware('panel.can:view-verses');
+    Route::post('/update-quote/{id}', [VerseController::class, 'edit'])->middleware('panel.can:edit-verses');
+    Route::post('/delete-quote/{id}', [VerseController::class, 'destroy'])->middleware('panel.can:deactivate-verses');
+    Route::post('/activate-quote/{id}', [VerseController::class, 'activate'])->middleware('panel.can:activate-verses');
+    Route::delete('/realdelete-quote/{id}', [VerseController::class, 'delete'])->middleware('panel.can:delete-verses');
 
 
     //Rutas para administrador: Banner
@@ -133,33 +133,33 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
 
 
     //Rutas para administrador: Mensaje de la semana (nueva versión)
-    Route::get('/show-news', [NewsController::class, 'show']);
-    Route::get('/show-looks', [NewsController::class, 'look']);
-    Route::post('/addnews', [NewsController::class, 'store']);
-    Route::get('/view-news/{id}', [NewsController::class, 'view']);
-    Route::post('/update-news/{id}', [NewsController::class, 'edit']);
-    Route::post('/delete-news/{id}', [NewsController::class, 'destroy']);
-    Route::post('/activate-news/{id}', [NewsController::class, 'activate']);
-    Route::delete('/realdelete-news/{id}', [NewsController::class, 'delete']);
-    Route::get('/admin/news', [NewsController::class, 'adminindex'])->name('news.index');
+    Route::get('/show-news', [NewsController::class, 'show'])->middleware('panel.can:view-news');
+    Route::get('/show-looks', [NewsController::class, 'look'])->middleware('panel.can:view-news');
+    Route::post('/addnews', [NewsController::class, 'store'])->middleware('panel.can:create-news');
+    Route::get('/view-news/{id}', [NewsController::class, 'view'])->middleware('panel.can:view-news');
+    Route::post('/update-news/{id}', [NewsController::class, 'edit'])->middleware('panel.can:edit-news');
+    Route::post('/delete-news/{id}', [NewsController::class, 'destroy'])->middleware('panel.can:deactivate-news');
+    Route::post('/activate-news/{id}', [NewsController::class, 'activate'])->middleware('panel.can:activate-news');
+    Route::delete('/realdelete-news/{id}', [NewsController::class, 'delete'])->middleware('panel.can:delete-news');
+    Route::get('/admin/news', [NewsController::class, 'adminindex'])->middleware('panel.can:view-news')->name('news.index');
 
     //Rutas para administrador: Roles de usuario
-    Route::get('/allroles', [RoleController::class, 'index']);
-    Route::get('/new-role', [RoleController::class, 'roles']);
-    Route::post('/addrole', [RoleController::class, 'store']);
-    Route::get('/show-roles', [RoleController::class, 'show']);
-    Route::get('/update-role/{id}', [RoleController::class, 'update']);
-    Route::post('/updaterole/{id}', [RoleController::class, 'edit']);
-    Route::post('/delete-role/{id}', [RoleController::class, 'delete']);
+    Route::get('/allroles', [RoleController::class, 'index'])->middleware('panel.can:view-roles');
+    Route::get('/new-role', [RoleController::class, 'roles'])->middleware('panel.can:create-roles');
+    Route::post('/addrole', [RoleController::class, 'store'])->middleware('panel.can:create-roles');
+    Route::get('/show-roles', [RoleController::class, 'show'])->middleware('panel.can:view-roles');
+    Route::get('/update-role/{id}', [RoleController::class, 'update'])->middleware('panel.can:edit-roles');
+    Route::post('/updaterole/{id}', [RoleController::class, 'edit'])->middleware('panel.can:edit-roles');
+    Route::post('/delete-role/{id}', [RoleController::class, 'delete'])->middleware('panel.can:delete-roles');
 
     //Rutas para administrador: Usuarios
-    Route::get('/show-users', [AdminController::class, 'ushow']);
-    Route::post('/adduser', [AdminController::class, 'ustore']);
-    Route::get('/view-user/{id}', [AdminController::class, 'uview']);
-    Route::post('/update-user/{id}', [AdminController::class, 'uedit']);
-    Route::post('/delete-user/{id}', [AdminController::class, 'udestroy']);
-    Route::post('/activate-user/{id}', [AdminController::class, 'uactivate']);
-    Route::delete('/realdelete-user/{id}', [AdminController::class, 'udelete']);
+    Route::get('/show-users', [AdminController::class, 'ushow'])->middleware('panel.can:view-users');
+    Route::post('/adduser', [AdminController::class, 'ustore'])->middleware('panel.can:create-users');
+    Route::get('/view-user/{id}', [AdminController::class, 'uview'])->middleware('panel.can:view-users');
+    Route::post('/update-user/{id}', [AdminController::class, 'uedit'])->middleware('panel.can:edit-users');
+    Route::post('/delete-user/{id}', [AdminController::class, 'udestroy'])->middleware('panel.can:deactivate-users');
+    Route::post('/activate-user/{id}', [AdminController::class, 'uactivate'])->middleware('panel.can:activate-users');
+    Route::delete('/realdelete-user/{id}', [AdminController::class, 'udelete'])->middleware('panel.can:delete-users');
 
     // Gestión de accesos (solo superadministrador)
     Route::middleware('superadmin')->group(function () {

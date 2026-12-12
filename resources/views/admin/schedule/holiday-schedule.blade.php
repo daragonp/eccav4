@@ -102,7 +102,9 @@
                                             action="{{ url('/toggle-override/' . $override->id) }}"
                                             method="POST"
                                             class="inline"
-                                            onsubmit="return confirm('¿Desea {{ $override->is_active ? 'desactivar' : 'activar' }} esta programación especial?');">
+                                            data-confirm="¿Desea {{ $override->is_active ? 'desactivar' : 'activar' }} esta programación especial?"
+                                            data-confirm-tone="{{ $override->is_active ? 'danger' : 'primary' }}"
+                                            data-confirm-label="{{ $override->is_active ? 'Desactivar' : 'Activar' }}">
                                             @csrf
                                             <button
                                                 type="submit"
@@ -117,7 +119,9 @@
                                             action="{{ url('/delete-override/' . $override->id) }}"
                                             method="POST"
                                             class="inline"
-                                            onsubmit="return confirm('¿Está seguro de eliminar esta programación especial?');">
+                                            data-confirm="¿Está seguro de eliminar esta programación especial?"
+                                            data-confirm-tone="danger"
+                                            data-confirm-label="Eliminar">
                                             @csrf
                                             @method('DELETE')
                                             <button

@@ -103,7 +103,9 @@
                                 type="submit"
                                 form="{{ $formId }}"
                                 class="btn btn-primary"
-                                onclick="return confirm('¿Guardar cambios de acceso para {{ $user->name }}?');">
+                                data-confirm="¿Guardar cambios de acceso para {{ $user->name }}?"
+                                data-confirm-tone="primary"
+                                data-confirm-label="Guardar">
                                 <i class="fas fa-save mr-1"></i> Guardar
                             </button>
                             <form action="{{ route('access.control.test', $user->id) }}" method="POST" class="mt-3">

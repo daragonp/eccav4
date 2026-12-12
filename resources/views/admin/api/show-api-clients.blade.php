@@ -119,7 +119,9 @@
                   <div class="flex items-center justify-center gap-2">
                     {{-- Activar / Revocar --}}
                     <form action="{{ url('toggle-api-client', $client->id) }}" method="POST"
-                          onsubmit="return confirm('¿Desea cambiar el estado de este cliente API?');">
+                          data-confirm="¿Desea cambiar el estado de este cliente API?"
+                          data-confirm-tone="primary"
+                          data-confirm-label="Cambiar estado">
                       @csrf
                       @if($client->active && !$client->trashed())
                         <button type="submit" class="btn btn-sm btn-warning" title="Revocar">
@@ -135,7 +137,9 @@
                     {{-- Archivar (soft delete) --}}
                     @unless($client->trashed())
                     <form action="{{ url('delete-api-client', $client->id) }}" method="POST"
-                          onsubmit="return confirm('¿Desea archivar este cliente API? Dejará de tener acceso.');">
+                          data-confirm="¿Desea archivar este cliente API? Dejará de tener acceso."
+                          data-confirm-tone="danger"
+                          data-confirm-label="Archivar">
                       @csrf
                       @method('DELETE')
                       <button type="submit" class="btn btn-sm btn-danger" title="Archivar">

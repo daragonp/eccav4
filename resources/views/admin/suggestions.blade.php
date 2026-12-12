@@ -29,7 +29,7 @@
                 @csrf
 
                 <div>
-                    <label for="type" class="block text-sm font-medium text-slate-700 dark:text-slate-350 mb-1">
+                    <label for="type" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                         Tipo de sugerencia
                     </label>
                     <select 
@@ -45,7 +45,7 @@
                 </div>
 
                 <div>
-                    <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-350 mb-1">
+                    <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                         Detalle de tu mensaje
                     </label>
                     <textarea 

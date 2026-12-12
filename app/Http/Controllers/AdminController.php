@@ -28,51 +28,69 @@ class AdminController extends Controller
      */
     public function index()
     {
-        $cacheKey = 'dashboard:stats:' . Auth::id();
+        $cacheKey = 'dashboard:stats.v2:' . Auth::id();
 
-        // Cacheamos estadísticas globales y listados pesados
+        // Cacheamos estadísticas globales y listados recientes
         $dashboardData = Cache::remember($cacheKey, now()->addMinutes(3), function () {
+            $libraryTotal = Schema::hasTable('library_resources') ? \App\Models\LibraryResource::count() : 0;
+            $libraryPublished = Schema::hasTable('library_resources') ? \App\Models\LibraryResource::where('published', true)->count() : 0;
+            $latestLibrary = Schema::hasTable('library_resources')
+                ? \App\Models\LibraryResource::with('category:id,name')
+                    ->orderByDesc('id')
+                    ->take(4)
+                    ->get(['id', 'title', 'type', 'category_id', 'published', 'published_at'])
+                : collect();
+
             return [
                 'stats' => [
-                    'users'     => User::count(),
-                    'verses'    => Verse::count(),
-                    'schedules' => Schedule::count(),
-                    'banners'   => Banner::count(),
-                    'news'      => News::count(),
-                    'worships'  => Worship::count(),
-                    'podcasts'  => \App\Models\Podcast::count(),
+                    'users'             => User::count(),
+                    'verses'            => Verse::count(),
+                    'schedules'         => Schedule::count(),
+                    'banners'           => Banner::count(),
+                    'news'              => News::count(),
+                    'worships'          => Worship::count(),
+                    'podcasts'          => \App\Models\Podcast::count(),
+                    'library'           => $libraryTotal,
+                    'library_published' => $libraryPublished,
                 ],
                 'smartMetrics' => [
-                    'worships_pending_ai'  => Worship::where('ai_processed', false)->count(),
-                    'worships_processed_ai'=> Worship::where('ai_processed', true)->count(),
-                    'verses_this_month'    => Verse::whereMonth('date', now()->month)->whereYear('date', now()->year)->count(),
-                    'schedules_today'      => Schedule::where('day', now()->dayOfWeekIso)->whereNull('deleted_at')->count(),
-                    'php_version'          => PHP_VERSION,
-                    'laravel_version'      => app()->version(),
+                    'worships_pending_ai'   => Worship::where('ai_processed', false)->count(),
+                    'worships_processed_ai' => Worship::where('ai_processed', true)->count(),
+                    'verses_this_month'     => Verse::whereMonth('date', now()->month)->whereYear('date', now()->year)->count(),
+                    'schedules_today'       => Schedule::where('day', now()->dayOfWeekIso)->whereNull('deleted_at')->count(),
+                    'php_version'           => PHP_VERSION,
+                    'laravel_version'       => app()->version(),
+                    'cache_driver'          => strtoupper((string) config('cache.default', 'file')),
                 ],
-                'latestVerses'  => Verse::orderByDesc('date')
+                'latestVerses'   => Verse::orderByDesc('date')
                     ->take(5)
                     ->get(['id', 'date', 'image', 'video']),
-                'latestNews'    => News::orderByDesc('created_at')
+                'latestNews'     => News::orderByDesc('created_at')
                     ->take(5)
                     ->get(['id', 'title', 'created_at']),
-                'latestWorships'=> Worship::orderByDesc('broadcast')
+                'latestWorships' => Worship::orderByDesc('broadcast')
                     ->take(5)
                     ->get(['id', 'title', 'broadcast', 'audio', 'video', 'pdfdoc', 'ai_processed', 'autor']),
-                'latestPodcasts'=> \App\Models\Podcast::with('category')
+                'latestPodcasts' => \App\Models\Podcast::with('category')
                     ->orderByDesc('id')
                     ->take(5)
                     ->get(['id', 'title', 'description', 'audio_file', 'category_id', 'created_at']),
+                'latestLibrary'  => $latestLibrary,
             ];
         });
 
         // El "ahora suena" se obtiene en tiempo real desde el endpoint de WideStream
-        // (ver nowPlaying()), consumido por el dashboard vía fetch. Ya no se calcula
-        // la programación local (currentProgram/nextProgram/parrilla) en esta vista.
+        // (ver nowPlaying()), consumido por el dashboard vía fetch.
         $dashboardData['streamUrl'] = config('app.stream_url') ?: 'https://widestream.app/radio.aac';
         $dashboardData['streamHls'] = config('app.stream_hls_url') ?: 'https://widestream.app/hls/live.m3u8';
         $dashboardData['streamEmbed'] = config('app.stream_embed_url') ?: 'https://widestream.app/embed/main';
         $dashboardData['liveSetting'] = LiveStream::current();
+        $dashboardData['integrations'] = [
+            'ga'       => filled(config('services.google_analytics.measurement_id')),
+            'indexnow' => filled(config('services.indexnow.key')),
+            'breb'     => filled(config('services.breb.qr_sha256')),
+            'youtube'  => filled(config('services.youtube.api_key')) && filled(config('services.youtube.channel_id')),
+        ];
 
         return view('admin.dashboard', $dashboardData);
     }
@@ -455,8 +473,7 @@ class AdminController extends Controller
      */
     public function center()
     {
-        $hoy = Carbon::now();
-        return view('admin.topbar', compact('hoy'));
+        return redirect()->to('/dashboard');
     }
 
     /**
@@ -564,15 +581,26 @@ class AdminController extends Controller
             'app_debug' => config('app.debug'),
             'app_url' => config('app.url'),
             'db_connection' => config('database.default'),
+            'cache_driver' => config('cache.default'),
+            'queue_connection' => config('queue.default'),
+            'session_driver' => config('session.driver'),
             'app_version' => app(\App\Services\VersionService::class)->getVersion(),
             'provider' => 'WideStream (widestream.app)',
             'station_url' => config('app.stream_station_url', 'https://widestream.app/'),
             'stream_url' => config('app.stream_url', 'https://widestream.app/radio.aac'),
             'stream_hls' => config('app.stream_hls_url', 'https://widestream.app/hls/live.m3u8'),
             'stream_embed' => config('app.stream_embed_url', 'https://widestream.app/embed/main'),
-            'domains' => [
-                'www.tezbrillante.org',
-                'www.emancipacioncristianaafro.org',
+            'domains' => array_values(array_unique(array_filter([
+                parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'tezbrillante.org',
+                'tezbrillante.org',
+                'emancipacioncristianaafro.org',
+            ]))),
+            'integrations' => [
+                'ga_configured'         => filled(config('services.google_analytics.measurement_id')),
+                'indexnow_configured'   => filled(config('services.indexnow.key')),
+                'youtube_configured'    => filled(config('services.youtube.api_key')) && filled(config('services.youtube.channel_id')),
+                'widestream_configured' => filled(config('services.widestream.api_key')),
+                'breb_configured'       => filled(config('services.breb.qr_sha256')),
             ],
         ];
 

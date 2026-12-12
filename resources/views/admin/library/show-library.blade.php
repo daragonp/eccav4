@@ -135,32 +135,25 @@
 
 @section('datatable')
   {{-- Buscador y filtros --}}
-  <form method="GET" action="{{ url()->current() }}" class="flex flex-col sm:flex-row gap-2 mb-4">
-    <div class="relative flex-1">
-      <input type="text" name="search" value="{{ request('search') }}"
-             placeholder="Buscar por título, autor o descripción..."
-             class="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-10 py-2 text-sm text-slate-900 dark:text-white">
-      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
-      </div>
-    </div>
-    <select name="type" class="rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm">
-      <option value="">Todos los tipos</option>
-      <option value="libro" {{ request('type') === 'libro' ? 'selected' : '' }}>Libros</option>
-      <option value="video" {{ request('type') === 'video' ? 'selected' : '' }}>Videos</option>
-      <option value="audio" {{ request('type') === 'audio' ? 'selected' : '' }}>Audios</option>
-    </select>
-    <select name="category_id" class="rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm">
-      <option value="">Todas las categorías</option>
-      @foreach($categories as $cat)
-        <option value="{{ $cat->id }}" {{ (string) request('category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-      @endforeach
-    </select>
-    <button type="submit" class="btn btn-secondary">Filtrar</button>
-    @if(request('search') || request('type') || request('category_id'))
-      <a href="{{ url()->current() }}" class="btn btn-ghost">Limpiar</a>
-    @endif
-  </form>
+  <x-admin.search-bar
+      placeholder="Buscar por título, autor o descripción..."
+      buttonLabel="Filtrar"
+      :hasFilters="request('type') || request('category_id')">
+    <x-slot:filters>
+      <select name="type" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm">
+        <option value="">Todos los tipos</option>
+        <option value="libro" {{ request('type') === 'libro' ? 'selected' : '' }}>Libros</option>
+        <option value="video" {{ request('type') === 'video' ? 'selected' : '' }}>Videos</option>
+        <option value="audio" {{ request('type') === 'audio' ? 'selected' : '' }}>Audios</option>
+      </select>
+      <select name="category_id" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm">
+        <option value="">Todas las categorías</option>
+        @foreach($categories as $cat)
+          <option value="{{ $cat->id }}" {{ (string) request('category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+        @endforeach
+      </select>
+    </x-slot:filters>
+  </x-admin.search-bar>
 
   <div class="card">
     <div class="card-body p-0">

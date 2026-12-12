@@ -53,25 +53,8 @@
   </div>
 @endsection
 @section('datatable')
-  {{-- Buscador y controles --}}
-  <form method="GET" action="{{ url()->current() }}" class="flex flex-col sm:flex-row gap-2 mb-4">
-    <div class="relative flex-1">
-      <input 
-        type="text" 
-        name="search" 
-        value="{{ request('search') }}" 
-        placeholder="Buscar cultos por título, autor o etiqueta..." 
-        class="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-10 py-2 text-sm text-slate-900 dark:text-white"
-      >
-      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
-      </div>
-    </div>
-    <button type="submit" class="btn btn-secondary">Buscar</button>
-    @if(request('search'))
-      <a href="{{ url()->current() }}" class="btn btn-ghost">Limpiar</a>
-    @endif
-  </form>
+  {{-- Buscador unificado --}}
+  <x-admin.search-bar placeholder="Buscar cultos por título, autor o etiqueta..." />
 
   <div class="card">
     <div class="card-body p-0">

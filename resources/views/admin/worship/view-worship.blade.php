@@ -293,14 +293,14 @@
 
                         {{-- Activar / Desactivar --}}
                         @if ($worship->deleted_at)
-                        <form action="{{ url('activate-worship', $worship->id) }}" method="POST" class="w-full" onsubmit="return confirm('¿Desea activar este culto?');">
+                        <form action="{{ url('activate-worship', $worship->id) }}" method="POST" class="w-full" data-confirm="¿Desea activar este culto?" data-confirm-tone="primary" data-confirm-label="Activar">
                             @csrf
                             <button type="submit" class="btn btn-success w-full justify-center">
                                 <i class="fas fa-toggle-on mr-2"></i> Activar
                             </button>
                         </form>
                         @else
-                        <form action="{{ url('delete-worship', $worship->id) }}" method="POST" class="w-full" onsubmit="return confirm('¿Desea desactivar este culto?');">
+                        <form action="{{ url('delete-worship', $worship->id) }}" method="POST" class="w-full" data-confirm="¿Desea desactivar este culto?" data-confirm-tone="danger" data-confirm-label="Desactivar">
                             @csrf
                             <button type="submit" class="btn btn-warning w-full justify-center">
                                 <i class="fas fa-power-off mr-2"></i> Desactivar
@@ -308,7 +308,7 @@
                         </form>
                         @endif
 
-<form action="{{ url('realdelete-worship', $worship->id) }}" method="POST">
+<form action="{{ url('realdelete-worship', $worship->id) }}" method="POST" data-confirm="¿Está seguro de que desea eliminar este culto permanentemente?" data-confirm-tone="danger" data-confirm-label="Eliminar definitivamente">
     @csrf
     @method('DELETE')
     <button type="submit" class="btn btn-danger w-full justify-center">
