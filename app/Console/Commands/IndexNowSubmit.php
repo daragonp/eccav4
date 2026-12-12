@@ -57,40 +57,52 @@ class IndexNowSubmit extends Command
 
             if ($this->option('all')) {
                 if (Schema::hasTable('worships')) {
-                    Worship::whereNull('deleted_at')
-                        ->whereNotNull('slug')
-                        ->orderByDesc('broadcast')
-                        ->limit(250)
-                        ->pluck('slug')
-                        ->each(fn ($slug) => $urls[] = '/worship/' . $slug);
+                    foreach (
+                        Worship::whereNull('deleted_at')
+                            ->whereNotNull('slug')
+                            ->orderByDesc('broadcast')
+                            ->limit(250)
+                            ->pluck('slug') as $slug
+                    ) {
+                        $urls[] = '/worship/' . $slug;
+                    }
                 }
 
                 if (Schema::hasTable('library_resources')) {
-                    LibraryResource::where('published', true)
-                        ->whereNull('deleted_at')
-                        ->whereNotNull('slug')
-                        ->orderByDesc('published_at')
-                        ->limit(250)
-                        ->pluck('slug')
-                        ->each(fn ($slug) => $urls[] = '/library/' . $slug);
+                    foreach (
+                        LibraryResource::where('published', true)
+                            ->whereNull('deleted_at')
+                            ->whereNotNull('slug')
+                            ->orderByDesc('published_at')
+                            ->limit(250)
+                            ->pluck('slug') as $slug
+                    ) {
+                        $urls[] = '/library/' . $slug;
+                    }
                 }
 
                 if (Schema::hasTable('news')) {
-                    News::whereNull('deleted_at')
-                        ->whereNotNull('slug')
-                        ->orderByDesc('created_at')
-                        ->limit(250)
-                        ->pluck('slug')
-                        ->each(fn ($slug) => $urls[] = '/showpost/' . $slug);
+                    foreach (
+                        News::whereNull('deleted_at')
+                            ->whereNotNull('slug')
+                            ->orderByDesc('created_at')
+                            ->limit(250)
+                            ->pluck('slug') as $slug
+                    ) {
+                        $urls[] = '/showpost/' . $slug;
+                    }
                 }
 
                 if (Schema::hasTable('verses')) {
-                    Verse::whereNull('deleted_at')
-                        ->whereNotNull('date')
-                        ->orderByDesc('date')
-                        ->limit(180)
-                        ->get(['date'])
-                        ->each(fn (Verse $v) => $urls[] = '/single-feed/' . $v->date->format('Y-m-d'));
+                    foreach (
+                        Verse::whereNull('deleted_at')
+                            ->whereNotNull('date')
+                            ->orderByDesc('date')
+                            ->limit(180)
+                            ->get(['date']) as $verse
+                    ) {
+                        $urls[] = '/single-feed/' . $verse->date->format('Y-m-d');
+                    }
                 }
             }
         }
