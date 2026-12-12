@@ -3,8 +3,6 @@
  * Compatible con Turbo y Alpine.js
  */
 
-console.log('📦 [PRIVACY] Cargando módulo...')
-
 const PRIVACY_NOTICE_CONFIG = {
   cookieName: 'privacy_notice_accepted',
   sessionDuration: 30 * 24 * 60 * 60 * 1000,
@@ -15,12 +13,16 @@ const PRIVACY_NOTICE_CONFIG = {
  */
 const privacyNoticeApp = () => ({
   privacyNoticeVisible: false,
+  _initialized: false,
 
   /**
-   * Inicializa el aviso
+   * Inicializa el aviso (invocado automáticamente por Alpine v3)
    */
   init() {
-    console.log('🔐 [PRIVACY] init() llamado')
+    if (this._initialized) {
+      return
+    }
+    this._initialized = true
     setTimeout(() => this.checkAndShow(), 50)
   },
 
@@ -28,13 +30,15 @@ const privacyNoticeApp = () => ({
    * Verifica y muestra si es necesario
    */
   checkAndShow() {
-    console.log('🔍 [PRIVACY] Verificando...')
-    
     // Si ya aceptó la política (cookie persistente) o la descartó en esta sesión (sessionStorage)
-    if (this.hasAcceptedPrivacy() || sessionStorage.getItem('privacy_notice_dismissed') === 'true') {
-      console.log('✅ [PRIVACY] Ocultando aviso (ya aceptado o descartado en esta sesión)')
-    } else {
-      console.log('✋ [PRIVACY] Mostrando aviso (no aceptado ni descartado)')
+    let dismissed = false
+    try {
+      dismissed = sessionStorage.getItem('privacy_notice_dismissed') === 'true'
+    } catch (_) {
+      dismissed = false
+    }
+
+    if (!this.hasAcceptedPrivacy() && !dismissed) {
       this.show()
     }
   },
@@ -43,7 +47,6 @@ const privacyNoticeApp = () => ({
    * Muestra el modal
    */
   show() {
-    console.log('📂 [PRIVACY] Mostrando modal')
     this.privacyNoticeVisible = true
     document.body.style.overflow = 'hidden'
   },
@@ -52,10 +55,7 @@ const privacyNoticeApp = () => ({
    * Verifica la cookie de aceptación
    */
   hasAcceptedPrivacy() {
-    const cookie = this.getCookie(PRIVACY_NOTICE_CONFIG.cookieName)
-    const accepted = cookie !== null
-    console.log('🍪 [PRIVACY] Cookie aceptada:', accepted)
-    return accepted
+    return this.getCookie(PRIVACY_NOTICE_CONFIG.cookieName) !== null
   },
 
   /**
@@ -89,14 +89,12 @@ const privacyNoticeApp = () => ({
       '; SameSite=Lax'
     
     document.cookie = cookieString
-    console.log('🍪 [PRIVACY] Cookie guardada:', name)
   },
 
   /**
    * Usuario acepta el aviso
    */
   acceptPrivacyNotice() {
-    console.log('✅ [PRIVACY] Aceptando...')
     
     this.setCookie(
       PRIVACY_NOTICE_CONFIG.cookieName,
@@ -116,7 +114,6 @@ const privacyNoticeApp = () => ({
    * Cierra el modal
    */
   closePrivacyNotice() {
-    console.log('🚪 [PRIVACY] Cerrando')
     try {
       sessionStorage.setItem('privacy_notice_dismissed', 'true')
     } catch (_) {
@@ -130,7 +127,6 @@ const privacyNoticeApp = () => ({
    * Abre la política completa
    */
   openPrivacyPolicy() {
-    console.log('📄 [PRIVACY] Abriendo /legal/privacy')
     window.open('/legal/privacy', '_blank')
   },
 
@@ -141,7 +137,6 @@ const privacyNoticeApp = () => ({
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
 
     if (!csrfToken) {
-      console.warn('⚠️ [PRIVACY] No hay CSRF token')
       return
     }
 
@@ -159,28 +154,19 @@ const privacyNoticeApp = () => ({
         pageUrl: window.location.href,
       }),
     })
-    .then(response => {
-      if (response.ok) {
-        console.log('📊 [PRIVACY] Registrado en servidor')
-      }
-    })
     .catch(error => console.error('❌ [PRIVACY] Error:', error))
   },
 })
 
-// Registrar el componente cuando Alpine esté disponible
-document.addEventListener('alpine:init', () => {
-  console.log('🔐 [PRIVACY] Registrando componente con Alpine')
-  Alpine.data('privacyNoticeApp', privacyNoticeApp)
-})
-
-// También registrarlo inmediatamente en caso de que Alpine ya esté inicializado
-if (typeof Alpine !== 'undefined') {
-  console.log('🔐 [PRIVACY] Alpine ya está disponible, registrando componente')
-  Alpine.data('privacyNoticeApp', privacyNoticeApp)
+const registerPrivacyNotice = () => {
+  if (typeof Alpine !== 'undefined' && !window.__eccaPrivacyRegistered) {
+    window.__eccaPrivacyRegistered = true
+    Alpine.data('privacyNoticeApp', privacyNoticeApp)
+  }
 }
 
-console.log('✨ [PRIVACY] Componente registrado con Alpine')
+document.addEventListener('alpine:init', registerPrivacyNotice)
+registerPrivacyNotice()
 
 // Exportar para compatibilidad con módulos
 export default privacyNoticeApp

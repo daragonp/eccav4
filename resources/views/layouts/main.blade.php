@@ -40,7 +40,6 @@
   'resources/css/privacy-notice.css',
   'resources/js/app.js',
   'resources/js/radio-player.js',
-  'resources/js/privacy-notice.js',
 ])
 
 @stack('head')
@@ -51,7 +50,7 @@
 <body class="font-sans antialiased bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
   
   {{-- Componente Alpine de Privacidad con inicialización segura --}}
-  <div x-data="privacyNoticeApp()" x-init="init()" style="display: contents;">
+  <div x-data="privacyNoticeApp()" style="display: contents;">
     
     {{-- Header/Menu --}}
     @include('layouts.menu')
@@ -80,9 +79,7 @@
 
   </div>
 
-  {{-- Lightbox JS (versión actualizada) --}}
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"
-          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  {{-- Lightbox2 ya se incluye empaquetado via Vite en resources/js/app.js --}}
 
   {{-- Fix z-index para Lightbox --}}
   <style>

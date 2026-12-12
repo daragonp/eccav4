@@ -37,13 +37,11 @@ console.log('✨ [APP] Alpine.js configurado')
 import './privacy-notice'
 
 // ═══════════════════════════════════════════════════════════════════
-// 5. LIGHTBOX2 (necesita jQuery en window)
+// 5. LIGHTBOX2 (jQuery se expone en window antes de evaluar lightbox2)
 // ═══════════════════════════════════════════════════════════════════
-import jQuery from 'jquery'
-window.jQuery = jQuery
-window.$ = jQuery
-import 'lightbox2'
-console.log('🖼️ [APP] Lightbox2 inicializado')
+import './jquery-setup'
+import lightbox from 'lightbox2'
+window.lightbox = lightbox
 
 // ═══════════════════════════════════════════════════════════════════
 // 6. INICIAR ALPINE (Una sola vez, DESPUÉS de registrar componentes)
@@ -120,38 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Re-ejecutar con cada navegación Turbo
 document.addEventListener('turbo:load', () => {
   applyThemeMode(getSavedThemeMode())
-
-  // También reiniciar Privacy Notice si es primera página
-  initPrivacyNoticeOnTurboLoad()
 })
-
-/**
- * ═══════════════════════════════════════════════════════════════════
- * PRIVACIDAD - Integración con Turbo
- * ═══════════════════════════════════════════════════════════════════
- */
-function initPrivacyNoticeOnTurboLoad() {
-  // Solo en la primera carga (no en navegaciones Turbo posteriores)
-  const currentPath = window.location.pathname
-  const privacyInitPath = sessionStorage.getItem('privacyInitPath')
-
-  if (privacyInitPath === null) {
-    // Primera carga - inicializar privacidad
-    sessionStorage.setItem('privacyInitPath', currentPath)
-    console.log('🔐 [PRIVACY] Inicializando en primera carga')
-
-    // Esperar a que el DOM esté listo
-    setTimeout(() => {
-      const wrapper = document.querySelector('[x-data="privacyNoticeApp()"]')
-      if (wrapper && wrapper.__x) {
-        console.log('🔐 [PRIVACY] Llamando a init()')
-        wrapper.__x.$data.init()
-      }
-    }, 100)
-  } else {
-    console.log('⏭️ [PRIVACY] Ya inicializado, saltando')
-  }
-}
 
 /**
  * ═══════════════════════════════════════════════════════════════════
@@ -159,10 +126,15 @@ function initPrivacyNoticeOnTurboLoad() {
  * ═══════════════════════════════════════════════════════════════════
  */
 
-// Configurar Lightbox en primer load
-window.addEventListener('load', () => {
+// Limpiar cualquier Service Worker obsoleto registrado en este dominio
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations()
+    .then((registrations) => registrations.forEach((registration) => registration.unregister()))
+    .catch(() => {})
+}
+
+function configureLightbox() {
   if (typeof lightbox !== 'undefined' && lightbox.option) {
-    console.log('🖼️ [LIGHTBOX] Configurando opciones')
     lightbox.option({
       fadeDuration: 180,
       resizeDuration: 180,
@@ -172,29 +144,17 @@ window.addEventListener('load', () => {
       albumLabel: "Imagen %1 de %2"
     })
   }
-})
+}
+
+// Configurar Lightbox en primer load y tras cada navegación Turbo
+window.addEventListener('load', configureLightbox)
+document.addEventListener('turbo:load', configureLightbox)
 
 // Prevenir que Lightbox interfiera con clics en links
 document.addEventListener('turbo:click', (e) => {
   const a = e.target.closest && e.target.closest('a[data-lightbox]')
   if (a) {
     e.preventDefault() // Dejar que Lightbox maneje
-    console.log('📸 [LIGHTBOX] Link clickeado')
-  }
-})
-
-// Re-configurar Lightbox tras cada navegación Turbo
-document.addEventListener('turbo:load', () => {
-  if (typeof lightbox !== 'undefined' && lightbox.option) {
-    console.log('🖼️ [LIGHTBOX] Re-configurando tras Turbo')
-    lightbox.option({
-      fadeDuration: 200,
-      resizeDuration: 200,
-      wrapAround: true,
-      disableScrolling: true,
-      positionFromTop: 50,
-      albumLabel: "Imagen %1 de %2"
-    })
   }
 })
 

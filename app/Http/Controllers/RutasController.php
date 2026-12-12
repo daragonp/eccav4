@@ -11,8 +11,11 @@ class RutasController extends Controller
     }
 
     public function privacy(){
+        if (is_file(public_path('documents/ecca/EccaPTDPv1.pdf'))) {
+            return view('privacy');
+        }
 
-        return view ('privacy');
+        return view('legal.privacy-policy');
     }
 
     public function rights(){
