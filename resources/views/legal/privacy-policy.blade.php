@@ -3,336 +3,366 @@
 @section('title', 'Política de Privacidad')
 
 @section('page-hero')
-  <div class="hero-content">
-    <h1>Política de Privacidad</h1>
-    <p>Última actualización: {{ now()->format('d de F de Y') }}</p>
+  <div class="space-y-4">
+    <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100/90 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-700/60 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Cumplimiento · Ley 1581 de 2012 (Colombia)</span>
+    </span>
+
+    <div>
+      <h1 class="page-title">Política de Privacidad y Tratamiento de Datos</h1>
+      <div class="hr-brand"></div>
+      <p class="page-subtle">
+        Emancipación Comunidad Cristiana Afro (E.C.C.A) · Tez Brillante · Última actualización: {{ now()->locale('es')->translatedFormat('d \d\e F \d\e Y') }}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2 pt-1">
+      <a href="{{ url('rights') }}" class="chip">
+        <i class="fa-solid fa-scale-balanced"></i> Derechos del titular
+      </a>
+      <a href="{{ url('pqr') }}" class="chip">
+        <i class="fa-solid fa-file-pen"></i> PQR en línea
+      </a>
+      <a href="{{ route('cookies-policy') }}" class="chip">
+        <i class="fa-solid fa-cookie-bite"></i> Política de cookies
+      </a>
+      <a href="{{ route('terms-conditions') }}" class="chip">
+        <i class="fa-solid fa-file-contract"></i> Términos y condiciones
+      </a>
+    </div>
   </div>
 @endsection
 
 @section('content')
-<div class="legal-content">
-  <section class="legal-section">
-    <h2>1. Responsable del Tratamiento de Datos</h2>
-    <p>
-      <strong>Emancipación Cristiana Afro (ECCA)</strong> es la organización responsable del tratamiento 
-      de sus datos personales conforme a las disposiciones de la Ley 1581 de 2012 y sus decretos reglamentarios.
-    </p>
-    <p>
-      <strong>Contacto:</strong><br>
-      📧 Correo: <a href="mailto:info@ecca.com">info@ecca.com</a><br>
-      📞 Teléfono: +57 (1) XXXX-XXXX<br>
-      📍 Dirección: Bogotá D.C., Colombia
-    </p>
-  </section>
+  @php
+    $sections = [
+      ['id' => 'sec-1',  'num' => '01', 'title' => 'Responsable del tratamiento'],
+      ['id' => 'sec-2',  'num' => '02', 'title' => 'Datos que recopilamos'],
+      ['id' => 'sec-3',  'num' => '03', 'title' => 'Finalidad del tratamiento'],
+      ['id' => 'sec-4',  'num' => '04', 'title' => 'Fundamento legal'],
+      ['id' => 'sec-5',  'num' => '05', 'title' => 'Compartición de datos'],
+      ['id' => 'sec-6',  'num' => '06', 'title' => 'Seguridad de la información'],
+      ['id' => 'sec-7',  'num' => '07', 'title' => 'Retención de datos'],
+      ['id' => 'sec-8',  'num' => '08', 'title' => 'Derechos del titular (ARCO)'],
+      ['id' => 'sec-9',  'num' => '09', 'title' => 'Cómo ejercer tus derechos'],
+      ['id' => 'sec-10', 'num' => '10', 'title' => 'Cookies y rastreo'],
+      ['id' => 'sec-11', 'num' => '11', 'title' => 'Cambios en esta política'],
+      ['id' => 'sec-12', 'num' => '12', 'title' => 'Autoridades competentes'],
+    ];
+  @endphp
 
-  <section class="legal-section">
-    <h2>2. Información que Recopilamos</h2>
-    <h3>2.1 Datos Personales Directos</h3>
-    <ul>
-      <li>Nombre completo</li>
-      <li>Correo electrónico</li>
-      <li>Número de teléfono</li>
-      <li>Dirección física</li>
-      <li>Datos de identificación (cédula, pasaporte, etc.)</li>
-      <li>Información de pago (si aplica)</li>
-    </ul>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-    <h3>2.2 Datos de Navegación y Técnicos</h3>
-    <ul>
-      <li>Dirección IP</li>
-      <li>Tipo de navegador y dispositivo</li>
-      <li>Páginas visitadas y tiempo de permanencia</li>
-      <li>Información de cookies y tecnologías similares</li>
-      <li>Sistema operativo</li>
-      <li>Datos de localización (solo si autoriza)</li>
-    </ul>
+    {{-- Columna lateral: índice y acceso directo PQR --}}
+    <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 space-y-4">
+      <nav aria-label="Índice de la política"
+           class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-5 shadow-xs">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-list-ul"></i>
+          <span>Contenido</span>
+        </h2>
 
-    <h3>2.3 Datos de Comunicación</h3>
-    <ul>
-      <li>Contenido de mensajes y consultas</li>
-      <li>Registros de interacciones</li>
-      <li>Feedback y comentarios</li>
-    </ul>
-  </section>
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-1">
+          @foreach($sections as $item)
+            <a href="#{{ $item['id'] }}"
+               class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
+              <span class="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400 shrink-0">{{ $item['num'] }}</span>
+              <span class="truncate">{{ $item['title'] }}</span>
+            </a>
+          @endforeach
+        </div>
+      </nav>
 
-  <section class="legal-section">
-    <h2>3. Finalidad del Tratamiento</h2>
-    <p>Utilizamos sus datos personales para:</p>
-    <ul>
-      <li>Proporcionar y mejorar nuestros servicios</li>
-      <li>Procesar solicitudes y transacciones</li>
-      <li>Enviar comunicaciones informativas (previa autorización)</li>
-      <li>Enviar comunicaciones promocionales (previa autorización)</li>
-      <li>Cumplir con obligaciones legales y regulatorias</li>
-      <li>Garantizar la seguridad del sitio web</li>
-      <li>Prevenir fraude y actividades ilegales</li>
-      <li>Realizar análisis estadísticos y mejora de UX</li>
-      <li>Personalizar su experiencia de navegación</li>
-    </ul>
-  </section>
+      <div class="rounded-2xl bg-linear-to-br from-[#2a3d1f] to-[#1a2912] p-5 text-white shadow-md space-y-3 border border-white/10">
+        <div class="flex items-center gap-2.5 text-amber-300 font-bold text-sm">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>¿Necesitas gestionar tus datos?</span>
+        </div>
+        <p class="text-xs font-normal text-white/85 leading-relaxed m-0">
+          Puedes solicitar consulta, rectificación, actualización o supresión de tu información personal en cualquier momento.
+        </p>
+        <a href="{{ url('pqr') }}"
+           class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2.5 transition shadow-sm">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Radicar solicitud PQR</span>
+        </a>
+      </div>
+    </aside>
 
-  <section class="legal-section">
-    <h2>4. Fundamento Legal del Tratamiento</h2>
-    <p>El tratamiento de sus datos se basa en:</p>
-    <ul>
-      <li><strong>Consentimiento previo, expreso e informado:</strong> Usted autoriza expresamente el tratamiento de sus datos</li>
-      <li><strong>Cumplimiento de obligaciones legales:</strong> Cuando lo requiera la ley colombiana</li>
-      <li><strong>Ejecución de contrato:</strong> Para prestar servicios contratados</li>
-      <li><strong>Interés legítimo:</strong> Para mejorar nuestros servicios (cuando sea proporcional)</li>
-    </ul>
-  </section>
+    {{-- Columna principal --}}
+    <div class="lg:col-span-8 xl:col-span-9 space-y-5">
 
-  <section class="legal-section">
-    <h2>5. Compartición de Datos</h2>
-    <p>
-      <strong>Sus datos NO serán compartidos con terceros sin su consentimiento explícito</strong>, 
-      excepto en los siguientes casos:
-    </p>
-    <ul>
-      <li><strong>Proveedores de servicios:</strong> Empresas que nos ayudan a operar (hosting, email, análisis)</li>
-      <li><strong>Requisito legal:</strong> Cuando autoridades competentes lo requieran</li>
-      <li><strong>Socios comerciales:</strong> Solo con su autorización previa y específica</li>
-      <li><strong>Transferencia de negocio:</strong> En caso de fusión, adquisición o venta de activos</li>
-    </ul>
-    <p>
-      Todos nuestros proveedores están obligados a mantener confidencialidad y implementar medidas de seguridad equivalentes.
-    </p>
-  </section>
+      {{-- Resumen destacado --}}
+      <div class="rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/30 p-5 sm:p-6 flex items-start gap-4">
+        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <i class="fa-solid fa-lock"></i>
+        </span>
+        <div class="space-y-1">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white m-0">Compromiso de protección de datos</h2>
+          <p class="text-sm font-normal text-slate-700 dark:text-slate-300 leading-relaxed m-0">
+            En <strong>Emancipación Comunidad Cristiana Afro (E.C.C.A)</strong> tratamos tus datos personales con absoluta reserva,
+            finalidad legítima y pleno respeto por los principios de legalidad, finalidad, libertad, veracidad, transparencia y seguridad
+            establecidos en la <strong>Ley 1581 de 2012</strong> y el Decreto 1377 de 2013.
+          </p>
+        </div>
+      </div>
 
-  <section class="legal-section">
-    <h2>6. Seguridad de los Datos</h2>
-    <p>
-      Implementamos medidas de seguridad técnicas y administrativas para proteger sus datos contra:
-    </p>
-    <ul>
-      <li>Acceso no autorizado</li>
-      <li>Alteración o destrucción</li>
-      <li>Pérdida accidental</li>
-      <li>Divulgación no autorizada</li>
-      <li>Ataque cibernético</li>
-    </ul>
-    <p>
-      <strong>Medidas implementadas:</strong>
-    </p>
-    <ul>
-      <li>Encriptación SSL/TLS en todo el sitio</li>
-      <li>Autenticación y control de acceso</li>
-      <li>Firewalls y sistemas de detección de intrusiones</li>
-      <li>Copias de seguridad regulares</li>
-      <li>Políticas de acceso restringido</li>
-      <li>Auditorías de seguridad periódicas</li>
-    </ul>
-  </section>
+      {{-- 01 --}}
+      <section id="sec-1" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 sm:p-7 shadow-xs space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">01</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white m-0">Responsable del tratamiento de datos</h2>
+        </div>
+        <p class="text-sm sm:text-[15px] font-normal text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong>Emancipación Comunidad Cristiana Afro (E.C.C.A)</strong> — portal <em>Tez Brillante</em> — es la organización responsable
+          del tratamiento de tus datos personales conforme a la Ley 1581 de 2012 y sus decretos reglamentarios en la República de Colombia.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-3 pt-1">
+          <div class="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Correo oficial</div>
+            <a href="mailto:radio@emancipacioncristianaafro.org" class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline break-all">
+              radio@emancipacioncristianaafro.org
+            </a>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Atención en línea</div>
+            <a href="{{ url('pqr') }}" class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+              Canal PQR Tez Brillante
+            </a>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Jurisdicción</div>
+            <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Bogotá D.C., Colombia</span>
+          </div>
+        </div>
+      </section>
 
-  <section class="legal-section">
-    <h2>7. Retención de Datos</h2>
-    <p>
-      Conservamos sus datos personales durante el tiempo necesario para:
-    </p>
-    <ul>
-      <li>Cumplir con la finalidad para la cual fueron recopilados</li>
-      <li>Satisfacer requisitos legales y fiscales</li>
-      <li>Resolver disputas y ejecutar acuerdos</li>
-      <li>Proteger los derechos e intereses legales</li>
-    </ul>
-    <p>
-      Una vez alcanzada la finalidad, procederemos a la eliminación segura de los datos, 
-      a menos que la ley requiera su conservación prolongada.
-    </p>
-  </section>
+      {{-- 02 --}}
+      <section id="sec-2" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 sm:p-7 shadow-xs space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">02</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white m-0">Información que recopilamos</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 m-0">
+              <i class="fa-solid fa-id-card text-emerald-600 dark:text-emerald-400"></i>
+              <span>Datos personales directos</span>
+            </h3>
+            <ul class="space-y-1.5 text-sm font-normal text-slate-600 dark:text-slate-300 p-0 m-0">
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Nombre completo</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Correo electrónico</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Teléfono de contacto</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Información voluntaria en formularios y donaciones</span></li>
+            </ul>
+          </div>
 
-  <section class="legal-section">
-    <h2>8. Derechos del Titular</h2>
-    <p>
-      Conforme a la Ley 1581 de 2012, usted tiene derecho a:
-    </p>
-    <ul>
-      <li>
-        <strong>Acceso:</strong> Conocer qué datos personales tenemos sobre usted
-      </li>
-      <li>
-        <strong>Rectificación:</strong> Corregir datos inexactos o incompletos
-      </li>
-      <li>
-        <strong>Supresión:</strong> Solicitar la eliminación de sus datos (derecho al olvido), 
-        salvo cuando exista obligación legal de mantenerlos
-      </li>
-      <li>
-        <strong>Oposición:</strong> Rechazar el procesamiento de sus datos para ciertos fines
-      </li>
-      <li>
-        <strong>Revocación del consentimiento:</strong> Retirar la autorización otorgada en cualquier momento
-      </li>
-      <li>
-        <strong>Portabilidad:</strong> Recibir sus datos en formato estructurado para transferirlos a otro responsable
-      </li>
-    </ul>
-  </section>
+          <div class="rounded-xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 m-0">
+              <i class="fa-solid fa-globe text-emerald-600 dark:text-emerald-400"></i>
+              <span>Datos técnicos y de navegación</span>
+            </h3>
+            <ul class="space-y-1.5 text-sm font-normal text-slate-600 dark:text-slate-300 p-0 m-0">
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Dirección IP y fecha de acceso</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Tipo de navegador y dispositivo</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Preferencias de tema y sesión</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Páginas consultadas en el sitio</span></li>
+            </ul>
+          </div>
 
-  <section class="legal-section">
-    <h2>9. Cómo Ejercer sus Derechos</h2>
-    <p>
-      Para ejercer cualquiera de los derechos mencionados, envíe una solicitud escrita a:
-    </p>
-    <ul style="list-style: none; padding: 0;">
-      <li>📧 <strong>Correo:</strong> <a href="mailto:privacy@ecca.com">privacy@ecca.com</a></li>
-      <li>📞 <strong>Teléfono:</strong> +57 (1) XXXX-XXXX</li>
-      <li>📍 <strong>Dirección:</strong> Bogotá D.C., Colombia</li>
-    </ul>
-    <p>
-      <strong>Plazo de respuesta:</strong> Responderemos dentro de 10 días hábiles conforme a la normativa vigente.
-    </p>
-    <p>
-      <strong>Requisitos de la solicitud:</strong>
-    </p>
-    <ul>
-      <li>Identificación clara del solicitante</li>
-      <li>Descripción detallada de lo solicitado</li>
-      <li>Datos de contacto para la respuesta</li>
-      <li>Firma o confirmación de autenticidad</li>
-    </ul>
-  </section>
+          <div class="rounded-xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 m-0">
+              <i class="fa-solid fa-comments text-emerald-600 dark:text-emerald-400"></i>
+              <span>Datos de comunicación</span>
+            </h3>
+            <ul class="space-y-1.5 text-sm font-normal text-slate-600 dark:text-slate-300 p-0 m-0">
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Consultas, peticiones y PQR</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Suscripciones a boletines</span></li>
+              <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Constancia de aceptación de privacidad</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-  <section class="legal-section">
-    <h2>10. Cookies y Tecnologías de Rastreo</h2>
-    <p>
-      Consulte nuestra <a href="{{ route('cookies-policy') }}">Política de Cookies</a> para información 
-      completa sobre el uso de cookies y tecnologías similares.
-    </p>
-  </section>
+      {{-- 03 --}}
+      <section id="sec-3" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 sm:p-7 shadow-xs space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">03</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white m-0">Finalidad del tratamiento</h2>
+        </div>
+        <p class="text-sm sm:text-[15px] font-normal text-slate-600 dark:text-slate-300">
+          Utilizamos los datos personales únicamente para fines legítimos relacionados con la labor ministerial, informativa y comunitaria de E.C.C.A:
+        </p>
+        <ul class="grid sm:grid-cols-2 gap-2.5 p-0 m-0">
+          @foreach([
+            'Prestar y mejorar los contenidos digitales, transmisiones y recursos bíblicos.',
+            'Gestionar solicitudes, PQR, suscripciones y aportes voluntarios.',
+            'Enviar comunicaciones informativas del ministerio previa autorización.',
+            'Cumplir obligaciones legales, contables y regulatorias vigentes.',
+            'Garantizar la seguridad operativa del sitio y prevenir accesos maliciosos.',
+            'Recordar preferencias técnicas del usuario como el modo visual o sesión.',
+          ] as $purpose)
+            <li class="font-normal flex items-start gap-2.5 rounded-xl bg-slate-50/70 dark:bg-white/5 px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-1 shrink-0"></i>
+              <span>{{ $purpose }}</span>
+            </li>
+          @endforeach
+        </ul>
+      </section>
 
-  <section class="legal-section">
-    <h2>11. Cambios en esta Política</h2>
-    <p>
-      Nos reservamos el derecho de actualizar esta política de privacidad en cualquier momento. 
-      Los cambios significativos le serán notificados mediante:
-    </p>
-    <ul>
-      <li>Publicación en este sitio web</li>
-      <li>Correo electrónico (si tenemos contacto)</li>
-      <li>Banner notificador en el sitio</li>
-    </ul>
-    <p>
-      La fecha de última actualización aparece al inicio de este documento.
-    </p>
-  </section>
+      {{-- 04 & 05 --}}
+      <div class="grid md:grid-cols-2 gap-5">
+        <section id="sec-4" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">04</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Fundamento legal</h2>
+          </div>
+          <ul class="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-300 p-0 m-0">
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-gavel text-emerald-600 dark:text-emerald-400 text-xs mt-1.5 shrink-0"></i><span><strong>Consentimiento previo, expreso e informado</strong> del titular.</span></li>
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-gavel text-emerald-600 dark:text-emerald-400 text-xs mt-1.5 shrink-0"></i><span><strong>Cumplimiento de deberes legales</strong> conforme a la normativa colombiana.</span></li>
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-gavel text-emerald-600 dark:text-emerald-400 text-xs mt-1.5 shrink-0"></i><span><strong>Ejecución de solicitudes o servicios</strong> requeridos por el usuario.</span></li>
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-gavel text-emerald-600 dark:text-emerald-400 text-xs mt-1.5 shrink-0"></i><span><strong>Interés legítimo y seguridad</strong> en la operación de la plataforma.</span></li>
+          </ul>
+        </section>
 
-  <section class="legal-section">
-    <h2>12. Autoridades Competentes</h2>
-    <p>
-      En caso de conflicto relacionado con el tratamiento de datos personales, puede dirigirse a:
-    </p>
-    <ul style="list-style: none; padding: 0;">
-      <li>
-        <strong>Superintendencia de Industria y Comercio (SIC)</strong><br>
-        🌐 <a href="https://www.sic.gov.co" target="_blank">www.sic.gov.co</a><br>
-        📍 Bogotá D.C., Colombia
-      </li>
-      <li style="margin-top: 1rem;">
-        <strong>Defensoría del Consumidor</strong><br>
-        🌐 <a href="https://www.defensoria.gov.co" target="_blank">www.defensoria.gov.co</a>
-      </li>
-    </ul>
-  </section>
+        <section id="sec-5" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">05</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Compartición de datos</h2>
+          </div>
+          <p class="text-sm font-normal text-slate-600 dark:text-slate-300 leading-relaxed m-0">
+            <strong>Tus datos NO se venden ni se ceden a terceros</strong> sin autorización previa, salvo en los casos estrictamente necesarios:
+          </p>
+          <ul class="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-300 p-0 m-0">
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-server text-emerald-600 dark:text-emerald-400 text-xs mt-1.5 shrink-0"></i><span><strong>Proveedores tecnológicos esenciales</strong> (alojamiento, correo y pasarelas de pago) bajo confidencialidad.</span></li>
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-landmark text-emerald-600 dark:text-emerald-400 text-xs mt-1.5 shrink-0"></i><span><strong>Autoridades competentes</strong> cuando medie requerimiento legal válido.</span></li>
+          </ul>
+        </section>
+      </div>
 
-  <section class="legal-section" style="background: #f3f4f6; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #667eea;">
-    <h2 style="margin-top: 0;">Contacto de Privacidad</h2>
-    <p style="margin: 0.5rem 0;">
-      Si tiene preguntas, inquietudes o desea ejercer sus derechos sobre el tratamiento de sus datos personales, 
-      no dude en contactarnos:
-    </p>
-    <ul style="list-style: none; padding: 0.75rem 0 0 0;">
-      <li>📧 <a href="mailto:privacy@ecca.com">privacy@ecca.com</a></li>
-      <li>📞 +57 (1) XXXX-XXXX</li>
-      <li>🕐 Horario: Lunes a Viernes, 9:00 AM - 5:00 PM (Hora Colombia)</li>
-    </ul>
-  </section>
-</div>
+      {{-- 06 & 07 --}}
+      <div class="grid md:grid-cols-2 gap-5">
+        <section id="sec-6" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">06</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Seguridad de la información</h2>
+          </div>
+          <p class="text-sm font-normal text-slate-600 dark:text-slate-300 leading-relaxed">
+            Aplicamos medidas técnicas y administrativas para prevenir adulteración, pérdida, consulta o acceso no autorizado:
+          </p>
+          <ul class="space-y-1.5 text-sm font-normal text-slate-600 dark:text-slate-300 p-0 m-0">
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Cifrado SSL/TLS obligatorio en todo el portal.</span></li>
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Control de acceso autenticado y privilegios por rol.</span></li>
+            <li class="font-normal flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-[11px] mt-1.5 shrink-0"></i><span>Limitación de tasa en formularios y verificación criptográfica de integridad en activos sensibles.</span></li>
+          </ul>
+        </section>
 
-<style>
-  .legal-content {
-    max-width: 900px;
-    margin: 0 auto;
-  }
+        <section id="sec-7" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">07</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Retención de datos</h2>
+          </div>
+          <p class="text-sm font-normal text-slate-600 dark:text-slate-300 leading-relaxed">
+            Conservamos los datos personales solo durante el tiempo necesario para cumplir la finalidad autorizada, atender peticiones vigentes
+            o satisfacer obligaciones legales y contables. Una vez cumplida dicha finalidad, se procede a su eliminación segura o anonimización.
+          </p>
+        </section>
+      </div>
 
-  .legal-section {
-    margin-bottom: 2rem;
-  }
+      {{-- 08 --}}
+      <section id="sec-8" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 sm:p-7 shadow-xs space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">08</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white m-0">Derechos del titular (Habeas Data)</h2>
+        </div>
+        <p class="text-sm sm:text-[15px] font-normal text-slate-600 dark:text-slate-300">
+          De conformidad con el artículo 8 de la Ley 1581 de 2012, como titular de los datos tienes derecho a:
+        </p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          @foreach([
+            ['Acceso', 'Conocer de forma gratuita los datos personales que hayan sido objeto de tratamiento.'],
+            ['Actualización y rectificación', 'Corregir información parcial, inexacta, incompleta o fraccionada.'],
+            ['Prueba de autorización', 'Solicitar constancia del consentimiento otorgado, salvo excepciones legales.'],
+            ['Supresión (olvido)', 'Pedir la eliminación de tus datos cuando no se respeten principios o no exista deber legal.'],
+            ['Revocación', 'Retirar la autorización de tratamiento en cualquier momento mediante solicitud formal.'],
+            ['Quejas ante la SIC', 'Acudir ante la Superintendencia de Industria y Comercio por infracciones a la ley.'],
+          ] as [$rightTitle, $rightDesc])
+            <div class="rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/5 p-4 space-y-1">
+              <div class="text-sm font-bold text-slate-900 dark:text-white">{{ $rightTitle }}</div>
+              <p class="text-xs font-normal text-slate-600 dark:text-slate-300 leading-relaxed m-0">{{ $rightDesc }}</p>
+            </div>
+          @endforeach
+        </div>
+      </section>
 
-  .legal-section h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 1rem;
-    margin-top: 2rem;
-    border-bottom: 2px solid #e5e7eb;
-    padding-bottom: 0.75rem;
-  }
+      {{-- 09 & 10 --}}
+      <div class="grid md:grid-cols-2 gap-5">
+        <section id="sec-9" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">09</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Cómo ejercer tus derechos</h2>
+          </div>
+          <p class="text-sm font-normal text-slate-600 dark:text-slate-300 leading-relaxed">
+            Envía tu solicitud indicando nombre completo, documento o medio de contacto y descripción clara de tu petición a través de
+            <a href="{{ url('pqr') }}" class="content-link">PQR en línea</a> o escribiendo a
+            <a href="mailto:radio@emancipacioncristianaafro.org" class="content-link">radio@emancipacioncristianaafro.org</a>.
+          </p>
+          <div class="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 px-4 py-3 text-xs font-normal text-amber-900 dark:text-amber-200">
+            <strong>Plazo legal de respuesta:</strong> Consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles (Ley 1581 de 2012).
+          </div>
+        </section>
 
-  .legal-section h2:first-child {
-    margin-top: 0;
-  }
+        <section id="sec-10" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">10</span>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Cookies y tecnologías de sesión</h2>
+          </div>
+          <p class="text-sm font-normal text-slate-600 dark:text-slate-300 leading-relaxed">
+            Empleamos cookies técnicas para mantener tu sesión segura, prevenir ataques CSRF y recordar tu preferencia de apariencia y consentimiento.
+            Puedes consultar los detalles completos en nuestra <a href="{{ route('cookies-policy') }}" class="content-link">Política de Cookies</a>.
+          </p>
+        </section>
+      </div>
 
-  .legal-section h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #374151;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-  }
+      {{-- 11 & 12 --}}
+      <section id="sec-11" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-2.5">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">11</span>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Cambios en esta política</h2>
+        </div>
+        <p class="text-sm font-normal text-slate-600 dark:text-slate-300 leading-relaxed m-0">
+          E.C.C.A podrá actualizar esta política para reflejar mejoras en nuestros servicios o cambios normativos. Toda modificación sustancial
+          se publicará oportunamente en esta página indicando la fecha de actualización vigente.
+        </p>
+      </section>
 
-  .legal-section p {
-    line-height: 1.8;
-    color: #4b5563;
-    margin-bottom: 0.75rem;
-  }
+      <section id="sec-12" class="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-slate-900/75 p-6 shadow-xs space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-extrabold">12</span>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white m-0">Autoridades de control y contacto</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-4 space-y-1.5">
+            <div class="text-sm font-bold text-slate-900 dark:text-white">Superintendencia de Industria y Comercio (SIC)</div>
+            <p class="text-xs font-normal text-slate-600 dark:text-slate-300 m-0">Autoridad nacional de protección de datos personales en Colombia.</p>
+            <a href="https://www.sic.gov.co" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+              <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+              <span>www.sic.gov.co</span>
+            </a>
+          </div>
 
-  .legal-section ul {
-    margin-left: 1.5rem;
-    margin-bottom: 1rem;
-  }
+          <div class="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-4 space-y-1.5">
+            <div class="text-sm font-bold text-slate-900 dark:text-white">Defensoría del Pueblo / Consumidor</div>
+            <p class="text-xs font-normal text-slate-600 dark:text-slate-300 m-0">Orientación ciudadana y garantía de derechos constitucionales.</p>
+            <a href="https://www.defensoria.gov.co" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+              <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+              <span>www.defensoria.gov.co</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-  .legal-section li {
-    margin-bottom: 0.5rem;
-    color: #4b5563;
-    line-height: 1.6;
-  }
-
-  .legal-section a {
-    color: #667eea;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-  }
-
-  .legal-section a:hover {
-    color: #764ba2;
-    text-decoration: underline;
-  }
-
-  @media (max-width: 768px) {
-    .legal-section h2 {
-      font-size: 1.3rem;
-    }
-
-    .legal-content {
-      padding: 0 1rem;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .legal-section h2 {
-      color: #f3f4f6;
-    }
-
-    .legal-section h3 {
-      color: #e5e7eb;
-    }
-
-    .legal-section p,
-    .legal-section li {
-      color: #d1d5db;
-    }
-  }
-</style>
+    </div>
+  </div>
 @endsection

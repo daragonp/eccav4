@@ -93,12 +93,6 @@
                         Culto dominical
                     </a>
 
-                    <a href="{{ url('en-vivo') }}"
-                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('en-vivo') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
-                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
-                        <span>En Vivo</span>
-                    </a>
-
                     <a href="{{ url('biblia') }}"
                        class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('biblia*') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
                         Biblia
@@ -116,8 +110,21 @@
                 </div>
             </div>
 
-            {{-- Derecha: Donaciones + Selector de Apariencia (Claro/Oscuro/Sistema) + Menú móvil --}}
-            <div class="flex items-center gap-2 shrink-0">
+            {{-- Derecha: En Vivo (condicional) + Donaciones + Selector de Apariencia + Menú móvil --}}
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                @if(!empty($showLiveTopbarButton))
+                    {{-- Botón destacado En Vivo: solo visible si hay evento en vivo y el usuario está autenticado --}}
+                    <a href="{{ url('en-vivo') }}"
+                       class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-linear-to-r from-rose-600 via-red-600 to-rose-500 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white shadow-md shadow-rose-500/30 hover:shadow-lg hover:brightness-110 active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('en-vivo') ? 'ring-2 ring-rose-300 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
+                       aria-label="Ir a transmisión En Vivo">
+                        <span class="relative flex h-2 w-2 shrink-0">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                        </span>
+                        <span>En Vivo</span>
+                    </a>
+                @endif
+
                 {{-- Botón destacado de Donaciones (siempre visible, color distinto) --}}
                 <a href="{{ route('donate') }}"
                    class="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-slate-950 shadow-md shadow-amber-500/25 hover:shadow-lg hover:brightness-105 active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('donate*') ? 'ring-2 ring-emerald-700 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
@@ -296,14 +303,6 @@
                     <span>Inicio</span>
                 </a>
 
-                <a href="{{ url('en-vivo') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('en-vivo') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-tower-broadcast w-4 text-center text-rose-500"></i>
-                        <span>En Vivo</span>
-                    </span>
-                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                </a>
-
                 <a href="{{ url('worship-home') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('worship-home') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-dove w-4 text-center opacity-75"></i>
                     <span>Palabras de vida</span>
@@ -352,7 +351,17 @@
                 </div>
             </div>
 
-            <div class="pt-3 mt-3 border-t border-slate-200/70 dark:border-white/10">
+            <div class="pt-3 mt-3 border-t border-slate-200/70 dark:border-white/10 space-y-2">
+                @if(!empty($showLiveTopbarButton))
+                    <a href="{{ url('en-vivo') }}"
+                       class="flex items-center justify-center gap-2.5 w-full rounded-xl bg-linear-to-r from-rose-600 via-red-600 to-rose-500 px-4 py-3 text-base font-bold text-white shadow-md shadow-rose-500/25 hover:brightness-110 transition">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                        </span>
+                        <span>Ver transmisión En Vivo</span>
+                    </a>
+                @endif
                 <a href="{{ route('donate') }}"
                    class="flex items-center justify-center gap-2 w-full rounded-xl bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-4 py-3 text-base font-bold text-slate-950 shadow-md hover:brightness-105 transition">
                     <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
