@@ -325,6 +325,17 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.0',
+                'date'    => '2026-12-11',
+                'title'   => 'Nuevo Slider de Un Solo Medio y Sección de Donaciones Bre-B',
+                'highlights' => [
+                    'Rediseño integral del carrusel principal del Home: soporte para slides de un solo medio (imagen completa sin recortes, anuncio de texto editorial, video local y YouTube) con barra de controles, tema visual personalizable, swipe táctil y compatibilidad con slides duales previos.',
+                    'Nuevo botón visible y diferenciado "Donaciones" en la barra de navegación (escritorio y móvil) con enlace directo a la página de ofrendas y donaciones.',
+                    'Nueva experiencia en /donate: invitación a donar para compartir, promesa bíblica (Proverbios 3:9-10), imagen oficial Bre-B @EMANCIPACION, copia rápida de la llave en un clic y botón para compartir.',
+                    'Panel administrativo del carrusel renovado para crear, previsualizar y editar slides de imagen, texto editorial, video y YouTube.',
+                ],
+            ],
+            [
                 'version' => 'v4.13.1',
                 'date'    => '2026-10-31',
                 'title'   => 'Soporte Multi-Día, Optimización de Caché y Refactorización de Culto en Vivo',

@@ -229,7 +229,8 @@ Route::get('/bischool-home', [BischoolController::class, 'history']);
 
 //Rutas para suscripción de email para mailing list
 
-Route::get('/donate', [DonateController::class, 'index']);
+Route::get('/donate', [DonateController::class, 'index'])->name('donate');
+Route::redirect('/donaciones', '/donate', 301);
 Route::post('/adddonor', [DonateController::class, 'create'])->middleware('throttle:20,1');
 
 

@@ -9,10 +9,26 @@ use Illuminate\Support\Str;
 class Banner extends Model
 {
     protected $table = 'carousel_images';
-    protected $fillable = ['image_left', 'image_right', 'active'];
+
+    protected $fillable = [
+        'layout',
+        'media_type',
+        'media',
+        'title',
+        'subtitle',
+        'badge',
+        'cta_text',
+        'cta_url',
+        'theme',
+        'sort_order',
+        'image_left',
+        'image_right',
+        'active',
+    ];
 
     protected $casts = [
-        'active' => 'boolean',
+        'active'     => 'boolean',
+        'sort_order' => 'integer',
     ];
 
     protected $dates = [
@@ -20,7 +36,7 @@ class Banner extends Model
         'updated_at',
     ];
 
-    protected function detectMediaType(?string $value): string
+    public function detectMediaType(?string $value): string
     {
         if (empty($value)) {
             return 'image';
@@ -51,28 +67,29 @@ class Banner extends Model
             return $value;
         }
 
+        if (Str::startsWith($value, ['images/', '/images/'])) {
+            return asset(ltrim($value, '/'));
+        }
+
         return asset('images/slider/' . $value);
     }
 
     protected function detectMediaMime(?string $value): ?string
     {
+        if (empty($value)) {
+            return null;
+        }
+
         $path = parse_url($value, PHP_URL_PATH) ?: $value;
         $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
 
-        if ($ext === 'mp4') {
-            return 'video/mp4';
-        }
-        if ($ext === 'webm') {
-            return 'video/webm';
-        }
-        if ($ext === 'ogg') {
-            return 'video/ogg';
-        }
-        if ($ext === 'mov') {
-            return 'video/quicktime';
-        }
-
-        return null;
+        return match ($ext) {
+            'mp4'  => 'video/mp4',
+            'webm' => 'video/webm',
+            'ogg'  => 'video/ogg',
+            'mov'  => 'video/quicktime',
+            default => null,
+        };
     }
 
     protected function detectYoutubeId(?string $value): ?string
@@ -84,7 +101,61 @@ class Banner extends Model
     protected function detectYoutubeEmbedUrl(?string $value): ?string
     {
         $id = $this->detectYoutubeId($value);
+
         return $id ? 'https://www.youtube.com/embed/' . $id : null;
+    }
+
+    /**
+     * Indica si el slide usa el formato moderno de un solo medio.
+     */
+    public function getIsSingleAttribute(): bool
+    {
+        if ($this->layout === 'dual') {
+            return false;
+        }
+
+        if ($this->layout === 'single' || ! empty($this->media) || $this->media_type === 'text') {
+            return true;
+        }
+
+        // Fallback para registros antiguos sin columna layout poblada
+        return ! (! empty($this->image_left) && ! empty($this->image_right));
+    }
+
+    public function getSingleMediaTypeAttribute(): string
+    {
+        if (! empty($this->media_type)) {
+            return $this->media_type;
+        }
+
+        return $this->detectMediaType($this->media ?: $this->image_left);
+    }
+
+    public function getSingleMediaSrcAttribute(): ?string
+    {
+        if ($this->single_media_type === 'text') {
+            return null;
+        }
+
+        return $this->detectMediaSrc($this->media ?: $this->image_left);
+    }
+
+    public function getSingleMediaMimeAttribute(): ?string
+    {
+        if ($this->single_media_type !== 'video') {
+            return null;
+        }
+
+        return $this->detectMediaMime($this->media ?: $this->image_left);
+    }
+
+    public function getSingleMediaEmbedUrlAttribute(): ?string
+    {
+        if ($this->single_media_type !== 'youtube') {
+            return null;
+        }
+
+        return $this->detectYoutubeEmbedUrl($this->media ?: $this->image_left);
     }
 
     public function getLeftMediaTypeAttribute(): string

@@ -55,7 +55,15 @@
             </div>
 
             {{-- Derecha: Acciones --}}
-            <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                {{-- Botón destacado de Donaciones (siempre visible, color distinto) --}}
+                <a href="{{ route('donate') }}"
+                   class="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-slate-950 shadow-md shadow-amber-500/25 hover:shadow-lg hover:brightness-105 active:scale-95 transition-all duration-200 {{ request()->is('donate*') ? 'ring-2 ring-emerald-700 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-gray-900' : '' }}"
+                   aria-label="Ir a Donaciones">
+                    <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
+                    <span>Donaciones</span>
+                </a>
+
                 {{-- Toggle tema --}}
                 <button id="publicThemeToggle" aria-label="Cambiar tema" class="p-2 rounded-lg bg-gray-100/80 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200">
                     <span id="publicThemeIcon" class="text-xl">🌙</span>
@@ -106,6 +114,14 @@
                 <a href="{{ url('/biblia') }}" class="mobile-nav-link {{ request()->is('/biblia') ? 'mobile-nav-link-active' : '' }}">Biblia</a>
                 <a href="{{ url('library') }}" class="mobile-nav-link {{ request()->is('library*') ? 'mobile-nav-link-active' : '' }}">Biblioteca</a>
                 <a href="{{ url('lumbrera') }}" class="mobile-nav-link {{ request()->is('lumbrera') ? 'mobile-nav-link-active' : '' }}">Programas</a>
+
+                <div class="pt-3">
+                    <a href="{{ route('donate') }}"
+                       class="flex items-center justify-center gap-2 w-full rounded-xl bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-4 py-3 text-base font-bold text-slate-950 shadow-md hover:brightness-105 transition">
+                        <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
+                        <span>Donaciones</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>

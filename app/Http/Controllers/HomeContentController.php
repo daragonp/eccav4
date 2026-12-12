@@ -25,7 +25,10 @@ class HomeContentController extends Controller
 
         $quote = Verse::whereDate('date', '=', $date)->first();
 
-        $slider = Banner::where('active', 1)->orderBy('created_at', 'desc')->get();
+        $slider = Banner::where('active', 1)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         $podcast = Podcast::all();
 

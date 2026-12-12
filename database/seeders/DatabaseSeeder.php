@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             PodCastTableSeeder::class,
             LibrarySeeder::class,
             LiveStreamSeeder::class,
+            DonationBannerSeeder::class,
                 ]);
     }
 }

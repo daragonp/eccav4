@@ -11,9 +11,9 @@
       <p>Radio ECCA</p>
     </a>
 
-    <a href="#" target="_blank" rel="noopener" class="card" aria-label="Apoyo (se abre en nueva pestaña)">
-      <img src="{{ asset('images/brands/support.png') }}" alt="Apoyo" class="icon-img">
-      <p>Apoyo</p>
+    <a href="{{ route('donate') }}" class="card" aria-label="Apoyo y Donaciones">
+      <img src="{{ asset('images/brands/support.png') }}" alt="Apoyo y Donaciones" class="icon-img">
+      <p>Donaciones</p>
     </a>
 
     <a href="https://www.youtube.com/@tezbrillante" target="_blank" rel="noopener" class="card" aria-label="Canal de YouTube @tezbrillante (se abre en nueva pestaña)">
