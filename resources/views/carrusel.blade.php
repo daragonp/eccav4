@@ -69,8 +69,8 @@ if ($slides->isEmpty()) {
 }
 
 $inner = ! empty($narrow)
-    ? 'mx-auto w-[95dvw] max-w-7xl px-4 sm:px-6 lg:px-8'
-    : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+    ? 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'
+    : 'w-full';
 @endphp
 
 <section
@@ -168,7 +168,7 @@ $inner = ! empty($narrow)
     }'
     x-init="init()"
     x-cloak
-    class="relative full-bleed px-none py-2 select-none"
+    class="relative w-full py-2 select-none"
     @mouseenter="stop()"
     @mouseleave="start()"
     @keydown.arrow-right.prevent="next()"

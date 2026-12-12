@@ -16,8 +16,7 @@
     x-cloak
     class="mb-6"
 >
-    <div class="page-container">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-emerald-600 text-white px-5 py-4 shadow-lg border border-emerald-400/40">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-emerald-600 text-white px-5 py-4 shadow-lg border border-emerald-400/40">
             <div class="flex items-center gap-3 min-w-0">
                 <span class="relative flex h-3 w-3 shrink-0">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
@@ -33,6 +32,5 @@
                 <i class="fa-solid fa-play"></i>
                 Ver ahora
             </a>
-        </div>
     </div>
 </div>

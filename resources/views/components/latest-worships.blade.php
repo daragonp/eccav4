@@ -18,7 +18,7 @@
 @endphp
 
 <!-- Sección de últimos cultos (con manejo de estado vacío) -->
-<section class="py-8 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-gray-900 dark:to-gray-800 border-y border-green-100 dark:border-gray-700">
+<section class="full-bleed py-8 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-gray-900 dark:to-gray-800 border-y border-green-100 dark:border-gray-700">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Encabezado ultra compacto -->
         <div class="flex items-center justify-between mb-6">
@@ -49,7 +49,7 @@
                      style="scrollbar-width: none; -ms-overflow-style: none;">
                     
                     @foreach($latestWorships as $key => $worship)
-                        <article class="flex-none w-72 snap-start group">
+                        <article class="flex-none w-72 xl:w-auto xl:flex-1 xl:min-w-0 snap-start group">
                             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700 h-32 flex">
                                 <!-- Imagen miniatura -->
                                 <div class="w-28 h-32 relative overflow-hidden flex-shrink-0">
@@ -137,7 +137,7 @@
                     @endforeach
                     
                     <!-- Espaciador final para mejor alineación -->
-                    <div class="w-4 flex-shrink-0"></div>
+                    <div class="w-4 flex-shrink-0 xl:hidden"></div>
                 </div>
                 
                 <!-- Indicadores de scroll (solo visibles en desktop) -->

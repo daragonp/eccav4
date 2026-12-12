@@ -34,10 +34,12 @@
 
   html {
     color-scheme: light dark;
+    overflow-x: clip;
   }
 
   body {
     @apply font-sans text-gray-900 bg-white dark:bg-gray-900 dark:text-gray-100;
+    overflow-x: clip;
   }
 
   /* Evita "flash" al usar x-cloak */
@@ -430,7 +432,7 @@
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 var(--container-px);
   box-sizing: border-box;
 }
 

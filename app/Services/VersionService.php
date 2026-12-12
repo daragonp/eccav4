@@ -325,6 +325,16 @@ class VersionService
     {
         return [
             [
+                'version' => 'v4.14.4',
+                'date'    => '2026-12-12',
+                'title'   => 'Slide Editorial para Palabra de Vida del Día y Optimización de Ancho en el Home',
+                'highlights' => [
+                    'Rediseño de la sección PALABRA DE VIDA DEL DÍA en la página principal como carrusel editorial interactivo con los últimos 12 días publicados, flechas flotantes, navegación por fechas, swipe táctil, descarga de PDF y enlace al historial completo.',
+                    'Nueva franja editorial inferior bajo la imagen de Palabra de Vida mostrando la fecha completa, cita bíblica, indicador de audio y el texto del versículo del día.',
+                    'Auditoría y unificación de ancho y alineación horizontal en todo el Home (Palabra de Vida, Banner En Vivo, Últimos Mensajes, Enlaces Sociales y Carrusel principal) sobre retícula consistente de 1280px (max-w-7xl) sin doble padding ni desbordamiento horizontal.',
+                ],
+            ],
+            [
                 'version' => 'v4.14.3',
                 'date'    => '2026-12-12',
                 'title'   => 'Módulo Administrativo de Donaciones, Conciliación Bre-B y Mejoras Visuales del Sidebar',

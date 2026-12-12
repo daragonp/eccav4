@@ -6,24 +6,24 @@
 @section('content')
   @include('partials.live-banner')
 
-  <section aria-labelledby="home-quote" class="mb-8">
-    <h2 id="home-quote" class="sr-only">Palabra del día</h2>
-    @include('quote', ['narrow' => true])
+  <section aria-labelledby="home-quote" class="mb-10">
+    <h2 id="home-quote" class="sr-only">Palabra de Vida del Día</h2>
+    @include('quote')
   </section>
 
   <!-- Últimos cultos -->
-  <section aria-labelledby="home-latest-worships" class="mb-8">
+  <section aria-labelledby="home-latest-worships" class="mb-10">
     <h2 id="home-latest-worships" class="sr-only">Últimos cultos dominicales</h2>
     @include('components.latest-worships')
   </section>
 
   <!-- Sección social sin contenedor para que ocupe todo el ancho -->
-  <section aria-labelledby="home-social" class="mb-8 px-none">
+  <section aria-labelledby="home-social" class="mb-10">
     <h2 id="home-social" class="sr-only">Enlaces sociales y recursos</h2>
     @include('social')
   </section>
 
-  <section aria-labelledby="home-ad" class="mb-8 page-container">
+  <section aria-labelledby="home-ad" class="mb-10">
     <h2 id="home-ad" class="sr-only">Publicidad</h2>
     <div class="flex justify-center">
       {{-- Pega aquí el código de tu bloque de anuncios --}}
@@ -41,6 +41,6 @@
 
   <section aria-labelledby="home-carousel" class="mb-8">
     <h2 id="home-carousel" class="sr-only">Banners</h2>
-    @include('carrusel', ['narrow' => true])
+    @include('carrusel')
   </section>
 @endsection

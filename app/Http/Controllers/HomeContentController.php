@@ -23,7 +23,12 @@ class HomeContentController extends Controller
     {
         $date = Carbon::now()->toDateString();
 
-        $quote = Verse::whereDate('date', '=', $date)->first();
+        $quotes = Verse::whereDate('date', '<=', $date)
+            ->orderByDesc('date')
+            ->take(12)
+            ->get();
+
+        $quote = $quotes->first(fn ($v) => optional($v->date)->toDateString() === $date) ?? $quotes->first();
 
         $slider = Banner::where('active', 1)
             ->orderBy('sort_order', 'asc')
@@ -41,7 +46,7 @@ class HomeContentController extends Controller
             ->take(1)
             ->first();
 
-        return view('welcome', compact('quote', 'podcast', 'news', 'opinion', 'worship', 'slider'));
+        return view('welcome', compact('quote', 'quotes', 'podcast', 'news', 'opinion', 'worship', 'slider'));
     }
 
     public function liveverse()
