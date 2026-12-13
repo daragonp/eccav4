@@ -3,7 +3,7 @@
 @section('title', 'Control de Accesos · Panel ECCA')
 @section('pageheading', 'Control de Accesos')
 
-@section('content')
+@section('datatable')
 <div class="space-y-5">
 
     {{-- Cabecera descriptiva --}}
@@ -36,25 +36,7 @@
         </div>
     </section>
 
-    {{-- Alertas de estado / error / prueba --}}
-    @if ($errors->any())
-        <div class="rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/60 px-4 py-3 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-start gap-3">
-            <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-600 dark:text-rose-400"></i>
-            <ul class="list-disc pl-4 space-y-1">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    @if (session('success'))
-        <div class="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm flex items-center gap-3 shadow-xs">
-            <i class="fa-solid fa-circle-check text-[#0E6826] dark:text-emerald-400 text-base shrink-0"></i>
-            <span class="font-medium">{{ session('success') }}</span>
-        </div>
-    @endif
-
+    {{-- Resultado de prueba de permiso en vivo --}}
     @if (session('permission_test'))
         @php
             $testResult = session('permission_test');
