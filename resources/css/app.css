@@ -3,7 +3,6 @@
 :root {
   --green-dark: #0e6826;
   --green-light: #167a31;
-  --brand-blue: #0038b8;
   --brand-gold: #c69214;
   --white: #fff;
 }
@@ -367,7 +366,7 @@ ul>li {
     font-size: 1.1rem;
     font-weight: 700;
     margin: 1.5rem 0 1rem;
-    border: 2px solid #0038b8;
+    border: 2px solid #c69214;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 

@@ -1,6 +1,6 @@
 <footer class="mt-auto shrink-0 relative overflow-hidden bg-[#094A1B] text-white dark:bg-gray-950 border-t border-white/10 text-left">
   {{-- Línea decorativa superior con colores oficiales --}}
-  <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
+  <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#C69214] to-[#FFDA65]"></div>
 
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-10">
 
@@ -25,8 +25,8 @@
 
         <div class="pt-1">
           <a href="{{ route('donate') }}"
-             class="inline-flex items-center gap-2 rounded-full bg-[#0038B8] hover:bg-[#002D96] px-4 py-2 text-xs font-bold text-white shadow-xs transition">
-            <i class="fa-solid fa-hand-holding-heart text-[#FFDA65]"></i>
+             class="inline-flex items-center gap-2 rounded-full bg-[#FFDA65] hover:bg-[#F2C94C] px-4 py-2 text-xs font-bold text-[#094A1B] shadow-xs transition">
+            <i class="fa-solid fa-hand-holding-heart text-[#0E6826]"></i>
             <span>Donar con Bre-B (@EMANCIPACION)</span>
           </a>
         </div>

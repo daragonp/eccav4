@@ -8,8 +8,8 @@
   <div class="rounded-3xl overflow-hidden bg-white dark:bg-gray-900 border border-slate-200/80 dark:border-gray-800 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
 
     {{-- Panel izquierdo de marca (visible arriba compacto en móvil o completo en lg+) --}}
-    <aside class="lg:col-span-5 relative overflow-hidden bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#0038B8]/90 text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
-      <div class="pointer-events-none absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#0038B8]/10 blur-3xl"></div>
+    <aside class="lg:col-span-5 relative overflow-hidden bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#167A31] text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#0E6826]/10 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-[#0E6826]/10 blur-3xl"></div>
 
       <div class="relative z-10 space-y-5">

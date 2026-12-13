@@ -155,7 +155,7 @@
     <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-700/75 shadow-2xl">
 
         {{-- Barra superior de acento de marca --}}
-        <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
+        <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#C69214] to-[#FFDA65]"></div>
 
         {{-- Escenario visual con fondo ambientado + imagen centrada sin recorte --}}
         <div class="relative">

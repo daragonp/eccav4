@@ -67,7 +67,7 @@
           “Biblia solo Biblia, el dedo índice en la palabra de Dios.”
         </blockquote>
       </div>
-      <a href="{{ url('biblia') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-4 py-2.5 text-sm shrink-0 transition">
+      <a href="{{ url('biblia') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white font-bold px-4 py-2.5 text-sm shrink-0 transition">
         <i class="fa-solid fa-book-open"></i>
         <span>Ir a la Biblia en línea</span>
       </a>

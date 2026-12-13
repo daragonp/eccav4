@@ -153,12 +153,12 @@ $inner = ! empty($narrow)
                 case "sky":
                     return "bg-linear-to-br from-sky-950 via-teal-900 to-emerald-950";
                 default:
-                    return "bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#0038B8]";
+                    return "bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#167A31]";
             }
         },
         ctaClasses(theme) {
             if (theme === "gold") {
-                return "bg-[#0038B8] hover:bg-[#002D96] text-white shadow-xs";
+                return "bg-[#0E6826] hover:bg-[#094A1B] text-white shadow-xs";
             }
             return "bg-[#0E6826] hover:bg-[#0A521D] text-white shadow-xs";
         },
@@ -185,7 +185,7 @@ $inner = ! empty($narrow)
         <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/70 shadow-2xl">
 
             {{-- Barra superior decorativa de acento --}}
-            <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
+            <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#C69214] to-[#FFDA65]"></div>
 
             {{-- Contenedor de Slides --}}
             <div class="relative">
@@ -237,7 +237,7 @@ $inner = ! empty($narrow)
                                     <div :class="themeGradient(slide.theme)"
                                          class="relative min-h-[280px] sm:min-h-[380px] md:min-h-[450px] flex items-center justify-center px-8 sm:px-16 py-12 sm:py-16 text-center text-white overflow-hidden">
                                         {{-- Orbes decorativos --}}
-                                        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#0038B8]/10 blur-3xl pointer-events-none"></div>
+                                        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#0E6826]/10 blur-3xl pointer-events-none"></div>
                                         <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#0E6826]/10 blur-3xl pointer-events-none"></div>
 
                                         <div class="relative z-10 max-w-3xl mx-auto space-y-5">

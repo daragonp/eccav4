@@ -66,9 +66,9 @@
         }
      }">
 
-  {{-- Tarjeta principal: Mensaje de invitación + Imagen adjunta Bre-B (Identidad Corporativa #0E6826 / #0038B8 / #FFDA65) --}}
+  {{-- Tarjeta principal: Mensaje de invitación + Imagen adjunta Bre-B (Identidad Corporativa: Solo Verde #0E6826 y Amarillo #FFDA65) --}}
   <section class="relative overflow-hidden rounded-3xl bg-[#0E6826] text-white shadow-lg border border-[#094A1B]">
-    <div class="h-1.5 w-full bg-linear-to-r from-[#094A1B] via-[#0038B8] to-[#FFDA65]"></div>
+    <div class="h-1.5 w-full bg-linear-to-r from-[#094A1B] via-[#C69214] to-[#FFDA65]"></div>
 
     <div class="relative z-10 p-6 sm:p-10 space-y-8">
       {{-- Mensaje de invitación a donar para compartir --}}
@@ -139,8 +139,8 @@
           <div class="flex flex-wrap items-center gap-3">
             <button type="button"
                     @click="copyKey()"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-5 py-3 text-sm shadow-sm transition active:scale-95 cursor-pointer border border-white/20">
-              <i class="fa-solid" :class="copied ? 'fa-check text-[#FFDA65]' : 'fa-copy text-[#FFDA65]'"></i>
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFDA65] hover:bg-[#F2C94C] text-[#094A1B] font-bold px-5 py-3 text-sm shadow-sm transition active:scale-95 cursor-pointer border border-[#C69214]/40">
+              <i class="fa-solid" :class="copied ? 'fa-check text-[#0E6826]' : 'fa-copy text-[#0E6826]'"></i>
               <span x-text="copied ? '¡Llave copiada!' : 'Copiar llave {{ $brebKey }}'"></span>
             </button>
 
@@ -216,7 +216,7 @@
     </div>
 
     <div class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-      <div class="w-11 h-11 rounded-xl bg-[#0038B8]/10 dark:bg-[#0038B8]/30 text-[#0038B8] dark:text-blue-300 flex items-center justify-center font-black text-lg mb-4">
+      <div class="w-11 h-11 rounded-xl bg-[#0E6826]/10 dark:bg-[#0E6826]/30 text-[#0E6826] dark:text-[#FFDA65] flex items-center justify-center font-black text-lg mb-4">
         2
       </div>
       <h3 class="font-bold text-gray-900 dark:text-white mb-1.5">Escanea el QR o usa la llave</h3>
@@ -385,7 +385,7 @@
                class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
       </div>
       <div class="md:col-span-2 flex justify-end">
-        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
+        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
           <i class="fa-solid fa-lock"></i>
           <span>Continuar a PayU</span>
         </button>

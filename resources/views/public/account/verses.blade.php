@@ -25,7 +25,7 @@
         <span>Abrir /biblia</span>
       </a>
       <a href="{{ route('account.index') }}" class="chip font-semibold">
-        <i class="fa-solid fa-user-shield text-[#0038B8] dark:text-[#FFDA65]"></i>
+        <i class="fa-solid fa-user-shield text-[#0E6826] dark:text-[#FFDA65]"></i>
         <span>Mi cuenta</span>
       </a>
     </div>
@@ -72,12 +72,12 @@
           <span>Con fechas ({{ $stats['withDates'] }})</span>
         </a>
         <a href="{{ route('account.verses', ['has_note' => 1]) }}"
-           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition {{ $onlyWithNote && !$onlyFavorites && !$onlyWithDates && !$onlyWithColor ? 'bg-[#0038B8] text-white border-[#0038B8]' : 'bg-white dark:bg-gray-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-gray-700 hover:bg-blue-50' }}">
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition {{ $onlyWithNote && !$onlyFavorites && !$onlyWithDates && !$onlyWithColor ? 'bg-[#0E6826] text-white border-[#0E6826]' : 'bg-white dark:bg-gray-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-gray-700 hover:bg-slate-50' }}">
           <i class="fa-regular fa-note-sticky"></i>
           <span>Con nota ({{ $stats['withNotes'] }})</span>
         </a>
         <a href="{{ route('account.verses', ['has_color' => 1]) }}"
-           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition {{ $onlyWithColor && !$onlyFavorites && !$onlyWithDates && !$onlyWithNote ? 'bg-[#0038B8] text-white border-[#0038B8]' : 'bg-white dark:bg-gray-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-gray-700 hover:bg-blue-50' }}">
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition {{ $onlyWithColor && !$onlyFavorites && !$onlyWithDates && !$onlyWithNote ? 'bg-[#0E6826] text-white border-[#0E6826]' : 'bg-white dark:bg-gray-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-gray-700 hover:bg-slate-50' }}">
           <i class="fa-solid fa-highlighter"></i>
           <span>Subrayados ({{ $stats['withColor'] }})</span>
         </a>
@@ -151,11 +151,11 @@
             <span>Con fechas 📅</span>
           </label>
           <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-gray-700 text-xs font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-gray-900">
-            <input type="checkbox" name="has_note" value="1" {{ $onlyWithNote ? 'checked' : '' }} class="rounded text-[#0038B8] focus:ring-[#0038B8]">
+            <input type="checkbox" name="has_note" value="1" {{ $onlyWithNote ? 'checked' : '' }} class="rounded text-[#0E6826] focus:ring-[#0E6826]">
             <span>Con nota 📝</span>
           </label>
           <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-gray-700 text-xs font-semibold cursor-pointer hover:bg-slate-50 dark:hover:bg-gray-900">
-            <input type="checkbox" name="has_color" value="1" {{ $onlyWithColor ? 'checked' : '' }} class="rounded text-[#0038B8] focus:ring-[#0038B8]">
+            <input type="checkbox" name="has_color" value="1" {{ $onlyWithColor ? 'checked' : '' }} class="rounded text-[#0E6826] focus:ring-[#0E6826]">
             <span>Con color 🎨</span>
           </label>
         </div>
@@ -164,7 +164,7 @@
           @if ($hasActiveFilter || $sort !== 'recent')
             <a href="{{ route('account.verses') }}" class="text-xs font-semibold text-slate-500 hover:underline px-2">Limpiar filtros</a>
           @endif
-          <button type="submit" class="rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-4 py-2 text-xs sm:text-sm cursor-pointer transition">
+          <button type="submit" class="rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white font-bold px-4 py-2 text-xs sm:text-sm cursor-pointer transition">
             Aplicar filtros ({{ $verses->count() }})
           </button>
         </div>
@@ -322,7 +322,7 @@
 
             <div class="space-y-1">
               <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                <span><i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1"></i>Nota de estudio</span>
+                <span><i class="fa-regular fa-note-sticky text-[#0E6826] dark:text-[#FFDA65] mr-1"></i>Nota de estudio</span>
                 <span class="font-mono" :class="(note || '').length >= 480 ? 'text-rose-600 dark:text-rose-400 font-bold' : ''"
                       x-text="(note || '').length + ' / 500'"></span>
               </div>
@@ -393,7 +393,7 @@
             </button>
 
             <div class="flex items-center gap-2">
-              <a href="{{ url('biblia#' . $hashTarget) }}" class="text-[11px] font-bold text-[#0038B8] dark:text-[#FFDA65] hover:underline whitespace-nowrap">
+              <a href="{{ url('biblia#' . $hashTarget) }}" class="text-[11px] font-bold text-[#0E6826] dark:text-[#FFDA65] hover:underline whitespace-nowrap">
                 Ir a /biblia
               </a>
               <button x-show="viewMode === 'rows'" type="button" @click="deleteVerse()" :disabled="deleting"

@@ -7,11 +7,11 @@
   <style>
     [x-cloak]{display:none!important}
     
-    /* Variables CSS institucionales E.C.C.A (Identidad Corporativa: Verde #0E6826, Azul #0038B8, Dorado #C69214) */
+    /* Variables CSS institucionales E.C.C.A (Identidad Corporativa: Verde #0E6826, Dorado #C69214) */
     :root {
       --green-dark: #0e6826;
       --green-light: #167a31;
-      --brand-blue: #0038b8;
+      --brand-gold-dark: #c69214;
       --brand-gold: #c69214;
       --brand-gold-soft: #ffda65;
       --verse-font-size: 16px;
@@ -1100,7 +1100,7 @@
           <span>Mis versículos</span>
         </a>
         <a href="{{ route('account.index') }}" class="chip text-xs font-semibold">
-          <i class="fa-solid fa-fingerprint text-[#0038B8] dark:text-[#FFDA65]"></i>
+          <i class="fa-solid fa-fingerprint text-[#0E6826] dark:text-[#FFDA65]"></i>
           <span>Cuenta</span>
         </a>
       @else
@@ -1152,7 +1152,7 @@
             </button>
             <button type="button"
                     @click="selectQuickPassage('isaias', '18')"
-                    class="inline-flex items-center gap-2 rounded-full bg-[#0038B8] hover:bg-[#002D96] text-white font-semibold px-4 py-3 text-sm border border-white/20 transition cursor-pointer">
+                    class="inline-flex items-center gap-2 rounded-full bg-[#0E6826] hover:bg-[#094A1B] text-white font-semibold px-4 py-3 text-sm border border-white/20 transition cursor-pointer">
               <i class="fa-solid fa-star text-[#FFDA65]"></i>
               <span>Isaías 18 (Tez brillante)</span>
             </button>
@@ -1358,7 +1358,7 @@
         </button>
         
         <!-- Botón de descarga offline -->
-        <button type="button" class="chip flex items-center gap-1.5 cursor-pointer" @click="preloadBible()" :disabled="preloadStatus === 'loading'" :class="{ '!bg-[#0038B8] !text-white !border-[#0038B8]': preloadStatus === 'success', '!bg-[#FFDA65] !text-[#094A1B]': preloadStatus === 'loading' }">
+        <button type="button" class="chip flex items-center gap-1.5 cursor-pointer" @click="preloadBible()" :disabled="preloadStatus === 'loading'" :class="{ '!bg-[#0E6826] !text-white !border-[#0E6826]': preloadStatus === 'success', '!bg-[#FFDA65] !text-[#094A1B]': preloadStatus === 'loading' }">
           <template x-if="preloadStatus === 'idle'">
             <span class="flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1423,7 +1423,7 @@
             </button>
           </div>
           <a href="{{ route('account.verses') }}"
-             class="inline-flex items-center gap-1.5 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white px-3 py-1.5 text-xs font-bold transition">
+             class="inline-flex items-center gap-1.5 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white px-3 py-1.5 text-xs font-bold transition">
             <i class="fa-solid fa-up-right-from-square"></i>
             <span>Vista completa (/mis-versiculos)</span>
           </a>
@@ -1478,14 +1478,14 @@
               <span>📅 Con fechas</span>
             </label>
             <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-xs font-semibold cursor-pointer">
-              <input type="checkbox" x-model="savedOnlyNotes" class="rounded text-[#0038B8] focus:ring-[#0038B8]">
+              <input type="checkbox" x-model="savedOnlyNotes" class="rounded text-[#0E6826] focus:ring-[#0E6826]">
               <span>📝 Con nota</span>
             </label>
           </div>
           <button type="button"
                   x-show="savedSearch || savedColorFilter || savedOnlyFav || savedOnlyDates || savedOnlyNotes"
                   @click="savedSearch = ''; savedColorFilter = ''; savedOnlyFav = false; savedOnlyDates = false; savedOnlyNotes = false; savedSort = 'recent'"
-                  class="text-xs font-semibold text-[#0038B8] dark:text-[#FFDA65] hover:underline cursor-pointer">
+                  class="text-xs font-semibold text-[#0E6826] dark:text-[#FFDA65] hover:underline cursor-pointer">
             Limpiar condiciones
           </button>
         </div>
@@ -1525,7 +1525,7 @@
               <p x-show="item.verse_text" class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 italic" x-text="item.verse_text"></p>
 
               <p x-show="item.note" class="text-[11px] text-slate-700 dark:text-slate-200 bg-white dark:bg-gray-800 rounded-lg px-2.5 py-1.5 border border-slate-200/80 dark:border-gray-700">
-                <i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1"></i>
+                <i class="fa-regular fa-note-sticky text-[#0E6826] dark:text-[#FFDA65] mr-1"></i>
                 <span x-text="item.note"></span>
               </p>
 
@@ -1639,7 +1639,7 @@
                       class="chip text-xs cursor-pointer"
                       :class="(getStudyDates(libro, cap, v.n).length || notes[`${libro}-${cap}-${v.n}`]) ? '!bg-[#EAF5EC] !border-[#0E6826]/40 dark:!bg-[#0E6826]/30' : ''"
                       title="Agregar nota personal (500 car.) o fecha(s) de estudio">
-                <i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65]"></i>
+                <i class="fa-regular fa-note-sticky text-[#0E6826] dark:text-[#FFDA65]"></i>
                 <span>Nota / Fecha</span>
               </button>
 
@@ -1673,10 +1673,10 @@
                 <div x-show="notes[`${libro}-${cap}-${v.n}`] && activeDateVerseKey !== `${libro}-${cap}-${v.n}`"
                      class="rounded-xl bg-slate-50 dark:bg-gray-900/70 border border-slate-200/80 dark:border-gray-700 px-3 py-2 text-xs text-slate-700 dark:text-slate-200 flex items-start justify-between gap-2">
                   <div>
-                    <i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1.5"></i>
+                    <i class="fa-regular fa-note-sticky text-[#0E6826] dark:text-[#FFDA65] mr-1.5"></i>
                     <span x-text="notes[`${libro}-${cap}-${v.n}`]"></span>
                   </div>
-                  <button type="button" @click="openDateEditor(libro, cap, v.n)" class="text-[11px] font-bold text-[#0038B8] dark:text-[#FFDA65] hover:underline shrink-0 cursor-pointer">
+                  <button type="button" @click="openDateEditor(libro, cap, v.n)" class="text-[11px] font-bold text-[#0E6826] dark:text-[#FFDA65] hover:underline shrink-0 cursor-pointer">
                     Editar
                   </button>
                 </div>
@@ -1685,7 +1685,7 @@
                 <div x-show="activeDateVerseKey === `${libro}-${cap}-${v.n}`" class="space-y-2.5 bg-slate-50 dark:bg-gray-900/70 p-3 rounded-xl border border-slate-200 dark:border-gray-700">
                   <div class="space-y-1">
                     <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                      <span><i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1"></i> Nota personal sobre este versículo</span>
+                      <span><i class="fa-regular fa-note-sticky text-[#0E6826] dark:text-[#FFDA65] mr-1"></i> Nota personal sobre este versículo</span>
                       <span class="font-mono" :class="(activeNoteText || '').length >= 480 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'"
                             x-text="(activeNoteText || '').length + ' / 500'"></span>
                     </div>
@@ -1704,7 +1704,7 @@
                     </div>
                     <div class="flex items-center gap-2">
                       <button type="button" @click="saveVerseNote(libro, cap, v.n, v.t, activeNoteText)"
-                              class="rounded-lg bg-[#0038B8] hover:bg-[#002D96] text-white px-3 py-1 text-xs font-bold cursor-pointer">
+                              class="rounded-lg bg-[#0E6826] hover:bg-[#094A1B] text-white px-3 py-1 text-xs font-bold cursor-pointer">
                         Guardar nota
                       </button>
                       <button type="button" @click="activeDateVerseKey = null" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white px-1 cursor-pointer">Cerrar</button>

@@ -11,7 +11,6 @@
   :root {
     --green-dark: #0e6826;
     --green-light: #167a31;
-    --brand-blue: #0038b8;
     --brand-gold: #c69214;
     --brand-gold-soft: #ffda65;
     --white: #fff;
@@ -201,7 +200,7 @@
   }
 
   .hr-brand {
-    @apply h-1 w-16 rounded-full bg-[#0038B8] dark:bg-[#FFDA65] mb-6;
+    @apply h-1 w-16 rounded-full bg-[#C69214] dark:bg-[#FFDA65] mb-6;
   }
 
   .content-list {

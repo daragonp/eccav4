@@ -7,8 +7,8 @@
          border-b border-slate-200/70 dark:border-white/10
          transition-all duration-300 ease-in-out">
 
-    {{-- Línea superior de acento institucional E.C.C.A --}}
-    <div class="h-0.5 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
+    {{-- Línea superior de acento institucional E.C.C.A (Solo Verde y Amarillo/Dorado) --}}
+    <div class="h-0.5 w-full bg-linear-to-r from-[#0E6826] via-[#C69214] to-[#FFDA65]"></div>
 
     <nav x-data="{ open: false, mobileDropdownOpen: null }" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -125,11 +125,11 @@
                     </a>
                 @endif
 
-                {{-- Botón destacado de Donaciones (Azul institucional #0038B8, sin neón) --}}
+                {{-- Botón destacado de Donaciones (Amarillo institucional #FFDA65 sobre texto verde #094A1B, sin neón) --}}
                 <a href="{{ route('donate') }}"
-                   class="inline-flex items-center gap-1.5 rounded-full bg-[#0038B8] hover:bg-[#002D96] px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white shadow-xs active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('donate*') ? 'ring-2 ring-[#0E6826] dark:ring-[#FFDA65] ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
+                   class="inline-flex items-center gap-1.5 rounded-full bg-[#FFDA65] hover:bg-[#F2C94C] px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-[#094A1B] border border-[#C69214]/40 shadow-xs active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('donate*') ? 'ring-2 ring-[#0E6826] dark:ring-[#FFDA65] ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
                    aria-label="Ir a Donaciones">
-                    <i class="fa-solid fa-hand-holding-heart text-[#FFDA65]"></i>
+                    <i class="fa-solid fa-hand-holding-heart text-[#0E6826]"></i>
                     <span>Donaciones</span>
                 </a>
 
@@ -419,8 +419,8 @@
                     </a>
                 @endif
                 <a href="{{ route('donate') }}"
-                   class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#0038B8] hover:bg-[#002D96] px-4 py-3 text-base font-bold text-white shadow-xs transition">
-                    <i class="fa-solid fa-hand-holding-heart text-[#FFDA65]"></i>
+                   class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#FFDA65] hover:bg-[#F2C94C] px-4 py-3 text-base font-bold text-[#094A1B] border border-[#C69214]/40 shadow-xs transition">
+                    <i class="fa-solid fa-hand-holding-heart text-[#0E6826]"></i>
                     <span>Donaciones</span>
                 </a>
 

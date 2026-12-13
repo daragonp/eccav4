@@ -5,7 +5,7 @@
 @section('content')
 <div class="mx-auto max-w-lg py-6 sm:py-10">
   <div class="rounded-3xl overflow-hidden bg-white dark:bg-gray-900 border border-slate-200/80 dark:border-gray-800 shadow-2xl">
-    <div class="h-1.5 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
+    <div class="h-1.5 w-full bg-linear-to-r from-[#0E6826] via-[#C69214] to-[#FFDA65]"></div>
 
     <div class="p-6 sm:p-9 space-y-6">
       <div class="text-center space-y-2">

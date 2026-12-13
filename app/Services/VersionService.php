@@ -329,7 +329,7 @@ class VersionService
                 'date'    => '2026-12-13',
                 'title'   => 'Identidad Corporativa E.C.C.A (Sin Neón), Notas de 500 Caracteres y Vista por Filas en /mis-versiculos',
                 'highlights' => [
-                    'Eliminación de estilos neón, brillos blur y gradientes lima/amarillo fluorescente en todo el sitio público, menú superior, donaciones, pie de página y /biblia, unificando la paleta institucional oficial (Verde #0E6826, Azul #0038B8 y Dorado #FFDA65).',
+                    'Eliminación de estilos neón, brillos blur y gradientes lima/amarillo fluorescente en todo el sitio público, menú superior, donaciones, pie de página y /biblia, unificando la paleta institucional oficial (solo Verde #0E6826 y Amarillo/Dorado #FFDA65 / #C69214).',
                     'Añadido editor de notas personales de hasta 500 caracteres con contador en vivo (X / 500) y previsualización visible directamente bajo cada versículo en /biblia.',
                     'Nueva organización por Filas o Tarjetas y filtrado multi-condición combinado (texto, color, favoritos, fechas de estudio, versículos con nota y ordenamiento) en /mis-versiculos y en el panel «Mis guardados» de /biblia.',
                 ],

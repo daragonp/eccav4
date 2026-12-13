@@ -90,7 +90,7 @@
                 <span>Exportar CSV</span>
             </a>
             <a href="{{ route('donate') }}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white px-3.5 py-2 text-xs font-bold shadow-xs transition">
+               class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white px-3.5 py-2 text-xs font-bold shadow-xs transition">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 <span>Ver /donate</span>
             </a>

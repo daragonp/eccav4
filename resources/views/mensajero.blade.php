@@ -62,7 +62,7 @@
 
         <div class="space-y-3">
           <a href="mailto:radio@emancipacioncristianaafro.org"
-             class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-4 py-3 text-sm transition">
+             class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white font-bold px-4 py-3 text-sm transition">
             <i class="fa-solid fa-envelope"></i>
             <span>Enviar correo</span>
           </a>

@@ -84,7 +84,7 @@
           Puedes solicitar consulta, rectificación, actualización o supresión de tu información personal en cualquier momento.
         </p>
         <a href="{{ url('pqr') }}"
-           class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold text-xs px-4 py-2.5 transition shadow-sm">
+           class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white font-bold text-xs px-4 py-2.5 transition shadow-sm">
           <i class="fa-solid fa-paper-plane"></i>
           <span>Radicar solicitud PQR</span>
         </a>

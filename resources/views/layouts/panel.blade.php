@@ -87,7 +87,7 @@
             {{-- 1. Cabecera del Sidebar --}}
             <div class="h-16 px-4 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 shrink-0">
                 <a href="{{ url('dashboard') }}" class="flex items-center gap-3 overflow-hidden group !m-0 !p-0 hover:!bg-transparent">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-linear-to-br from-[#0E6826] to-[#0038B8] flex items-center justify-center text-white font-black text-xs shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-linear-to-br from-[#0E6826] to-[#C69214] flex items-center justify-center text-white font-black text-xs shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
                         ECA
                     </div>
                     <div class="sidebar-full flex flex-col min-w-0">
@@ -452,7 +452,7 @@
                                 <span>Culto Dominical</span>
                             </a>
                             @endif
-                            <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                            <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-book-open w-4 text-center text-blue-600 dark:text-blue-400"></i>
                                 <span>Recurso en Biblioteca</span>
                             </a>
