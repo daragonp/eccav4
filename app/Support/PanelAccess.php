@@ -73,12 +73,15 @@ class PanelAccess
                 return true;
             }
 
-            $userPermissions = $user->getAllPermissions();
-            if ($userPermissions->isEmpty()) {
+            if (! Permission::where('name', $permission)->exists()) {
                 return true;
             }
 
-            if (! Permission::where('name', $permission)->exists()) {
+            $userPermissions = $user->getAllPermissions();
+            $hasRoles = method_exists($user, 'roles') && $user->roles()->exists();
+
+            // Si es un admin heredado sin roles/permisos Spatie aún, conserva acceso de respaldo
+            if ($userPermissions->isEmpty() && ! $hasRoles && (int) ($user->role_id ?? 0) === 2) {
                 return true;
             }
 

@@ -574,9 +574,9 @@ class AdminController extends Controller
     /**
      * Vista para gestión de accesos (solo superadmin).
      */
-    public function accessControl()
+    public function accessControl(Request $request)
     {
-        $columns = ['id', 'name', 'email'];
+        $columns = ['id', 'name', 'email', 'email_verified_at', 'created_at'];
         if (Schema::hasColumn('users', 'role_id')) {
             $columns[] = 'role_id';
         }
@@ -589,14 +589,128 @@ class AdminController extends Controller
             ->values();
 
         $roles = SpatieRole::query()
+            ->with('permissions:id,name')
             ->orderBy('name')
-            ->get(['id', 'name']);
+            ->get(['id', 'name'])
+            ->reject(fn (SpatieRole $role) => mb_strtolower($role->name) === 'superadministrador')
+            ->values();
 
         $permissions = Permission::query()
             ->orderBy('name')
             ->get(['id', 'name']);
 
-        return view('admin.access.index', compact('users', 'roles', 'permissions'));
+        $moduleMeta = [
+            'worships' => ['label' => 'Cultos Dominicales', 'icon' => 'fa-church', 'order' => 1],
+            'schedules' => ['label' => 'Programación Radio', 'icon' => 'fa-calendar-week', 'order' => 2],
+            'live' => ['label' => 'Culto en Vivo', 'icon' => 'fa-tower-broadcast', 'order' => 3],
+            'podcasts' => ['label' => 'Podcasts', 'icon' => 'fa-podcast', 'order' => 4],
+            'categories' => ['label' => 'Categorías de Podcasts', 'icon' => 'fa-tags', 'order' => 5],
+            'library' => ['label' => 'Biblioteca Digital', 'icon' => 'fa-book-open', 'order' => 6],
+            'verses' => ['label' => 'Palabra de Vida', 'icon' => 'fa-book-bible', 'order' => 7],
+            'news' => ['label' => 'Noticias y Mirada Afro', 'icon' => 'fa-newspaper', 'order' => 8],
+            'sliders' => ['label' => 'Banner Carrusel', 'icon' => 'fa-images', 'order' => 9],
+            'donations' => ['label' => 'Donaciones & Bre-B', 'icon' => 'fa-hand-holding-heart', 'order' => 10],
+            'users' => ['label' => 'Usuarios', 'icon' => 'fa-users', 'order' => 11],
+            'roles' => ['label' => 'Roles y Permisos', 'icon' => 'fa-user-shield', 'order' => 12],
+            'api' => ['label' => 'API y Clientes', 'icon' => 'fa-key', 'order' => 13],
+            'other' => ['label' => 'Otros Permisos', 'icon' => 'fa-sliders', 'order' => 99],
+        ];
+
+        $actionLabels = [
+            'view' => 'Ver',
+            'create' => 'Crear',
+            'edit' => 'Editar',
+            'delete' => 'Eliminar',
+            'activate' => 'Activar',
+            'deactivate' => 'Desactivar',
+            'manage' => 'Gestionar',
+        ];
+
+        $permissionModules = [];
+        foreach ($permissions as $permission) {
+            $slug = (string) $permission->name;
+            $moduleKey = 'other';
+            $actionLabel = $slug;
+
+            if ($slug === 'manage-api-clients') {
+                $moduleKey = 'api';
+                $actionLabel = 'Gestionar Clientes API';
+            } elseif ($slug === 'manage-live') {
+                $moduleKey = 'live';
+                $actionLabel = 'Gestionar Culto en Vivo';
+            } elseif (str_contains($slug, '-')) {
+                [$action, $target] = explode('-', $slug, 2);
+                if (isset($moduleMeta[$target])) {
+                    $moduleKey = $target;
+                }
+                $actionText = $actionLabels[$action] ?? ucfirst($action);
+                $targetText = $moduleMeta[$moduleKey]['label'] ?? ucfirst(str_replace('-', ' ', $target));
+                $actionLabel = trim($actionText . ' · ' . $targetText);
+            }
+
+            if (!isset($permissionModules[$moduleKey])) {
+                $permissionModules[$moduleKey] = [
+                    'key' => $moduleKey,
+                    'label' => $moduleMeta[$moduleKey]['label'],
+                    'icon' => $moduleMeta[$moduleKey]['icon'],
+                    'order' => $moduleMeta[$moduleKey]['order'],
+                    'permissions' => [],
+                ];
+            }
+
+            $permissionModules[$moduleKey]['permissions'][] = [
+                'id' => (int) $permission->id,
+                'name' => $slug,
+                'label' => $actionLabel,
+            ];
+        }
+
+        uasort($permissionModules, fn (array $a, array $b) => $a['order'] <=> $b['order']);
+        $permissionModules = array_values($permissionModules);
+
+        $rolesPayload = $roles->map(fn (SpatieRole $role) => [
+            'id' => (int) $role->id,
+            'name' => (string) $role->name,
+            'permission_ids' => $role->permissions->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
+        ])->values()->all();
+
+        $usersPayload = $users->map(function (User $user) {
+            $roleNames = $user->roles->pluck('name')->values()->all();
+            $isPanelUser = $user->roles->contains(
+                fn ($r) => in_array(mb_strtolower((string) $r->name), ['administrador', 'editor'], true)
+            ) || ((int) ($user->role_id ?? 0) === 2);
+
+            return [
+                'id' => (int) $user->id,
+                'name' => (string) $user->name,
+                'email' => (string) $user->email,
+                'verified' => !is_null($user->email_verified_at),
+                'is_panel' => $isPanelUser,
+                'role_ids' => $user->roles->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
+                'role_names' => $roleNames,
+                'direct_permission_ids' => $user->permissions->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
+                'effective_permission_ids' => $user->getAllPermissions()->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
+            ];
+        })->values()->all();
+
+        $requestedUserId = $request->integer('user_id') ?: (int) session('selected_user_id', 0);
+        $validUserIds = array_column($usersPayload, 'id');
+        if ($requestedUserId > 0 && in_array($requestedUserId, $validUserIds, true)) {
+            $selectedUserId = $requestedUserId;
+        } else {
+            $panelFirst = collect($usersPayload)->firstWhere('is_panel', true);
+            $selectedUserId = $panelFirst['id'] ?? ($usersPayload[0]['id'] ?? 0);
+        }
+
+        return view('admin.access.index', compact(
+            'users',
+            'roles',
+            'permissions',
+            'permissionModules',
+            'rolesPayload',
+            'usersPayload',
+            'selectedUserId'
+        ));
     }
 
     /**
@@ -606,7 +720,7 @@ class AdminController extends Controller
     {
         if ($this->isSuperAdminUser($user)) {
             return redirect()
-                ->back()
+                ->route('access.control')
                 ->withErrors(['access_control' => 'No está permitido modificar los accesos del superadministrador.']);
         }
 
@@ -620,10 +734,14 @@ class AdminController extends Controller
         $roleIds = array_map('intval', $validated['roles'] ?? []);
         $permissionIds = array_map('intval', $validated['permissions'] ?? []);
 
-        $roleNames = SpatieRole::query()
+        $allowedRoles = SpatieRole::query()
             ->whereIn('id', $roleIds)
-            ->pluck('name')
-            ->all();
+            ->get(['id', 'name'])
+            ->reject(fn (SpatieRole $role) => mb_strtolower($role->name) === 'superadministrador')
+            ->values();
+
+        $allowedRoleIds = $allowedRoles->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $roleNames = $allowedRoles->pluck('name')->all();
 
         $permissionNames = Permission::query()
             ->whereIn('id', $permissionIds)
@@ -633,14 +751,17 @@ class AdminController extends Controller
         $user->syncRoles($roleNames);
         $user->syncPermissions($permissionNames);
 
-        if (!empty($roleIds) && Schema::hasColumn('users', 'role_id')) {
-            $user->role_id = $roleIds[0];
+        if (!empty($allowedRoleIds) && Schema::hasColumn('users', 'role_id')) {
+            $user->role_id = $allowedRoleIds[0];
             $user->save();
         }
 
+        app(\Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
+
         return redirect()
-            ->back()
-            ->with('success', 'Accesos actualizados para ' . $user->name . '.');
+            ->route('access.control', ['user_id' => $user->id])
+            ->with('selected_user_id', $user->id)
+            ->with('success', 'Accesos actualizados para ' . $user->name . ' (' . count($roleNames) . ' rol(es) y ' . count($permissionNames) . ' permiso(s) directo(s)).');
     }
 
     /**
@@ -653,12 +774,14 @@ class AdminController extends Controller
         ]);
 
         $permission = Permission::query()->findOrFail((int) $validated['permission_id']);
-        $granted = $user->can($permission->name);
+        $granted = \App\Support\PanelAccess::can($user, (string) $permission->name);
 
         return redirect()
-            ->back()
+            ->route('access.control', ['user_id' => $user->id])
+            ->with('selected_user_id', $user->id)
             ->with('permission_test', [
                 'user_id' => $user->id,
+                'user_name' => $user->name,
                 'permission_name' => $permission->name,
                 'granted' => $granted,
             ]);

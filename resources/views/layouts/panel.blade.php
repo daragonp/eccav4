@@ -52,6 +52,11 @@
         $canViewUsers = \App\Support\PanelAccess::can($panelUser, 'view-users');
         $canViewRoles = \App\Support\PanelAccess::can($panelUser, 'view-roles');
         $canViewDonations = \App\Support\PanelAccess::can($panelUser, 'view-donations');
+        $canManageLive = \App\Support\PanelAccess::can($panelUser, 'manage-live');
+        $canViewPodcasts = \App\Support\PanelAccess::can($panelUser, 'view-podcasts') || \App\Support\PanelAccess::can($panelUser, 'view-categories');
+        $canViewLibrary = \App\Support\PanelAccess::can($panelUser, 'view-library');
+        $canViewSliders = \App\Support\PanelAccess::can($panelUser, 'view-sliders');
+        $canManageApi = \App\Support\PanelAccess::can($panelUser, 'manage-api-clients');
 
         $pendingDonationsCount = 0;
         try {
@@ -145,6 +150,7 @@
                     <div class="nav-section-divider"></div>
 
                     <div class="nav-group-items">
+                        @if($canManageLive)
                         <a href="{{ url('show-live') }}" class="nav-item group {{ request()->is('show-live*') ? 'active' : '' }}" title="Culto en Vivo (Transmisión)">
                             <div class="nav-icon {{ $panelLiveActive ? '!bg-rose-100 !text-rose-600 dark:!bg-rose-950/60 dark:!text-rose-400' : '' }}">
                                 <i class="fa-solid fa-tower-broadcast"></i>
@@ -157,6 +163,7 @@
                                 </span>
                             @endif
                         </a>
+                        @endif
 
                         @if($canViewWorships)
                         <a href="{{ url('show-worship') }}" class="nav-item group {{ request()->is('show-worship*') || request()->is('view-worship*') ? 'active' : '' }}" title="Cultos Dominicales con IA">
@@ -183,12 +190,14 @@
                         </a>
                         @endif
 
+                        @if($canViewPodcasts)
                         <a href="{{ url('show-categories') }}" class="nav-item group {{ request()->is('show-categories*') || request()->is('*-podcast*') || request()->is('*-category*') ? 'active' : '' }}" title="Podcasts & Series">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-podcast"></i>
                             </div>
                             <span class="nav-text">Podcasts &amp; Series</span>
                         </a>
+                        @endif
                     </div>
                 </div>
 
@@ -201,6 +210,7 @@
                     <div class="nav-section-divider"></div>
 
                     <div class="nav-group-items">
+                        @if($canViewLibrary)
                         <a href="{{ url('show-library') }}" class="nav-item group {{ request()->is('show-library*') && !request()->is('show-library-categories*') || request()->is('view-library*') ? 'active' : '' }}" title="Biblioteca Digital (Libros, Videos y Audios)">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-book-open"></i>
@@ -214,6 +224,7 @@
                             </div>
                             <span class="nav-text">Categorías Biblioteca</span>
                         </a>
+                        @endif
 
                         @if($canViewVerses)
                         <a href="{{ url('show-quote') }}" class="nav-item group {{ request()->is('show-quote*') || request()->is('view-quote*') ? 'active' : '' }}" title="Palabra de Vida (Versículo Diario)">
@@ -240,12 +251,14 @@
                         </a>
                         @endif
 
+                        @if($canViewSliders)
                         <a href="{{ url('show-slider') }}" class="nav-item group {{ request()->is('show-slider*') || request()->is('view-slider*') ? 'active' : '' }}" title="Banner Carrusel de Portada">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-images"></i>
                             </div>
                             <span class="nav-text">Banner Carrusel</span>
                         </a>
+                        @endif
 
                         @if($canViewDonations)
                         <a href="{{ route('admin.donations.index') }}" class="nav-item group {{ request()->is('show-donations*') || request()->is('donations*') ? 'active' : '' }}" title="Gestión de Donaciones y Bre-B">
@@ -299,6 +312,7 @@
                         </a>
                         @endif
 
+                        @if($canManageApi)
                         <a href="{{ url('show-api-clients') }}" class="nav-item group {{ request()->is('show-api-clients*') || request()->is('*api-client*') ? 'active' : '' }}" title="Claves de API (emisora)">
                             <div class="nav-icon">
                                 <i class="fa-solid fa-key"></i>
@@ -312,6 +326,7 @@
                             </div>
                             <span class="nav-text">Estadísticas API</span>
                         </a>
+                        @endif
 
                         <a href="{{ url('settings') }}" class="nav-item group {{ request()->is('settings*') ? 'active' : '' }}" title="Configuración y Diagnóstico">
                             <div class="nav-icon">
@@ -390,6 +405,7 @@
 
                     {{-- Estado rápido Culto en Vivo + Radio --}}
                     <div class="hidden xl:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200 dark:border-slate-700/80">
+                        @if($canManageLive)
                         <a href="{{ url('show-live') }}"
                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition shadow-2xs {{ $panelLiveActive ? 'bg-rose-600 text-white hover:bg-rose-700 shadow-rose-500/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/80' }}"
                            title="Estado de la transmisión del Culto en Vivo">
@@ -403,6 +419,7 @@
                             </span>
                             <span>{{ $panelLiveActive ? 'CULTO EN VIVO' : 'Culto: En espera' }}</span>
                         </a>
+                        @endif
 
                         <a href="{{ config('app.stream_station_url', 'https://widestream.app/') }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition shadow-2xs"
@@ -452,20 +469,24 @@
                                 <span>Culto Dominical</span>
                             </a>
                             @endif
-                            <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition" role="menuitem">
-                                <i class="fa-solid fa-book-open w-4 text-center text-blue-600 dark:text-blue-400"></i>
+                            @if($canViewLibrary)
+                            <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-book-open w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
                                 <span>Recurso en Biblioteca</span>
                             </a>
+                            @endif
                             @if($canViewNews)
-                            <a href="{{ url('show-news') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 transition" role="menuitem">
-                                <i class="fa-solid fa-newspaper w-4 text-center text-indigo-600 dark:text-indigo-400"></i>
+                            <a href="{{ url('show-news') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-newspaper w-4 text-center text-amber-600 dark:text-amber-400"></i>
                                 <span>Mensaje de la Semana</span>
                             </a>
                             @endif
-                            <a href="{{ url('show-slider') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-purple-50 dark:hover:bg-slate-800 transition" role="menuitem">
-                                <i class="fa-solid fa-images w-4 text-center text-purple-600 dark:text-purple-400"></i>
+                            @if($canViewSliders)
+                            <a href="{{ url('show-slider') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-images w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
                                 <span>Slide del Carrusel</span>
                             </a>
+                            @endif
                             @if($canViewDonations)
                             <a href="{{ route('admin.donations.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-hand-holding-heart w-4 text-center text-amber-600 dark:text-amber-400"></i>
@@ -668,23 +689,23 @@
                 @php
                     $cmdModules = [
                         ['url' => url('dashboard'), 'icon' => 'fa-gauge-high', 'label' => 'Panel Principal', 'section' => 'Principal', 'kw' => 'dashboard inicio resumen cockpit radio', 'allow' => true],
-                        ['url' => url('show-live'), 'icon' => 'fa-tower-broadcast', 'label' => 'Culto en Vivo', 'section' => 'Emisión', 'kw' => 'en vivo youtube directo transmision', 'allow' => true],
+                        ['url' => url('show-live'), 'icon' => 'fa-tower-broadcast', 'label' => 'Culto en Vivo', 'section' => 'Emisión', 'kw' => 'en vivo youtube directo transmision', 'allow' => $canManageLive],
                         ['url' => url('show-worship'), 'icon' => 'fa-church', 'label' => 'Cultos Dominicales', 'section' => 'Emisión', 'kw' => 'cultos dominicales ia predicaciones', 'allow' => $canViewWorships],
                         ['url' => url('show-schedule'), 'icon' => 'fa-calendar-week', 'label' => 'Programación Radio', 'section' => 'Emisión', 'kw' => 'programacion parrilla radio horarios', 'allow' => $canViewSchedules],
                         ['url' => url('import-schedule'), 'icon' => 'fa-file-csv', 'label' => 'Importar Parrilla CSV', 'section' => 'Emisión', 'kw' => 'importar csv parrilla horarios', 'allow' => $canViewSchedules],
                         ['url' => url('/holiday-schedule'), 'icon' => 'fa-calendar-day', 'label' => 'Días Festivos', 'section' => 'Emisión', 'kw' => 'festivos override programacion especial', 'allow' => $canViewSchedules],
-                        ['url' => url('show-categories'), 'icon' => 'fa-podcast', 'label' => 'Podcasts & Series', 'section' => 'Emisión', 'kw' => 'podcasts series categorias audios', 'allow' => true],
-                        ['url' => url('show-library'), 'icon' => 'fa-book-open', 'label' => 'Biblioteca Digital', 'section' => 'Contenidos', 'kw' => 'biblioteca libros pdf videos audios', 'allow' => true],
-                        ['url' => url('show-library-categories'), 'icon' => 'fa-folder-tree', 'label' => 'Categorías de Biblioteca', 'section' => 'Contenidos', 'kw' => 'biblioteca categorias', 'allow' => true],
+                        ['url' => url('show-categories'), 'icon' => 'fa-podcast', 'label' => 'Podcasts & Series', 'section' => 'Emisión', 'kw' => 'podcasts series categorias audios', 'allow' => $canViewPodcasts],
+                        ['url' => url('show-library'), 'icon' => 'fa-book-open', 'label' => 'Biblioteca Digital', 'section' => 'Contenidos', 'kw' => 'biblioteca libros pdf videos audios', 'allow' => $canViewLibrary],
+                        ['url' => url('show-library-categories'), 'icon' => 'fa-folder-tree', 'label' => 'Categorías de Biblioteca', 'section' => 'Contenidos', 'kw' => 'biblioteca categorias', 'allow' => $canViewLibrary],
                         ['url' => url('show-quote'), 'icon' => 'fa-book-bible', 'label' => 'Palabra de Vida', 'section' => 'Contenidos', 'kw' => 'versiculo diario palabra de vida biblia', 'allow' => $canViewVerses],
                         ['url' => url('show-news'), 'icon' => 'fa-newspaper', 'label' => 'Mensaje de la Semana', 'section' => 'Contenidos', 'kw' => 'noticias boletin mensaje semanal', 'allow' => $canViewNews],
                         ['url' => url('show-looks'), 'icon' => 'fa-earth-africa', 'label' => 'Mirada Afro', 'section' => 'Contenidos', 'kw' => 'mirada afro opinion articulos', 'allow' => $canViewNews],
-                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners', 'allow' => true],
+                        ['url' => url('show-slider'), 'icon' => 'fa-images', 'label' => 'Banner Carrusel', 'section' => 'Contenidos', 'kw' => 'carrusel slider portada banners', 'allow' => $canViewSliders],
                         ['url' => route('admin.donations.index'), 'icon' => 'fa-hand-holding-heart', 'label' => 'Donaciones & Bre-B', 'section' => 'Contenidos', 'kw' => 'donaciones breb qr payu ofrendas comprobantes', 'allow' => $canViewDonations],
                         ['url' => url('show-users'), 'icon' => 'fa-users', 'label' => 'Usuarios', 'section' => 'Sistema', 'kw' => 'usuarios cuentas miembros', 'allow' => $canViewUsers],
                         ['url' => url('show-roles'), 'icon' => 'fa-user-shield', 'label' => 'Roles & Permisos', 'section' => 'Sistema', 'kw' => 'roles permisos', 'allow' => $canViewRoles],
-                        ['url' => url('show-api-clients'), 'icon' => 'fa-key', 'label' => 'Claves de API', 'section' => 'Sistema', 'kw' => 'api keys tokens clientes', 'allow' => true],
-                        ['url' => url('api-stats'), 'icon' => 'fa-chart-line', 'label' => 'Estadísticas API', 'section' => 'Sistema', 'kw' => 'estadisticas metricas api', 'allow' => true],
+                        ['url' => url('show-api-clients'), 'icon' => 'fa-key', 'label' => 'Claves de API', 'section' => 'Sistema', 'kw' => 'api keys tokens clientes', 'allow' => $canManageApi],
+                        ['url' => url('api-stats'), 'icon' => 'fa-chart-line', 'label' => 'Estadísticas API', 'section' => 'Sistema', 'kw' => 'estadisticas metricas api', 'allow' => $canManageApi],
                         ['url' => url('settings'), 'icon' => 'fa-gear', 'label' => 'Configuración & Diagnóstico', 'section' => 'Sistema', 'kw' => 'configuracion diagnostico entorno php', 'allow' => true],
                         ['url' => url('suggestions'), 'icon' => 'fa-comment-dots', 'label' => 'Sugerencias', 'section' => 'Sistema', 'kw' => 'sugerencias soporte comentarios', 'allow' => true],
                         ['url' => url('profile'), 'icon' => 'fa-user', 'label' => 'Mi Perfil', 'section' => 'Cuenta', 'kw' => 'perfil contraseña avatar', 'allow' => true],

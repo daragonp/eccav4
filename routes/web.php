@@ -92,27 +92,27 @@ Route::delete('/realdelete-worship/{id}', [WorshipController::class, 'delete'])-
 Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWithAI'])->middleware('panel.can:edit-worships');
 
     //Rutas para administrador: Culto en Vivo (transmisión dominical)
-    Route::get('/show-live', [LiveSettingController::class, 'show'])->name('live.admin.show');
-    Route::post('/update-live', [LiveSettingController::class, 'update'])->name('live.admin.update');
-    Route::post('/toggle-live', [LiveSettingController::class, 'toggleLive'])->name('live.admin.toggle');
-    Route::post('/archive-live', [LiveSettingController::class, 'archive'])->name('live.admin.archive');
+    Route::get('/show-live', [LiveSettingController::class, 'show'])->middleware('panel.can:manage-live')->name('live.admin.show');
+    Route::post('/update-live', [LiveSettingController::class, 'update'])->middleware('panel.can:manage-live')->name('live.admin.update');
+    Route::post('/toggle-live', [LiveSettingController::class, 'toggleLive'])->middleware('panel.can:manage-live')->name('live.admin.toggle');
+    Route::post('/archive-live', [LiveSettingController::class, 'archive'])->middleware('panel.can:manage-live')->name('live.admin.archive');
 
 
     //Rutas para administrador: Biblioteca
-    Route::get('/show-library', [LibraryController::class, 'show']);
-    Route::post('/addlibrary', [LibraryController::class, 'store']);
-    Route::get('/view-library/{id}', [LibraryController::class, 'view']);
-    Route::post('/update-library/{id}', [LibraryController::class, 'edit']);         // PERSISTE (modal universal)
-    Route::post('/toggle-library/{id}', [LibraryController::class, 'toggleActive']);  // publicar/despublicar sin eliminar
-    Route::post('/delete-library/{id}', [LibraryController::class, 'destroy']);       // soft delete
-    Route::post('/activate-library/{id}', [LibraryController::class, 'activate']);    // restore()
-    Route::delete('/realdelete-library/{id}', [LibraryController::class, 'delete']);  // hard delete + archivos
+    Route::get('/show-library', [LibraryController::class, 'show'])->middleware('panel.can:view-library');
+    Route::post('/addlibrary', [LibraryController::class, 'store'])->middleware('panel.can:create-library');
+    Route::get('/view-library/{id}', [LibraryController::class, 'view'])->middleware('panel.can:view-library');
+    Route::post('/update-library/{id}', [LibraryController::class, 'edit'])->middleware('panel.can:edit-library');         // PERSISTE (modal universal)
+    Route::post('/toggle-library/{id}', [LibraryController::class, 'toggleActive'])->middleware('panel.can:edit-library');  // publicar/despublicar sin eliminar
+    Route::post('/delete-library/{id}', [LibraryController::class, 'destroy'])->middleware('panel.can:delete-library');       // soft delete
+    Route::post('/activate-library/{id}', [LibraryController::class, 'activate'])->middleware('panel.can:edit-library');    // restore()
+    Route::delete('/realdelete-library/{id}', [LibraryController::class, 'delete'])->middleware('panel.can:delete-library');  // hard delete + archivos
 
     // CRUD mínimo de categorías de biblioteca
-    Route::get('/show-library-categories', [LibraryCategoryController::class, 'show']);
-    Route::post('/addlibrary-category', [LibraryCategoryController::class, 'store']);
-    Route::post('/update-library-category/{id}', [LibraryCategoryController::class, 'edit']);
-    Route::post('/delete-library-category/{id}', [LibraryCategoryController::class, 'destroy']);
+    Route::get('/show-library-categories', [LibraryCategoryController::class, 'show'])->middleware('panel.can:view-library');
+    Route::post('/addlibrary-category', [LibraryCategoryController::class, 'store'])->middleware('panel.can:create-library');
+    Route::post('/update-library-category/{id}', [LibraryCategoryController::class, 'edit'])->middleware('panel.can:edit-library');
+    Route::post('/delete-library-category/{id}', [LibraryCategoryController::class, 'destroy'])->middleware('panel.can:delete-library');
 
 
     //Rutas para administrador: Versículo
@@ -126,13 +126,13 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
 
 
     //Rutas para administrador: Banner
-    Route::get('/show-slider', [BannerController::class, 'show']);
-    Route::post('/addslider', [BannerController::class, 'store']);
-    Route::get('/view-slider/{id}', [BannerController::class, 'view']);
-    Route::post('/update-slider/{id}', [BannerController::class, 'edit']);
-    Route::post('/delete-slider/{id}', [BannerController::class, 'destroy']);
-    Route::post('/activate-slider/{id}', [BannerController::class, 'activate']);
-    Route::delete('/realdelete-slider/{id}', [BannerController::class, 'delete']);
+    Route::get('/show-slider', [BannerController::class, 'show'])->middleware('panel.can:view-sliders');
+    Route::post('/addslider', [BannerController::class, 'store'])->middleware('panel.can:create-sliders');
+    Route::get('/view-slider/{id}', [BannerController::class, 'view'])->middleware('panel.can:view-sliders');
+    Route::post('/update-slider/{id}', [BannerController::class, 'edit'])->middleware('panel.can:edit-sliders');
+    Route::post('/delete-slider/{id}', [BannerController::class, 'destroy'])->middleware('panel.can:delete-sliders');
+    Route::post('/activate-slider/{id}', [BannerController::class, 'activate'])->middleware('panel.can:activate-sliders');
+    Route::delete('/realdelete-slider/{id}', [BannerController::class, 'delete'])->middleware('panel.can:delete-sliders');
 
 
     //Rutas para administrador: Mensaje de la semana (nueva versión)
@@ -184,29 +184,29 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
     Route::post('/suggestions', [AdminController::class, 'storeSuggestion'])->name('suggestions.store');
 
     //Rutas para administrador: Categorías de audios
-    Route::get('/new-category', [CategoryController::class, 'category']);
-    Route::post('/addcategory', [CategoryController::class, 'store']);
-    Route::get('/show-categories', [CategoryController::class, 'show']);
-    Route::get('/update-category/{id}', [CategoryController::class, 'update']);
-    Route::post('/updatecategory/{id}', [CategoryController::class, 'edit']);
-    Route::post('/delete-category/{id}', [CategoryController::class, 'delete']);
+    Route::get('/new-category', [CategoryController::class, 'category'])->middleware('panel.can:create-categories');
+    Route::post('/addcategory', [CategoryController::class, 'store'])->middleware('panel.can:create-categories');
+    Route::get('/show-categories', [CategoryController::class, 'show'])->middleware('panel.can:view-categories');
+    Route::get('/update-category/{id}', [CategoryController::class, 'update'])->middleware('panel.can:edit-categories');
+    Route::post('/updatecategory/{id}', [CategoryController::class, 'edit'])->middleware('panel.can:edit-categories');
+    Route::post('/delete-category/{id}', [CategoryController::class, 'delete'])->middleware('panel.can:delete-categories');
 
 
 
     //Rutas para administrador: Podcast
-    Route::get('/new-podcast', [PodcastController::class, 'podcast']);
-    Route::post('/addpodcast', [PodcastController::class, 'store']);
-    Route::get('/show-podcasts', [PodcastController::class, 'show']);
-    Route::get('/update-podcast/{id}', [PodcastController::class, 'update']);
-    Route::post('/updatepodcast/{id}', [PodcastController::class, 'edit']);
-    Route::post('/delete-podcast/{id}', [PodcastController::class, 'delete']);
+    Route::get('/new-podcast', [PodcastController::class, 'podcast'])->middleware('panel.can:create-podcasts');
+    Route::post('/addpodcast', [PodcastController::class, 'store'])->middleware('panel.can:create-podcasts');
+    Route::get('/show-podcasts', [PodcastController::class, 'show'])->middleware('panel.can:view-podcasts');
+    Route::get('/update-podcast/{id}', [PodcastController::class, 'update'])->middleware('panel.can:edit-podcasts');
+    Route::post('/updatepodcast/{id}', [PodcastController::class, 'edit'])->middleware('panel.can:edit-podcasts');
+    Route::post('/delete-podcast/{id}', [PodcastController::class, 'delete'])->middleware('panel.can:delete-podcasts');
 
     //Rutas para administrador: Clientes API (emisora)
-    Route::get('/show-api-clients', [ApiClientController::class, 'show']);
-    Route::post('/add-api-client', [ApiClientController::class, 'store']);
-    Route::post('/toggle-api-client/{id}', [ApiClientController::class, 'toggle']);
-    Route::delete('/delete-api-client/{id}', [ApiClientController::class, 'destroy']);
-    Route::get('/api-stats', [ApiClientController::class, 'stats']);
+    Route::get('/show-api-clients', [ApiClientController::class, 'show'])->middleware('panel.can:manage-api-clients');
+    Route::post('/add-api-client', [ApiClientController::class, 'store'])->middleware('panel.can:manage-api-clients');
+    Route::post('/toggle-api-client/{id}', [ApiClientController::class, 'toggle'])->middleware('panel.can:manage-api-clients');
+    Route::delete('/delete-api-client/{id}', [ApiClientController::class, 'destroy'])->middleware('panel.can:manage-api-clients');
+    Route::get('/api-stats', [ApiClientController::class, 'stats'])->middleware('panel.can:manage-api-clients');
 
     //Rutas para administrador: Donaciones y campaña Bre-B
     Route::get('/show-donations', [AdminDonationController::class, 'index'])
