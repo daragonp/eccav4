@@ -309,25 +309,25 @@
    ======================= */
 .notification {
   position: fixed;
-  bottom: 1rem;
+  bottom: calc(var(--player-h, 96px) + 1.15rem);
   right: 1rem;
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   color: white;
-  font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 9999;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
   opacity: 0;
   transform: translateY(10px);
   transition: all 0.3s ease;
 }
 
 .notification.success {
-  background-color: #10b981;
+  background-color: #0e6826;
 }
 
 .notification.error {
-  background-color: #ef4444;
+  background-color: #be123c;
 }
 
 .notification.show {

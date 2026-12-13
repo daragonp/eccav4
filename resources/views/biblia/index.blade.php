@@ -480,7 +480,7 @@
     /* Estilos para el botón flotante de lectura (elevado sobre reproductor fijo) */
     .floating-reading-button {
       position: fixed;
-      bottom: 5.75rem;
+      bottom: calc(var(--player-h, 88px) + 1rem);
       right: 1.5rem;
       width: 3.25rem;
       height: 3.25rem;
@@ -854,30 +854,40 @@
       margin-top: 0.75rem;
     }
     
-    /* Estilos para notificaciones */
+    /* Estilos para notificaciones (siempre por encima del reproductor de la emisora) */
     .notification {
       position: fixed;
-      bottom: 1rem;
+      bottom: calc(var(--player-h, 96px) + 1.15rem);
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.5rem;
-      background: var(--green-dark);
-      color: white;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      transform: translateX(-50%) translateY(20px);
+      max-width: calc(100vw - 2rem);
+      padding: 0.75rem 1.35rem;
+      border-radius: 9999px;
+      background: #0E6826;
+      border: 1px solid rgba(255, 218, 101, 0.45);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
       opacity: 0;
-      transition: all 0.3s ease;
-      z-index: 100;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 10000;
     }
-    
+
     .notification.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
-    
+
+    .notification.info {
+      background: #C69214;
+      color: #ffffff;
+    }
+
     .notification.error {
-      background: #ef4444;
+      background: #be123c;
     }
     
     /* Estilos para el visor de versículo individual */
