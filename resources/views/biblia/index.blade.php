@@ -2084,8 +2084,9 @@ function biblia() {
     startVerses: [],
     startPretty: '',
     
-    // Subrayados, favoritos, notas y fechas de estudio (BD + localStorage)
+    // Subrayados, favoritos, notas y fechas de estudio (BD + localStorage aislado por usuario)
     isAuthenticated: @json(auth()->check() && (bool) auth()->user()?->hasVerifiedEmail()),
+    currentUserId: @json(auth()->check() && auth()->user()?->hasVerifiedEmail() ? auth()->id() : null),
     savedVerses: [],
     showSavedPanel: false,
     savedFilter: 'all',
@@ -3191,9 +3192,12 @@ function biblia() {
       }
     },
 
+    verseStorageKey(kind) {
+      return this.currentUserId ? `biblia-u${this.currentUserId}-${kind}` : `biblia-guest-${kind}`;
+    },
     // Subrayado, favoritos, notas y fechas de versículos
     loadHighlights() {
-      const saved = localStorage.getItem('biblia-highlights');
+      const saved = localStorage.getItem(this.verseStorageKey('highlights'));
       if (saved) {
         try {
           this.highlights = JSON.parse(saved) || {};
@@ -3201,22 +3205,25 @@ function biblia() {
           console.error(err);
         }
       }
-      const savedFavs = localStorage.getItem('biblia-favorites');
+      const savedFavs = localStorage.getItem(this.verseStorageKey('favorites'));
       if (savedFavs) {
         try { this.favorites = JSON.parse(savedFavs) || {}; } catch (_) {}
       }
-      const savedDates = localStorage.getItem('biblia-study-dates');
+      const savedDates = localStorage.getItem(this.verseStorageKey('study-dates'));
       if (savedDates) {
         try { this.studyDates = JSON.parse(savedDates) || {}; } catch (_) {}
       }
     },
     async syncCloudVerses() {
       try {
-        const csrf = document.querySelector('meta[name=csrf-token]')?.content || '';
-        const res = await fetch('/biblia/api/user-verses/sync', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-          body: JSON.stringify({ highlights: this.highlights })
+        // Limpiar claves globales heredadas para evitar filtraciones entre cuentas en el mismo navegador
+        localStorage.removeItem('biblia-highlights');
+        localStorage.removeItem('biblia-favorites');
+        localStorage.removeItem('biblia-study-dates');
+
+        const res = await fetch('/biblia/api/user-verses', {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
         });
         if (!res.ok) return;
         const data = await res.json();
@@ -3235,7 +3242,9 @@ function biblia() {
         this.favorites = nextFavorites;
         this.studyDates = nextDates;
         this.notes = nextNotes;
-        localStorage.setItem('biblia-highlights', JSON.stringify(this.highlights));
+        localStorage.setItem(this.verseStorageKey('highlights'), JSON.stringify(this.highlights));
+        localStorage.setItem(this.verseStorageKey('favorites'), JSON.stringify(this.favorites));
+        localStorage.setItem(this.verseStorageKey('study-dates'), JSON.stringify(this.studyDates));
       } catch (e) {
         console.warn('No se pudo sincronizar Biblia con la nube:', e);
       }
@@ -3283,7 +3292,7 @@ function biblia() {
         delete this.highlights[key];
       }
       this.highlights = { ...this.highlights };
-      localStorage.setItem('biblia-highlights', JSON.stringify(this.highlights));
+      localStorage.setItem(this.verseStorageKey('highlights'), JSON.stringify(this.highlights));
       this.persistVerseToCloud(libro, cap, vers, verseText);
 
       this.showNotification(
@@ -3308,7 +3317,7 @@ function biblia() {
         this.favorites[key] = true;
       }
       this.favorites = { ...this.favorites };
-      localStorage.setItem('biblia-favorites', JSON.stringify(this.favorites));
+      localStorage.setItem(this.verseStorageKey('favorites'), JSON.stringify(this.favorites));
       this.persistVerseToCloud(libro, cap, vers, verseText);
       this.showNotification(this.favorites[key] ? 'Añadido a tus favoritos ⭐' : 'Quitado de favoritos');
     },
@@ -3331,9 +3340,9 @@ function biblia() {
           this.favorites = { ...this.favorites };
           this.studyDates = { ...this.studyDates };
           this.notes = { ...this.notes };
-          localStorage.setItem('biblia-highlights', JSON.stringify(this.highlights));
-          localStorage.setItem('biblia-favorites', JSON.stringify(this.favorites));
-          localStorage.setItem('biblia-study-dates', JSON.stringify(this.studyDates));
+          localStorage.setItem(this.verseStorageKey('highlights'), JSON.stringify(this.highlights));
+          localStorage.setItem(this.verseStorageKey('favorites'), JSON.stringify(this.favorites));
+          localStorage.setItem(this.verseStorageKey('study-dates'), JSON.stringify(this.studyDates));
           this.savedVerses = this.savedVerses.filter(v => v.key !== key);
           this.showNotification('Versículo eliminado de tus guardados');
         }
@@ -3368,7 +3377,7 @@ function biblia() {
         current.sort().reverse();
       }
       this.studyDates = { ...this.studyDates, [key]: current };
-      localStorage.setItem('biblia-study-dates', JSON.stringify(this.studyDates));
+      localStorage.setItem(this.verseStorageKey('study-dates'), JSON.stringify(this.studyDates));
       this.persistVerseToCloud(libro, cap, vers, verseText);
       this.showNotification('Fecha de estudio guardada');
     },
@@ -3382,7 +3391,7 @@ function biblia() {
         delete copy[key];
         this.studyDates = copy;
       }
-      localStorage.setItem('biblia-study-dates', JSON.stringify(this.studyDates));
+      localStorage.setItem(this.verseStorageKey('study-dates'), JSON.stringify(this.studyDates));
       this.persistVerseToCloud(libro, cap, vers, verseText);
       this.showNotification('Fecha eliminada');
     },
