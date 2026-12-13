@@ -87,7 +87,7 @@
             {{-- 1. Cabecera del Sidebar --}}
             <div class="h-16 px-4 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 shrink-0">
                 <a href="{{ url('dashboard') }}" class="flex items-center gap-3 overflow-hidden group !m-0 !p-0 hover:!bg-transparent">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-linear-to-br from-[#2a3d1f] via-emerald-700 to-[#8aa446] flex items-center justify-center text-white font-black text-xs shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-linear-to-br from-[#0E6826] to-[#0038B8] flex items-center justify-center text-white font-black text-xs shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
                         ECA
                     </div>
                     <div class="sidebar-full flex flex-col min-w-0">
@@ -432,7 +432,7 @@
                     {{-- Menú "+ Nuevo" --}}
                     <div class="relative">
                         <button id="quickCreateBtn" type="button"
-                                class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-[13px] font-bold bg-[#2a3d1f] hover:bg-[#375129] text-white shadow-xs transition cursor-pointer"
+                                class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-[13px] font-bold bg-[#0E6826] hover:bg-[#0A521D] text-white shadow-xs transition cursor-pointer"
                                 aria-haspopup="true" aria-expanded="false" title="Acceso directo a creación de contenido">
                             <i class="fa-solid fa-plus text-xs"></i>
                             <span class="hidden sm:inline">Nuevo</span>

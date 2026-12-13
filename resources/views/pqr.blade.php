@@ -26,7 +26,7 @@
       </p>
 
       <div class="flex flex-wrap gap-2.5 pt-1">
-        <a href="{{ url('pqr/form') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-4 py-2.5 text-sm shadow-xs transition">
+        <a href="{{ url('pqr/form') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-4 py-2.5 text-sm shadow-xs transition">
           <i class="fa-solid fa-file-pen"></i>
           <span>Abrir formulario PQR</span>
         </a>

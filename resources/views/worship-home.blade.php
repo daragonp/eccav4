@@ -47,7 +47,7 @@
     @forelse ($verses as $month => $group)
       <section class="space-y-4">
         <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-gray-700/80 pb-2.5">
-          <span class="inline-flex items-center gap-2 bg-[#2a3d1f] dark:bg-emerald-900 text-white px-4 py-1.5 rounded-full text-sm font-extrabold border border-[#8aa446]/60 shadow-xs">
+          <span class="inline-flex items-center gap-2 bg-[#0E6826] dark:bg-emerald-900 text-white px-4 py-1.5 rounded-full text-sm font-extrabold border border-[#0E6826]/40 shadow-xs">
             <i class="fa-regular fa-calendar text-amber-300"></i>
             <span>{{ $month }}</span>
           </span>
@@ -106,7 +106,7 @@
 
               <div class="px-4 py-3 bg-slate-50/90 dark:bg-gray-900/60 border-t border-slate-100 dark:border-gray-700/70 flex flex-wrap items-center justify-between gap-2">
                 <a href="{{ url('/single-feed/' . $vIso) }}"
-                   class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2a3d1f] dark:text-[#8aa446] hover:underline">
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E6826] dark:text-[#FFDA65] hover:underline">
                   <span>Ver reflexión</span>
                   <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
@@ -206,7 +206,7 @@
             icon: 'error',
             title: 'Fecha inválida',
             text: 'No puedes seleccionar una fecha futura.',
-            confirmButtonColor: '#2a3d1f',
+            confirmButtonColor: '#0E6826',
             confirmButtonText: 'Entendido'
           });
         }
@@ -227,7 +227,7 @@
             icon: 'warning',
             title: 'Sin contenido',
             text: 'No hay registro disponible para esa fecha.',
-            confirmButtonColor: '#2a3d1f',
+            confirmButtonColor: '#0E6826',
             confirmButtonText: 'Aceptar'
           });
         }

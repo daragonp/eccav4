@@ -8,7 +8,7 @@
          onclick="event.stopPropagation()">
 
         {{-- Cabecera --}}
-        <div class="flex items-center justify-between px-4 md:px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-linear-to-r from-[#2a3d1f] via-emerald-800 to-[#3a542b] text-white">
+        <div class="flex items-center justify-between px-4 md:px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-linear-to-r from-[#0E6826] via-emerald-800 to-[#3a542b] text-white">
             <div>
                 <h3 class="text-lg sm:text-xl font-bold text-white">Editar {{ $sectionTitle ?? 'Elemento' }}</h3>
                 <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">Actualiza la información del {{ mb_strtolower($sectionTitle ?? 'elemento') }}</p>

@@ -1,10 +1,6 @@
-<footer class="mt-auto shrink-0 relative overflow-hidden bg-linear-to-b from-[#1f3016] via-[#172410] to-[#0f170a] text-white dark:from-gray-900 dark:via-gray-950 dark:to-black border-t border-white/10 text-left">
-  {{-- Línea decorativa superior --}}
-  <div class="h-1 w-full bg-linear-to-r from-[#2a3d1f] via-amber-400 to-[#8aa446]"></div>
-
-  {{-- Glow ambiental --}}
-  <div class="pointer-events-none absolute -top-24 right-0 w-80 h-80 rounded-full bg-amber-400/5 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-emerald-400/5 blur-3xl"></div>
+<footer class="mt-auto shrink-0 relative overflow-hidden bg-[#094A1B] text-white dark:bg-gray-950 border-t border-white/10 text-left">
+  {{-- Línea decorativa superior con colores oficiales --}}
+  <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
 
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-10">
 
@@ -19,7 +15,7 @@
             <h2 id="footer-brand" class="text-base font-black tracking-tight text-white leading-tight">
               Emancipación Cristiana Afro
             </h2>
-            <p class="text-xs text-emerald-300/90 font-medium mt-0.5">E.C.C.A • Radio &amp; Ministerio</p>
+            <p class="text-xs text-[#FFDA65] font-medium mt-0.5">E.C.C.A &bull; Radio &amp; Ministerio</p>
           </div>
         </div>
 
@@ -29,8 +25,8 @@
 
         <div class="pt-1">
           <a href="{{ route('donate') }}"
-             class="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-md hover:brightness-105 transition">
-            <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
+             class="inline-flex items-center gap-2 rounded-full bg-[#0038B8] hover:bg-[#002D96] px-4 py-2 text-xs font-bold text-white shadow-xs transition">
+            <i class="fa-solid fa-hand-holding-heart text-[#FFDA65]"></i>
             <span>Donar con Bre-B (@EMANCIPACION)</span>
           </a>
         </div>
@@ -38,14 +34,14 @@
 
       {{-- Columna 2: Menú de navegación --}}
       <section aria-labelledby="footer-nav">
-        <h2 id="footer-nav" class="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-4 flex items-center gap-2">
-          <span class="w-4 h-0.5 bg-amber-400 rounded-full"></span>
+        <h2 id="footer-nav" class="text-xs uppercase tracking-widest font-extrabold text-[#FFDA65] mb-4 flex items-center gap-2">
+          <span class="w-4 h-0.5 bg-[#FFDA65] rounded-full"></span>
           <span>Explorar</span>
         </h2>
         <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
           <li>
             <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i>
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-200/80"></i>
               <span>Inicio</span>
             </a>
           </li>
@@ -57,37 +53,37 @@
           </li>
           <li>
             <a href="{{ url('worship') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i>
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-200/80"></i>
               <span>Cultos</span>
             </a>
           </li>
           <li>
             <a href="{{ url('worship-home') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i>
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-200/80"></i>
               <span>Palabra</span>
             </a>
           </li>
           <li>
             <a href="{{ url('biblia') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i>
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-200/80"></i>
               <span>Biblia</span>
             </a>
           </li>
           <li>
             <a href="{{ url('library') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i>
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-200/80"></i>
               <span>Biblioteca</span>
             </a>
           </li>
           <li>
             <a href="{{ url('lumbrera') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-400"></i>
+              <i class="fa-solid fa-chevron-right text-[10px] text-emerald-200/80"></i>
               <span>Programas</span>
             </a>
           </li>
           <li>
-            <a href="{{ route('donate') }}" class="inline-flex items-center gap-2 text-amber-300 hover:text-amber-200 font-semibold transition">
-              <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i>
+            <a href="{{ route('donate') }}" class="inline-flex items-center gap-2 text-[#FFDA65] hover:text-white font-semibold transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-[#FFDA65]"></i>
               <span>Donaciones</span>
             </a>
           </li>
@@ -96,29 +92,29 @@
 
       {{-- Columna 3: Legal y Contacto --}}
       <section aria-labelledby="footer-legal">
-        <h2 id="footer-legal" class="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-4 flex items-center gap-2">
-          <span class="w-4 h-0.5 bg-amber-400 rounded-full"></span>
+        <h2 id="footer-legal" class="text-xs uppercase tracking-widest font-extrabold text-[#FFDA65] mb-4 flex items-center gap-2">
+          <span class="w-4 h-0.5 bg-[#FFDA65] rounded-full"></span>
           <span>Legal &amp; Contacto</span>
         </h2>
         <ul class="space-y-2.5 text-sm">
           <li>
             <a href="{{ url('privacy') }}"
                class="inline-flex items-center gap-2.5 text-white/80 hover:text-white transition">
-              <i class="fa-solid fa-shield-halved text-xs text-emerald-400 w-4 text-center"></i>
+              <i class="fa-solid fa-shield-halved text-xs text-emerald-200/80 w-4 text-center"></i>
               <span>Tratamiento de datos</span>
             </a>
           </li>
           <li>
             <a href="{{ url('rights') }}"
                class="inline-flex items-center gap-2.5 text-white/80 hover:text-white transition">
-              <i class="fa-solid fa-gavel text-xs text-emerald-400 w-4 text-center"></i>
+              <i class="fa-solid fa-gavel text-xs text-emerald-200/80 w-4 text-center"></i>
               <span>Derechos del titular</span>
             </a>
           </li>
           <li>
             <a href="{{ url('pqr') }}"
                class="inline-flex items-center gap-2.5 text-white/80 hover:text-white transition">
-              <i class="fa-solid fa-comments text-xs text-emerald-400 w-4 text-center"></i>
+              <i class="fa-solid fa-comments text-xs text-emerald-200/80 w-4 text-center"></i>
               <span>PQR en línea</span>
             </a>
           </li>
@@ -134,8 +130,8 @@
 
       {{-- Columna 4: Comunidad & Acceso en rejilla uniforme --}}
       <section aria-labelledby="footer-links">
-        <h2 id="footer-links" class="text-xs uppercase tracking-widest font-extrabold text-amber-300 mb-4 flex items-center gap-2">
-          <span class="w-4 h-0.5 bg-amber-400 rounded-full"></span>
+        <h2 id="footer-links" class="text-xs uppercase tracking-widest font-extrabold text-[#FFDA65] mb-4 flex items-center gap-2">
+          <span class="w-4 h-0.5 bg-[#FFDA65] rounded-full"></span>
           <span>Comunidad</span>
         </h2>
 
@@ -171,7 +167,7 @@
             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
 
             <a href="{{ url('dashboard') }}" title="Dashboard"
-               class="inline-flex items-center justify-start gap-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/30 px-3 py-2 text-xs font-semibold text-emerald-200 transition">
+               class="inline-flex items-center justify-start gap-2 rounded-xl bg-[#0E6826] hover:bg-[#137C2E] border border-white/20 px-3 py-2 text-xs font-semibold text-white transition">
               <i class="fa-solid fa-table-columns shrink-0"></i>
               <span>Dashboard</span>
             </a>
@@ -208,8 +204,8 @@
       <div class="flex flex-wrap items-center gap-2">
         <span>&copy; {{ date('Y') }} Emancipación Cristiana Afro • Todos los derechos reservados</span>
         <span class="opacity-40">|</span>
-        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-amber-300 font-mono text-xs transition" title="Ver información del sistema y registro de cambios">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-[#FFDA65] font-mono text-xs transition" title="Ver información del sistema y registro de cambios">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FFDA65]"></span>
           {{ $footerVersion }}
         </a>
         @if($footerCommitUrl)

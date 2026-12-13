@@ -10,11 +10,11 @@
   </p>
 
   {{-- Tarjeta con código agrupado XXX - XXX --}}
-  <div style="background:linear-gradient(135deg,#f0fdf4 0%,#fefce8 100%);border:2px solid #8aa446;border-radius:16px;padding:22px 16px;text-align:center;margin:20px 0;">
-    <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#2a3d1f;margin-bottom:8px;">
+  <div style="background:linear-gradient(135deg,#f0fdf4 0%,#fefce8 100%);border:2px solid #0E6826;border-radius:16px;padding:22px 16px;text-align:center;margin:20px 0;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#0E6826;margin-bottom:8px;">
       Tu código de verificación (2FA)
     </div>
-    <div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:36px;font-weight:900;letter-spacing:0.12em;color:#1f3216;line-height:1.2;">
+    <div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:36px;font-weight:900;letter-spacing:0.12em;color:#094A1B;line-height:1.2;">
       {{ $formattedCode }}
     </div>
     <div style="font-size:12px;color:#475569;margin-top:8px;">
@@ -27,7 +27,7 @@
     <tr>
       <td align="center">
         <a href="{{ $magicUrl }}"
-           style="display:inline-block;background-color:#2a3d1f;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;box-shadow:0 4px 12px rgba(42,61,31,0.25);">
+           style="display:inline-block;background-color:#0E6826;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;box-shadow:0 4px 12px rgba(42,61,31,0.25);">
           Ingresar en 1 clic sin escribir el código
         </a>
       </td>

@@ -9,8 +9,11 @@
    ======================= */
 @layer base {
   :root {
-    --green-dark: #2a3d1f;
-    --green-light: #8aa446;
+    --green-dark: #0e6826;
+    --green-light: #167a31;
+    --brand-blue: #0038b8;
+    --brand-gold: #c69214;
+    --brand-gold-soft: #ffda65;
     --white: #fff;
     --container-px: 1rem;
     /* base = px-4 */
@@ -190,7 +193,7 @@
   }
 
   .page-title {
-    @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--green-dark)] dark:text-[var(--green-light)];
+    @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E6826] dark:text-[#FFDA65];
   }
 
   .page-subtle {
@@ -198,7 +201,7 @@
   }
 
   .hr-brand {
-    @apply h-1 w-16 rounded-full bg-[var(--green-light)] dark:bg-[var(--green-light)] mb-6;
+    @apply h-1 w-16 rounded-full bg-[#0038B8] dark:bg-[#FFDA65] mb-6;
   }
 
   .content-list {

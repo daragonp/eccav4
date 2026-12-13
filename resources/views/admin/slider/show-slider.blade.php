@@ -343,7 +343,7 @@
                 const sub = (subtitleInput.value || 'Mensaje descriptivo del slide...').trim();
                 const badge = badgeInput.value.trim();
                 preview.innerHTML = `
-                    <div class="w-full h-full bg-linear-to-br from-[#182811] via-[#2a3d1f] to-emerald-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-full h-full bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#0038B8] text-white flex flex-col items-center justify-center p-6 text-center">
                         ${badge ? `<span class="px-3 py-0.5 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold uppercase mb-2">${badge}</span>` : ''}
                         <div class="text-lg font-black leading-tight">${title}</div>
                         <p class="text-xs text-white/80 mt-2 max-w-md line-clamp-3">${sub}</p>

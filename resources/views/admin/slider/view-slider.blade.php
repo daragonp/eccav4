@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 @if ($slider->is_single)
                     @if ($slider->single_media_type === 'text')
-                        <div class="rounded-2xl bg-linear-to-br from-[#182811] via-[#2a3d1f] to-emerald-950 text-white p-8 text-center space-y-3">
+                        <div class="rounded-2xl bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#0038B8] text-white p-8 text-center space-y-3">
                             @if($slider->badge)
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase">{{ $slider->badge }}</span>
                             @endif

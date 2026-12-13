@@ -21,7 +21,7 @@
   <section class="rounded-3xl bg-white dark:bg-gray-800/90 border border-slate-200/80 dark:border-gray-700/80 shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
       <table class="min-w-full text-sm text-left">
-        <thead class="bg-[#2a3d1f] text-white dark:bg-gray-900 text-xs uppercase tracking-wider">
+        <thead class="bg-[#0E6826] text-white dark:bg-gray-900 text-xs uppercase tracking-wider">
           <tr>
             <th class="px-5 py-3.5 font-bold">Título</th>
             <th class="px-5 py-3.5 font-bold whitespace-nowrap">Fecha</th>

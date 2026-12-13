@@ -14,28 +14,28 @@
    1) TOKENS / TEMA
    ========================================================================== */
 :root {
-  /* Marca / identidad */
-  --green-dark: #2a3d1f;
-  --green-light: #8aa446;
+  /* Marca / identidad oficial E.C.C.A */
+  --green-dark: #0e6826;
+  --green-light: #167a31;
   --white: #fff;
 
-  --brand-yellow: rgb(239, 252, 116);
-  --brand-green: rgb(14, 104, 38);
-  --brand-blue: rgb(80, 58, 242);
-  --brand-black: rgb(0, 0, 0);
+  --brand-yellow: #ffda65;
+  --brand-green: #0e6826;
+  --brand-blue: #0038b8;
+  --brand-black: #000000;
 
   /* Texto / superficies - Mejorado para modo oscuro */
   --ink: #0f172a;        /* slate-900 */
   --paper: #ffffff;
   --ring: rgba(15,23,42,.08);
 
-  /* Soporte dashboard (morado stats) */
-  --brand-violet: #7c3aed;
+  /* Soporte dashboard */
+  --brand-violet: #0038b8;
 
-  /* Fondos decorativos - Ajustados para modo oscuro */
-  --bg-grad-1: #0ea5e9;
-  --bg-grad-2: #22c55e;
-  --bg-grad-3: #a78bfa;
+  /* Fondos decorativos sutiles e institucionales (sin brillos neon) */
+  --bg-grad-1: #0038b8;
+  --bg-grad-2: #0e6826;
+  --bg-grad-3: #d9d9d9;
 
   /* Nuevas variables para modo oscuro natural */
   --dark-surface: #1e293b;     /* slate-800 - más suave que slate-900 */

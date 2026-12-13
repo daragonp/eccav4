@@ -22,7 +22,7 @@
       <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar por título o contenido…"
              class="flex-1 rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-slate-900 dark:text-white">
       <button type="submit"
-              class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-5 py-2.5 text-sm transition cursor-pointer">
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-5 py-2.5 text-sm transition cursor-pointer">
         <i class="fa-solid fa-magnifying-glass"></i>
         <span>Buscar</span>
       </button>

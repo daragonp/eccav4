@@ -22,7 +22,7 @@
            placeholder="Nombre del dispositivo (ej. MacBook Touch ID / iPhone)"
            class="flex-1 rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white">
     <button type="button" id="registerPasskeyBtn"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-4 py-2.5 text-sm transition cursor-pointer disabled:opacity-60 shrink-0">
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-4 py-2.5 text-sm transition cursor-pointer disabled:opacity-60 shrink-0">
       <i class="fa-solid fa-plus"></i>
       <span id="registerPasskeyBtnText">Registrar Passkey aquí</span>
     </button>

@@ -67,7 +67,7 @@
               <div class="flex flex-wrap gap-2.5">
                 @if ($nw->slug)
                   <a href="{{ url('showpost/' . $nw->slug) }}"
-                     class="inline-flex items-center gap-2 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-4 py-2 text-xs sm:text-sm transition">
+                     class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-4 py-2 text-xs sm:text-sm transition">
                     <span>Abrir lectura completa</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                   </a>

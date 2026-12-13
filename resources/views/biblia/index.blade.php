@@ -7,10 +7,13 @@
   <style>
     [x-cloak]{display:none!important}
     
-    /* Variables CSS personalizadas */
+    /* Variables CSS institucionales E.C.C.A (Identidad Corporativa: Verde #0E6826, Azul #0038B8, Dorado #C69214) */
     :root {
-      --green-dark: #2d5016;
-      --green-light: #8aa446;
+      --green-dark: #0e6826;
+      --green-light: #167a31;
+      --brand-blue: #0038b8;
+      --brand-gold: #c69214;
+      --brand-gold-soft: #ffda65;
       --verse-font-size: 16px;
       --bg-color: #ffffff;
       --text-color: #111827;
@@ -114,13 +117,13 @@
     }
     
     .verse-text mark {
-      background-color: rgba(138, 164, 70, 0.3);
+      background-color: rgba(14, 104, 38, 0.3);
       padding: 0 2px;
       border-radius: 2px;
     }
     
     .dark .verse-text mark {
-      background-color: rgba(138, 164, 70, 0.5);
+      background-color: rgba(14, 104, 38, 0.5);
     }
     
     /* Estilos para la lista de versículos */
@@ -212,11 +215,11 @@
     }
     
     .immersive-verse:hover {
-      background: rgba(138, 164, 70, 0.1);
+      background: rgba(14, 104, 38, 0.1);
     }
     
     .dark .immersive-verse:hover {
-      background: rgba(138, 164, 70, 0.2);
+      background: rgba(14, 104, 38, 0.2);
     }
     
     .immersive-verse-number {
@@ -275,13 +278,13 @@
     
     /* Estilos para la búsqueda */
     .search-highlight {
-      background-color: rgba(138, 164, 70, 0.2);
+      background-color: rgba(14, 104, 38, 0.2);
       padding: 0 2px;
       border-radius: 2px;
     }
     
     .dark .search-highlight {
-      background-color: rgba(138, 164, 70, 0.3);
+      background-color: rgba(14, 104, 38, 0.3);
     }
     
     /* Estilos para el panel de bienvenida */
@@ -356,7 +359,7 @@
     /* Estilos para el indicador de progreso */
     .progress-indicator {
       height: 4px;
-      background: rgba(138, 164, 70, 0.2);
+      background: rgba(14, 104, 38, 0.2);
       border-radius: 2px;
       margin: 1rem 0;
       overflow: hidden;
@@ -584,7 +587,7 @@
     .dark .settings-button {
       background: #1f2937;
       color: var(--green-light);
-      border-color: rgba(138, 164, 70, 0.35);
+      border-color: rgba(14, 104, 38, 0.35);
     }
     
     .settings-button:hover {
@@ -690,7 +693,7 @@
       align-items: center;
       gap: 0.25rem;
       padding: 0.25rem 0.5rem;
-      background: rgba(138, 164, 70, 0.1);
+      background: rgba(14, 104, 38, 0.1);
       border-radius: 0.25rem;
       font-size: 0.7rem;
       font-weight: 600;
@@ -699,7 +702,7 @@
     }
     
     .dark .copyright-badge {
-      background: rgba(138, 164, 70, 0.2);
+      background: rgba(14, 104, 38, 0.2);
       color: var(--green-light);
     }
     
@@ -1038,18 +1041,18 @@
       }
     }
 
-    /* Estilos de subrayados personalizados (fuera de @media para escritorio y móvil) */
-    .hl-yellow { background-color: rgba(254, 240, 138, 0.55); color: #111827; border-bottom: 2px solid #eab308; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-green { background-color: rgba(220, 252, 231, 0.55); color: #111827; border-bottom: 2px solid #22c55e; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-blue { background-color: rgba(219, 234, 254, 0.55); color: #111827; border-bottom: 2px solid #3b82f6; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-red { background-color: rgba(254, 226, 226, 0.55); color: #111827; border-bottom: 2px solid #ef4444; padding: 2px 4px; border-radius: 4px; display: inline; }
-    .hl-orange { background-color: rgba(255, 237, 213, 0.55); color: #111827; border-bottom: 2px solid #f97316; padding: 2px 4px; border-radius: 4px; display: inline; }
+    /* Estilos de subrayados sobrios y legibles (sin colores neón) */
+    .hl-yellow { background-color: rgba(255, 218, 101, 0.38); color: #111827; border-bottom: 2px solid #c69214; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-green { background-color: rgba(14, 104, 38, 0.14); color: #111827; border-bottom: 2px solid #0e6826; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-blue { background-color: rgba(0, 56, 184, 0.14); color: #111827; border-bottom: 2px solid #0038b8; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-red { background-color: rgba(190, 18, 60, 0.12); color: #111827; border-bottom: 2px solid #be123c; padding: 2px 4px; border-radius: 4px; display: inline; }
+    .hl-orange { background-color: rgba(194, 65, 12, 0.13); color: #111827; border-bottom: 2px solid #c2410c; padding: 2px 4px; border-radius: 4px; display: inline; }
 
-    .dark .hl-yellow { background-color: rgba(234, 179, 8, 0.25); color: #fef08a; border-bottom: 2px solid #facc15; }
-    .dark .hl-green { background-color: rgba(34, 197, 94, 0.25); color: #bbf7d0; border-bottom: 2px solid #4ade80; }
-    .dark .hl-blue { background-color: rgba(59, 130, 246, 0.25); color: #bfdbfe; border-bottom: 2px solid #60a5fa; }
-    .dark .hl-red { background-color: rgba(239, 68, 68, 0.25); color: #fecaca; border-bottom: 2px solid #f87171; }
-    .dark .hl-orange { background-color: rgba(249, 115, 22, 0.25); color: #fed7aa; border-bottom: 2px solid #fb923c; }
+    .dark .hl-yellow { background-color: rgba(255, 218, 101, 0.16); color: #fef3c7; border-bottom: 2px solid #d4a017; }
+    .dark .hl-green { background-color: rgba(14, 104, 38, 0.34); color: #dcfce7; border-bottom: 2px solid #2e8b47; }
+    .dark .hl-blue { background-color: rgba(0, 56, 184, 0.28); color: #dbeafe; border-bottom: 2px solid #3b6fd8; }
+    .dark .hl-red { background-color: rgba(190, 18, 60, 0.24); color: #ffe4e6; border-bottom: 2px solid #e11d48; }
+    .dark .hl-orange { background-color: rgba(194, 65, 12, 0.24); color: #ffedd5; border-bottom: 2px solid #ea580c; }
 
     /* Círculos de selección de colores */
     .color-dot {
@@ -1074,30 +1077,30 @@
 @section('page-hero')
   <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
     <div class="space-y-3">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
-        <i class="fa-solid fa-book-bible text-emerald-600 dark:text-emerald-400"></i>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0E6826]/10 text-[#0E6826] dark:bg-[#0E6826]/30 dark:text-[#FFDA65] border border-[#0E6826]/20">
+        <i class="fa-solid fa-book-bible text-[#0E6826] dark:text-[#FFDA65]"></i>
         <span>Santa Biblia • RVR1960</span>
       </div>
       <h1 class="page-title">Biblia en línea</h1>
       <div class="hr-brand"></div>
       <p class="page-subtle text-base max-w-2xl">
-        Explora los 66 libros, busca palabras o citas exactas, subraya pasajes, guarda favoritos con fechas de estudio y lee sin conexión.
+        Explora los 66 libros, busca palabras o citas exactas, subraya pasajes, agrega notas de hasta 500 caracteres y guarda favoritos con fechas de estudio.
       </p>
     </div>
 
     <div class="rounded-2xl bg-slate-50 dark:bg-gray-800/90 border border-slate-200/80 dark:border-gray-700 p-3.5 flex flex-wrap items-center gap-2.5 shrink-0">
       @if (auth()->check() && auth()->user()?->hasVerifiedEmail())
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 px-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E6826] dark:text-[#FFDA65] px-2">
           <i class="fa-solid fa-cloud-check"></i>
           <span>Sincronizado</span>
         </span>
         <a href="{{ route('account.verses') }}"
-           class="inline-flex items-center gap-1.5 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold transition">
-          <i class="fa-solid fa-star text-amber-300"></i>
+           class="inline-flex items-center gap-1.5 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white px-3 py-1.5 text-xs font-bold transition">
+          <i class="fa-solid fa-star text-[#FFDA65]"></i>
           <span>Mis versículos</span>
         </a>
         <a href="{{ route('account.index') }}" class="chip text-xs font-semibold">
-          <i class="fa-solid fa-fingerprint text-emerald-600 dark:text-emerald-400"></i>
+          <i class="fa-solid fa-fingerprint text-[#0038B8] dark:text-[#FFDA65]"></i>
           <span>Cuenta</span>
         </a>
       @else
@@ -1105,7 +1108,7 @@
           ¿Quieres guardar favoritos y fechas?
         </span>
         <a href="{{ route('login') }}"
-           class="inline-flex items-center gap-1.5 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold transition">
+           class="inline-flex items-center gap-1.5 rounded-xl bg-[#0E6826] hover:bg-[#094A1B] text-white px-3 py-1.5 text-xs font-bold transition">
           <i class="fa-solid fa-right-to-bracket"></i>
           <span>Entrar</span>
         </a>
@@ -1128,17 +1131,17 @@
 
   {{-- Panel de bienvenida --}}
   <template x-if="!libro && !q && !singleVerseMode">
-    <div class="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#1f3216] via-[#2a3d1f] to-emerald-950 text-white p-6 sm:p-10 shadow-xl border border-emerald-700/40">
+    <div class="relative overflow-hidden rounded-3xl bg-[#0E6826] text-white p-6 sm:p-10 shadow-lg border border-[#094A1B]">
       <div class="relative z-10 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
-              <i class="fa-solid fa-sparkles text-amber-300"></i>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFDA65] text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-sparkles text-[#FFDA65]"></i>
               Lectura y Estudio Bíblico
             </span>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Bienvenido a la Biblia Online</h2>
-            <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
-              Navega por los 66 libros del Antiguo y Nuevo Testamento, busca palabras clave o referencias exactas, resalta tus versículos favoritos y activa el modo lectura inmersiva.
+            <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+              Navega por los 66 libros del Antiguo y Nuevo Testamento, busca palabras clave o referencias exactas, subraya tus pasajes y agrega notas y fechas de estudio.
             </p>
           </div>
 
@@ -1149,25 +1152,25 @@
             </button>
             <button type="button"
                     @click="selectQuickPassage('isaias', '18')"
-                    class="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 text-sm border border-white/25 transition cursor-pointer">
-              <i class="fa-solid fa-star text-amber-300"></i>
+                    class="inline-flex items-center gap-2 rounded-full bg-[#0038B8] hover:bg-[#002D96] text-white font-semibold px-4 py-3 text-sm border border-white/20 transition cursor-pointer">
+              <i class="fa-solid fa-star text-[#FFDA65]"></i>
               <span>Isaías 18 (Tez brillante)</span>
             </button>
           </div>
         </div>
 
         <template x-if="startVerses.length">
-          <div class="rounded-2xl bg-black/25 border-l-4 border-amber-400 p-4 sm:p-5 space-y-2">
-            <p class="text-sm sm:text-base italic text-amber-50/95 leading-relaxed" x-text="startVerses[0].t"></p>
-            <div class="flex items-center justify-between gap-2 text-xs text-amber-300 font-bold uppercase tracking-wider">
+          <div class="rounded-2xl bg-[#094A1B] border-l-4 border-[#FFDA65] p-4 sm:p-5 space-y-2">
+            <p class="text-sm sm:text-base italic text-white/95 leading-relaxed" x-text="startVerses[0].t"></p>
+            <div class="flex items-center justify-between gap-2 text-xs text-[#FFDA65] font-bold uppercase tracking-wider">
               <span x-text="`${startPretty}:${startVerses[0].n}`"></span>
-              <span class="text-emerald-200/80 normal-case font-medium">Reina-Valera 1960</span>
+              <span class="text-white/80 normal-case font-medium">Reina-Valera 1960</span>
             </div>
           </div>
         </template>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          <span class="text-xs font-semibold text-emerald-200/80 mr-1">Accesos rápidos:</span>
+          <span class="text-xs font-semibold text-white/80 mr-1">Accesos rápidos:</span>
           <button type="button" @click="selectQuickPassage('genesis', '1')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Génesis 1</button>
           <button type="button" @click="selectQuickPassage('salmos', '23')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Salmos 23</button>
           <button type="button" @click="selectQuickPassage('proverbios', '3')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Proverbios 3</button>
@@ -1181,7 +1184,7 @@
   {{-- Selector de libros --}}
   <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-7 shadow-sm" x-show="showBookSelector" x-transition>
     <div class="flex justify-between items-center mb-4">
-      <h2 class="text-xl font-extrabold text-[#2a3d1f] dark:text-[#8aa446]">Selecciona un libro</h2>
+      <h2 class="text-xl font-extrabold text-[#0E6826] dark:text-[#FFDA65]">Selecciona un libro</h2>
       <button class="chip font-semibold cursor-pointer" @click="showBookSelector = false">Cerrar</button>
     </div>
     
@@ -1211,7 +1214,7 @@
   {{-- Selector de capítulos --}}
   <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-7 shadow-sm" x-show="showChapterSelector && libro" x-transition>
     <div class="flex justify-between items-center mb-4">
-      <h2 class="text-xl font-extrabold text-[#2a3d1f] dark:text-[#8aa446]">
+      <h2 class="text-xl font-extrabold text-[#0E6826] dark:text-[#FFDA65]">
         <span x-text="libros.find(b => b.slug === libro)?.name || ''"></span> — Selecciona un capítulo
       </h2>
       <button class="chip font-semibold cursor-pointer" @click="showChapterSelector = false">Cerrar</button>
@@ -1270,7 +1273,7 @@
           <i class="fa-solid fa-bookmark text-amber-500"></i>
           <span>Mis guardados</span>
           <span x-show="savedVerses.length"
-                class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950"
+                class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0E6826] text-white"
                 x-text="savedVerses.length"></span>
         </button>
       </div>
@@ -1298,7 +1301,7 @@
         <span class="text-gray-500 dark:text-gray-400" x-show="q.length && !cargandoBusqueda && !errorBusqueda">
           <span x-text="resultado.total"></span> resultados para "<span x-text="resultado.q"></span>".
         </span>
-        <span class="text-[#2a3d1f] dark:text-[#8aa446] font-semibold" x-show="cargandoBusqueda">Buscando…</span>
+        <span class="text-[#0E6826] dark:text-[#FFDA65] font-semibold" x-show="cargandoBusqueda">Buscando…</span>
         <span class="text-red-600 dark:text-red-400" x-show="errorBusqueda" x-text="errorBusqueda"></span>
       </div>
       
@@ -1318,7 +1321,7 @@
             <button class="chip text-xs bg-slate-100 hover:bg-emerald-50 dark:bg-gray-900 dark:hover:bg-gray-700 flex items-center gap-1.5 cursor-pointer"
                     @click="q = item.term; buscar()">
               <span x-text="item.term"></span>
-              <span class="bg-[#2a3d1f] dark:bg-[#8aa446] text-white dark:text-slate-950 font-bold text-[10px] px-1.5 py-0.2 rounded-full" x-text="item.count"></span>
+              <span class="bg-[#0E6826] text-white font-bold text-[10px] px-1.5 py-0.2 rounded-full" x-text="item.count"></span>
             </button>
           </template>
         </div>
@@ -1341,13 +1344,13 @@
     {{-- Opciones de visualización --}}
     <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-gray-700/70">
       <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" class="chip cursor-pointer" @click="toggleReadingMode" :class="readingMode ? '!bg-[#2a3d1f] !text-white !border-[#2a3d1f] dark:!bg-[#8aa446] dark:!text-slate-950' : ''">
+        <button type="button" class="chip cursor-pointer" @click="toggleReadingMode" :class="readingMode ? '!bg-[#0E6826] !text-white !border-[#0E6826]' : ''">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
           Modo lectura
         </button>
-        <button type="button" class="chip cursor-pointer" @click="togglePagination" :class="usePagination ? '!bg-[#2a3d1f] !text-white !border-[#2a3d1f] dark:!bg-[#8aa446] dark:!text-slate-950' : ''" x-show="versiculos.length > 20">
+        <button type="button" class="chip cursor-pointer" @click="togglePagination" :class="usePagination ? '!bg-[#0E6826] !text-white !border-[#0E6826]' : ''" x-show="versiculos.length > 20">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V2" />
           </svg>
@@ -1355,7 +1358,7 @@
         </button>
         
         <!-- Botón de descarga offline -->
-        <button type="button" class="chip flex items-center gap-1.5 cursor-pointer" @click="preloadBible()" :disabled="preloadStatus === 'loading'" :class="{ '!bg-blue-600 !text-white !border-blue-600': preloadStatus === 'success', '!bg-amber-400 !text-slate-950': preloadStatus === 'loading' }">
+        <button type="button" class="chip flex items-center gap-1.5 cursor-pointer" @click="preloadBible()" :disabled="preloadStatus === 'loading'" :class="{ '!bg-[#0038B8] !text-white !border-[#0038B8]': preloadStatus === 'success', '!bg-[#FFDA65] !text-[#094A1B]': preloadStatus === 'loading' }">
           <template x-if="preloadStatus === 'idle'">
             <span class="flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1391,24 +1394,36 @@
     </div>
   </div>
 
-  {{-- Panel desplegable rápido de Versículos Guardados en /biblia --}}
+  {{-- Panel desplegable rápido de Versículos Guardados en /biblia (con vista Filas / Tarjetas y filtros combinados) --}}
   <div x-show="showSavedPanel" x-transition
-       class="rounded-3xl bg-white dark:bg-gray-800/95 border border-amber-200/90 dark:border-amber-800/60 p-5 sm:p-6 shadow-md space-y-4">
+       class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200 dark:border-gray-700 p-5 sm:p-6 shadow-md space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-gray-700 pb-3.5">
       <div>
-        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0E6826] dark:text-[#FFDA65]">
           <i class="fa-solid fa-bookmark"></i>
           <span>Tu biblioteca bíblica personal</span>
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
-          Mis versículos guardados (<span x-text="savedVerses.length"></span>)
+          Mis versículos guardados (<span x-text="filteredSavedVerses.length"></span> / <span x-text="savedVerses.length"></span>)
         </h3>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         @if (auth()->check() && auth()->user()?->hasVerifiedEmail())
+          <div class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-gray-900 p-0.5 border border-slate-200 dark:border-gray-700">
+            <button type="button" @click="setSavedLayout('rows')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+                    :class="savedLayout === 'rows' ? 'bg-[#0E6826] text-white' : 'text-slate-600 dark:text-slate-300'">
+              <i class="fa-solid fa-bars"></i> Filas
+            </button>
+            <button type="button" @click="setSavedLayout('cards')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+                    :class="savedLayout === 'cards' ? 'bg-[#0E6826] text-white' : 'text-slate-600 dark:text-slate-300'">
+              <i class="fa-solid fa-grip"></i> Tarjetas
+            </button>
+          </div>
           <a href="{{ route('account.verses') }}"
-             class="inline-flex items-center gap-1.5 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white px-3 py-1.5 text-xs font-bold transition">
+             class="inline-flex items-center gap-1.5 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white px-3 py-1.5 text-xs font-bold transition">
             <i class="fa-solid fa-up-right-from-square"></i>
             <span>Vista completa (/mis-versiculos)</span>
           </a>
@@ -1420,60 +1435,88 @@
     </div>
 
     @if (!(auth()->check() && auth()->user()?->hasVerifiedEmail()))
-      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
-          Inicia sesión o crea una cuenta para guardar favoritos, notas y fechas de estudio en la nube y consultarlos desde cualquier dispositivo.
+      <div class="rounded-2xl bg-[#EAF5EC] dark:bg-gray-900 border border-[#0E6826]/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+          Inicia sesión o crea una cuenta para guardar favoritos, notas de hasta 500 caracteres y fechas de estudio en la nube y consultarlos desde cualquier dispositivo.
         </p>
         <div class="flex items-center gap-2 shrink-0">
-          <a href="{{ route('login') }}" class="rounded-xl bg-[#2a3d1f] text-white px-3.5 py-2 text-xs font-bold">Entrar</a>
+          <a href="{{ route('login') }}" class="rounded-xl bg-[#0E6826] text-white px-3.5 py-2 text-xs font-bold">Entrar</a>
           @if (Route::has('register'))
             <a href="{{ route('register') }}" class="chip text-xs font-semibold">Crear cuenta</a>
           @endif
         </div>
       </div>
     @else
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" @click="savedFilter = 'all'" class="chip text-xs cursor-pointer"
-                :class="savedFilter === 'all' ? '!bg-[#2a3d1f] !text-white dark:!bg-[#8aa446] dark:!text-slate-950' : ''">
-          Todos (<span x-text="savedVerses.length"></span>)
-        </button>
-        <button type="button" @click="savedFilter = 'favorites'" class="chip text-xs cursor-pointer"
-                :class="savedFilter === 'favorites' ? '!bg-amber-500 !text-white !border-amber-500' : ''">
-          ⭐ Favoritos (<span x-text="savedVerses.filter(v => v.is_favorite).length"></span>)
-        </button>
-        <button type="button" @click="savedFilter = 'dates'" class="chip text-xs cursor-pointer"
-                :class="savedFilter === 'dates' ? '!bg-emerald-600 !text-white !border-emerald-600' : ''">
-          📅 Con fechas (<span x-text="savedVerses.filter(v => Array.isArray(v.study_dates) && v.study_dates.length).length"></span>)
-        </button>
-        <button type="button" @click="savedFilter = 'colors'" class="chip text-xs cursor-pointer"
-                :class="savedFilter === 'colors' ? '!bg-blue-600 !text-white !border-blue-600' : ''">
-          🎨 Subrayados (<span x-text="savedVerses.filter(v => v.color).length"></span>)
-        </button>
+      {{-- Filtros multi-condición dentro de /biblia --}}
+      <div class="rounded-2xl bg-slate-50 dark:bg-gray-900/70 border border-slate-200/80 dark:border-gray-700 p-3 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" x-model="savedSearch" placeholder="Filtrar por cita, texto o nota…"
+                 class="rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-xs">
+          <select x-model="savedColorFilter" class="rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-xs">
+            <option value="">Todos los colores</option>
+            <option value="yellow">Amarillo (Cuando Dios habla)</option>
+            <option value="green">Verde (Promesa)</option>
+            <option value="blue">Azul (Tez brillante)</option>
+            <option value="red">Rojo (Mandato)</option>
+            <option value="orange">Naranja (Mesías)</option>
+          </select>
+          <select x-model="savedSort" class="rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-xs">
+            <option value="recent">Orden: Más recientes</option>
+            <option value="bible">Orden: Alfabético / Libro</option>
+            <option value="favorites_first">Orden: Favoritos primero</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" x-model="savedOnlyFav" class="rounded text-[#C69214] focus:ring-[#0E6826]">
+              <span>⭐ Solo favoritos</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" x-model="savedOnlyDates" class="rounded text-[#0E6826] focus:ring-[#0E6826]">
+              <span>📅 Con fechas</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" x-model="savedOnlyNotes" class="rounded text-[#0038B8] focus:ring-[#0038B8]">
+              <span>📝 Con nota</span>
+            </label>
+          </div>
+          <button type="button"
+                  x-show="savedSearch || savedColorFilter || savedOnlyFav || savedOnlyDates || savedOnlyNotes"
+                  @click="savedSearch = ''; savedColorFilter = ''; savedOnlyFav = false; savedOnlyDates = false; savedOnlyNotes = false; savedSort = 'recent'"
+                  class="text-xs font-semibold text-[#0038B8] dark:text-[#FFDA65] hover:underline cursor-pointer">
+            Limpiar condiciones
+          </button>
+        </div>
       </div>
 
       <template x-if="filteredSavedVerses.length === 0">
         <div class="rounded-2xl border border-dashed border-slate-200 dark:border-gray-700 p-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Aún no tienes versículos en esta categoría. Toca <strong>Guardar ⭐</strong>, <strong>Fecha 📅</strong> o un color junto a cualquier versículo para añadirlo aquí.
+          No hay versículos que coincidan con las condiciones actuales. Toca <strong>Guardar ⭐</strong>, <strong>Nota 📝</strong>, <strong>Fecha 📅</strong> o un color junto a cualquier versículo.
         </div>
       </template>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[28rem] overflow-y-auto pr-1" x-show="filteredSavedVerses.length > 0">
+      <div class="max-h-[28rem] overflow-y-auto pr-1"
+           :class="savedLayout === 'rows' ? 'flex flex-col gap-2' : 'grid grid-cols-1 md:grid-cols-2 gap-3'"
+           x-show="filteredSavedVerses.length > 0">
         <template x-for="item in filteredSavedVerses" :key="item.key">
-          <div class="rounded-2xl bg-slate-50 dark:bg-gray-900/70 border border-slate-200/80 dark:border-gray-700 p-3.5 space-y-2 flex flex-col justify-between">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-extrabold text-[#2a3d1f] dark:text-[#8aa446]" x-text="item.pretty_ref"></span>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span x-show="item.is_favorite" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
-                    <i class="fa-solid fa-star text-amber-500"></i> Favorito
+          <div class="rounded-2xl bg-slate-50 dark:bg-gray-900/70 border border-slate-200/80 dark:border-gray-700 p-3.5"
+               :class="savedLayout === 'rows' ? 'flex flex-col sm:flex-row sm:items-center justify-between gap-3' : 'space-y-2 flex flex-col justify-between'">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold text-[#0E6826] dark:text-[#FFDA65]" x-text="item.pretty_ref"></span>
+                  <span x-show="item.is_favorite" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-[#9A6E08] dark:bg-amber-950/70 dark:text-[#FFDA65]">
+                    <i class="fa-solid fa-star text-[#C69214]"></i> Favorito
                   </span>
                   <span x-show="item.color" class="w-3.5 h-3.5 rounded-full border border-black/20"
                         :class="{
-                          'bg-yellow-400': item.color === 'yellow',
-                          'bg-green-400': item.color === 'green',
-                          'bg-blue-400': item.color === 'blue',
-                          'bg-red-400': item.color === 'red',
-                          'bg-orange-400': item.color === 'orange'
+                          'bg-[#D4A017]': item.color === 'yellow',
+                          'bg-[#0E6826]': item.color === 'green',
+                          'bg-[#0038B8]': item.color === 'blue',
+                          'bg-rose-700': item.color === 'red',
+                          'bg-orange-600': item.color === 'orange'
                         }"
                         :title="item.color"></span>
                 </div>
@@ -1481,14 +1524,14 @@
 
               <p x-show="item.verse_text" class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 italic" x-text="item.verse_text"></p>
 
-              <p x-show="item.note" class="text-[11px] text-slate-700 dark:text-slate-200 bg-white dark:bg-gray-800 rounded-lg px-2 py-1 border border-slate-200/70 dark:border-gray-700">
-                <i class="fa-regular fa-note-sticky text-amber-500 mr-1"></i>
+              <p x-show="item.note" class="text-[11px] text-slate-700 dark:text-slate-200 bg-white dark:bg-gray-800 rounded-lg px-2.5 py-1.5 border border-slate-200/80 dark:border-gray-700">
+                <i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1"></i>
                 <span x-text="item.note"></span>
               </p>
 
               <div x-show="Array.isArray(item.study_dates) && item.study_dates.length" class="flex flex-wrap gap-1 pt-0.5">
                 <template x-for="d in (item.study_dates || [])" :key="item.key + '-' + d">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EAF5EC] text-[#0E6826] dark:bg-[#0E6826]/30 dark:text-emerald-200">
                     <i class="fa-regular fa-calendar-check"></i>
                     <span x-text="formatDateChip(d)"></span>
                   </span>
@@ -1496,25 +1539,25 @@
               </div>
             </div>
 
-            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 shrink-0" :class="savedLayout === 'cards' ? 'pt-1 justify-between w-full' : ''">
               <div class="flex items-center gap-1">
                 <button type="button"
                         @click="toggleFavorite(item.book, item.chapter, item.verse, item.verse_text)"
                         class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-200 dark:border-gray-700 text-xs cursor-pointer"
-                        :class="item.is_favorite ? 'bg-amber-100 text-amber-500' : 'bg-white dark:bg-gray-800 text-slate-400'"
+                        :class="item.is_favorite ? 'bg-amber-100 text-[#C69214]' : 'bg-white dark:bg-gray-800 text-slate-400'"
                         title="Alternar favorito ⭐">
                   <i class="fa-star" :class="item.is_favorite ? 'fa-solid' : 'fa-regular'"></i>
                 </button>
                 <button type="button" @click="deleteSavedVerse(item)"
-                        class="w-7 h-7 rounded-lg flex items-center justify-center border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 hover:bg-rose-100 text-xs cursor-pointer"
+                        class="w-7 h-7 rounded-lg flex items-center justify-center border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 text-xs cursor-pointer"
                         title="Eliminar de guardados">
                   <i class="fa-solid fa-trash-can text-[11px]"></i>
                 </button>
               </div>
               <button type="button"
                       @click="q = ''; singleVerseMode = false; abrir({ book: item.book, chapter: item.chapter, verse: item.verse }, false); showSavedPanel = false;"
-                      class="rounded-lg bg-[#2a3d1f] hover:bg-emerald-800 text-white px-2.5 py-1 text-[11px] font-bold cursor-pointer transition">
-                Ir al versículo
+                      class="rounded-lg bg-[#0E6826] hover:bg-[#094A1B] text-white px-2.5 py-1.5 text-[11px] font-bold cursor-pointer transition whitespace-nowrap">
+                Ir / Editar aquí
               </button>
             </div>
           </div>
@@ -1528,7 +1571,7 @@
     <div class="rounded-3xl bg-white dark:bg-gray-800/95 border border-slate-200/80 dark:border-gray-700/80 p-5 sm:p-7 shadow-sm mt-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-[#2a3d1f] dark:text-[#8aa446]" x-text="tituloCap"></h2>
+          <h2 class="text-xl sm:text-2xl font-black text-[#0E6826] dark:text-[#FFDA65]" x-text="tituloCap"></h2>
           <div class="text-xs text-gray-500 dark:text-gray-400" x-show="versiculos.length">
             <span x-text="versiculos.length"></span> versículos
           </div>
@@ -1590,56 +1633,83 @@
                 <span x-text="isFavorite(libro, cap, v.n) ? 'Favorito' : 'Guardar'"></span>
               </button>
 
-              {{-- Botón añadir fecha de estudio --}}
+              {{-- Botón añadir nota o fecha de estudio --}}
               <button type="button"
                       @click="openDateEditor(libro, cap, v.n)"
                       class="chip text-xs cursor-pointer"
-                      :class="getStudyDates(libro, cap, v.n).length ? '!bg-emerald-50 !border-emerald-300 dark:!bg-emerald-950/50 dark:!border-emerald-700' : ''"
-                      title="Registrar fecha(s) de estudio junto a este versículo">
-                <i class="fa-regular fa-calendar-plus text-emerald-700 dark:text-emerald-400"></i>
-                <span>Fecha</span>
+                      :class="(getStudyDates(libro, cap, v.n).length || notes[`${libro}-${cap}-${v.n}`]) ? '!bg-[#EAF5EC] !border-[#0E6826]/40 dark:!bg-[#0E6826]/30' : ''"
+                      title="Agregar nota personal (500 car.) o fecha(s) de estudio">
+                <i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65]"></i>
+                <span>Nota / Fecha</span>
               </button>
 
-              {{-- Paleta de colores para subrayar --}}
+              {{-- Paleta de colores corporativa para subrayar --}}
               <div class="flex items-center gap-1.5 sm:ml-auto border-l pl-2 border-gray-200 dark:border-gray-700">
-                <button type="button" class="color-dot bg-yellow-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'yellow' ? 'ring-2 ring-offset-1 ring-amber-500 scale-110' : ''" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, v.n, 'yellow', v.t)"></button>
-                <button type="button" class="color-dot bg-green-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'green' ? 'ring-2 ring-offset-1 ring-emerald-500 scale-110' : ''" title="Promesa (Verde)" @click="setHighlight(libro, cap, v.n, 'green', v.t)"></button>
-                <button type="button" class="color-dot bg-blue-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'blue' ? 'ring-2 ring-offset-1 ring-blue-500 scale-110' : ''" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, v.n, 'blue', v.t)"></button>
-                <button type="button" class="color-dot bg-red-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'red' ? 'ring-2 ring-offset-1 ring-rose-500 scale-110' : ''" title="Mandato (Rojo)" @click="setHighlight(libro, cap, v.n, 'red', v.t)"></button>
-                <button type="button" class="color-dot bg-orange-400" :class="highlights[`${libro}-${cap}-${v.n}`] === 'orange' ? 'ring-2 ring-offset-1 ring-orange-500 scale-110' : ''" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, v.n, 'orange', v.t)"></button>
+                <button type="button" class="color-dot bg-[#D4A017]" :class="highlights[`${libro}-${cap}-${v.n}`] === 'yellow' ? 'ring-2 ring-offset-1 ring-[#D4A017] scale-110' : ''" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, v.n, 'yellow', v.t)"></button>
+                <button type="button" class="color-dot bg-[#0E6826]" :class="highlights[`${libro}-${cap}-${v.n}`] === 'green' ? 'ring-2 ring-offset-1 ring-[#0E6826] scale-110' : ''" title="Promesa (Verde)" @click="setHighlight(libro, cap, v.n, 'green', v.t)"></button>
+                <button type="button" class="color-dot bg-[#0038B8]" :class="highlights[`${libro}-${cap}-${v.n}`] === 'blue' ? 'ring-2 ring-offset-1 ring-[#0038B8] scale-110' : ''" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, v.n, 'blue', v.t)"></button>
+                <button type="button" class="color-dot bg-rose-700" :class="highlights[`${libro}-${cap}-${v.n}`] === 'red' ? 'ring-2 ring-offset-1 ring-rose-700 scale-110' : ''" title="Mandato (Rojo)" @click="setHighlight(libro, cap, v.n, 'red', v.t)"></button>
+                <button type="button" class="color-dot bg-orange-600" :class="highlights[`${libro}-${cap}-${v.n}`] === 'orange' ? 'ring-2 ring-offset-1 ring-orange-600 scale-110' : ''" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, v.n, 'orange', v.t)"></button>
                 <button type="button" class="w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-[10px] hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(libro, cap, v.n, null, v.t)">×</button>
               </div>
             </div>
 
-            {{-- Etiquetas visibles de fechas de estudio y nota --}}
-            <template x-if="getStudyDates(libro, cap, v.n).length > 0 || activeDateVerseKey === `${libro}-${cap}-${v.n}`">
+            {{-- Etiquetas visibles de fechas de estudio, nota guardada y editor inline (500 car.) --}}
+            <template x-if="getStudyDates(libro, cap, v.n).length > 0 || notes[`${libro}-${cap}-${v.n}`] || activeDateVerseKey === `${libro}-${cap}-${v.n}`">
               <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-gray-700/70 space-y-2">
-                <div class="flex flex-wrap items-center gap-1.5">
+                <div x-show="getStudyDates(libro, cap, v.n).length > 0" class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">
-                    <i class="fa-regular fa-calendar-check text-emerald-600 dark:text-emerald-400"></i> Estudiado:
+                    <i class="fa-regular fa-calendar-check text-[#0E6826] dark:text-[#FFDA65]"></i> Estudiado:
                   </span>
                   <template x-for="d in getStudyDates(libro, cap, v.n)" :key="`${v.n}-${d}`">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAF5EC] dark:bg-[#0E6826]/30 text-[#0E6826] dark:text-emerald-200 border border-[#0E6826]/20">
                       <span x-text="formatDateChip(d)"></span>
-                      <button type="button" @click="removeStudyDate(libro, cap, v.n, d, v.t)" class="text-emerald-600 hover:text-rose-600 dark:text-emerald-300 cursor-pointer" title="Quitar fecha">&times;</button>
+                      <button type="button" @click="removeStudyDate(libro, cap, v.n, d, v.t)" class="text-[#0E6826] hover:text-rose-700 dark:text-emerald-200 cursor-pointer" title="Quitar fecha">&times;</button>
                     </span>
                   </template>
                 </div>
 
-                {{-- Editor inline de fecha + nota --}}
-                <div x-show="activeDateVerseKey === `${libro}-${cap}-${v.n}`" class="flex flex-wrap items-center gap-2 bg-slate-50 dark:bg-gray-900/70 p-2.5 rounded-xl border border-slate-200 dark:border-gray-700">
-                  <input type="date" x-model="activeDateValue" class="rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1 text-xs">
-                  <button type="button" @click="addStudyDate(libro, cap, v.n, v.t, activeDateValue)"
-                          class="rounded-lg bg-[#2a3d1f] hover:bg-emerald-800 text-white px-2.5 py-1 text-xs font-bold cursor-pointer">
-                    + Guardar fecha
+                {{-- Nota visible cuando ya está guardada --}}
+                <div x-show="notes[`${libro}-${cap}-${v.n}`] && activeDateVerseKey !== `${libro}-${cap}-${v.n}`"
+                     class="rounded-xl bg-slate-50 dark:bg-gray-900/70 border border-slate-200/80 dark:border-gray-700 px-3 py-2 text-xs text-slate-700 dark:text-slate-200 flex items-start justify-between gap-2">
+                  <div>
+                    <i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1.5"></i>
+                    <span x-text="notes[`${libro}-${cap}-${v.n}`]"></span>
+                  </div>
+                  <button type="button" @click="openDateEditor(libro, cap, v.n)" class="text-[11px] font-bold text-[#0038B8] dark:text-[#FFDA65] hover:underline shrink-0 cursor-pointer">
+                    Editar
                   </button>
-                  <input type="text" x-model="activeNoteText" placeholder="Nota opcional de estudio…" maxlength="2000"
-                         class="flex-1 min-w-[160px] rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1 text-xs">
-                  <button type="button" @click="saveVerseNote(libro, cap, v.n, v.t, activeNoteText)"
-                          class="rounded-lg bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 text-xs font-semibold cursor-pointer">
-                    Guardar nota
-                  </button>
-                  <button type="button" @click="activeDateVerseKey = null" class="text-xs text-slate-400 hover:text-slate-700 px-1 cursor-pointer">Cerrar</button>
+                </div>
+
+                {{-- Editor inline de nota (500 caracteres) + fechas --}}
+                <div x-show="activeDateVerseKey === `${libro}-${cap}-${v.n}`" class="space-y-2.5 bg-slate-50 dark:bg-gray-900/70 p-3 rounded-xl border border-slate-200 dark:border-gray-700">
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                      <span><i class="fa-regular fa-note-sticky text-[#0038B8] dark:text-[#FFDA65] mr-1"></i> Nota personal sobre este versículo</span>
+                      <span class="font-mono" :class="(activeNoteText || '').length >= 480 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'"
+                            x-text="(activeNoteText || '').length + ' / 500'"></span>
+                    </div>
+                    <textarea x-model="activeNoteText" maxlength="500" rows="2"
+                              placeholder="Escribe tu reflexión, explicación o aplicación (máximo 500 caracteres)…"
+                              class="w-full rounded-xl border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:border-[#0E6826] focus:ring-[#0E6826]"></textarea>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <input type="date" x-model="activeDateValue" class="rounded-lg border border-slate-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1 text-xs">
+                      <button type="button" @click="addStudyDate(libro, cap, v.n, v.t, activeDateValue)"
+                              class="rounded-lg bg-[#0E6826] hover:bg-[#094A1B] text-white px-2.5 py-1 text-xs font-bold cursor-pointer">
+                        + Guardar fecha
+                      </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" @click="saveVerseNote(libro, cap, v.n, v.t, activeNoteText)"
+                              class="rounded-lg bg-[#0038B8] hover:bg-[#002D96] text-white px-3 py-1 text-xs font-bold cursor-pointer">
+                        Guardar nota
+                      </button>
+                      <button type="button" @click="activeDateVerseKey = null" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white px-1 cursor-pointer">Cerrar</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </template>
@@ -1717,8 +1787,8 @@
       </div>
       
       <!-- Coincidencia exacta -->
-      <div x-show="resultado.exact_match" class="mb-4 p-4 border border-[#8aa446]/60 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-2xl">
-        <h4 class="text-md font-bold text-[#2a3d1f] dark:text-[#8aa446] flex items-center gap-1.5">
+      <div x-show="resultado.exact_match" class="mb-4 p-4 border border-[#0E6826]/30 bg-[#EAF5EC]/70 dark:bg-[#0E6826]/20 rounded-2xl">
+        <h4 class="text-md font-bold text-[#0E6826] dark:text-[#FFDA65] flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
           </svg>
@@ -1803,11 +1873,11 @@
           <div class="flex gap-2 flex-wrap items-center">
             <!-- Paleta de colores para subrayar en visor centrado -->
             <div class="flex items-center gap-1 border-r pr-2 border-gray-200 dark:border-gray-700">
-              <button class="color-dot bg-yellow-400 color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'yellow', focusVerse()?.t)"></button>
-              <button class="color-dot bg-green-400 color-dot-lg" title="Promesa (Verde)" @click="setHighlight(libro, cap, focusVerse()?.n, 'green', focusVerse()?.t)"></button>
-              <button class="color-dot bg-blue-400 color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, focusVerse()?.n, 'blue', focusVerse()?.t)"></button>
-              <button class="color-dot bg-red-400 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'red', focusVerse()?.t)"></button>
-              <button class="color-dot bg-orange-400 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, focusVerse()?.n, 'orange', focusVerse()?.t)"></button>
+              <button class="color-dot bg-[#D4A017] color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'yellow', focusVerse()?.t)"></button>
+              <button class="color-dot bg-[#0E6826] color-dot-lg" title="Promesa (Verde)" @click="setHighlight(libro, cap, focusVerse()?.n, 'green', focusVerse()?.t)"></button>
+              <button class="color-dot bg-[#0038B8] color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(libro, cap, focusVerse()?.n, 'blue', focusVerse()?.t)"></button>
+              <button class="color-dot bg-rose-700 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(libro, cap, focusVerse()?.n, 'red', focusVerse()?.t)"></button>
+              <button class="color-dot bg-orange-600 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(libro, cap, focusVerse()?.n, 'orange', focusVerse()?.t)"></button>
               <button class="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-xs hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(libro, cap, focusVerse()?.n, null, focusVerse()?.t)">×</button>
             </div>
             <button type="button" class="chip"
@@ -1916,11 +1986,11 @@
           <div class="single-verse-actions flex items-center">
             <!-- Paleta de colores para subrayar en visor individual -->
             <div class="flex items-center gap-1 border-r pr-2 border-gray-200 dark:border-gray-700 mr-2">
-              <button class="color-dot bg-yellow-400 color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'yellow', currentSingleVerse?.text)"></button>
-              <button class="color-dot bg-green-400 color-dot-lg" title="Promesa (Verde)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'green', currentSingleVerse?.text)"></button>
-              <button class="color-dot bg-blue-400 color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'blue', currentSingleVerse?.text)"></button>
-              <button class="color-dot bg-red-400 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'red', currentSingleVerse?.text)"></button>
-              <button class="color-dot bg-orange-400 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'orange', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-[#D4A017] color-dot-lg" title="Cuando Dios habla (Amarillo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'yellow', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-[#0E6826] color-dot-lg" title="Promesa (Verde)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'green', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-[#0038B8] color-dot-lg" title="Pueblo de tez brillante (Azul)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'blue', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-rose-700 color-dot-lg" title="Mandato (Rojo)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'red', currentSingleVerse?.text)"></button>
+              <button class="color-dot bg-orange-600 color-dot-lg" title="Se refiere al Mesías (Naranja)" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, 'orange', currentSingleVerse?.text)"></button>
               <button class="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-600 border border-gray-400 flex items-center justify-center text-xs hover:scale-125 transition cursor-pointer" title="Quitar subrayado" @click="setHighlight(currentSingleVerse?.book, currentSingleVerse?.chapter, currentSingleVerse?.verse, null, currentSingleVerse?.text)">×</button>
             </div>
             <button type="button" class="chip mr-1.5"
@@ -1992,23 +2062,23 @@
       <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Significado de colores</h4>
       <div class="space-y-3">
         <div class="flex items-center gap-3">
-          <div class="w-3.5 h-3.5 rounded-full bg-yellow-400 flex-shrink-0"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#D4A017] flex-shrink-0"></div>
           <span class="text-xs text-gray-600 dark:text-gray-300">Cuando Dios habla</span>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-3.5 h-3.5 rounded-full bg-green-400 flex-shrink-0"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#0E6826] flex-shrink-0"></div>
           <span class="text-xs text-gray-600 dark:text-gray-300">Promesa</span>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-3.5 h-3.5 rounded-full bg-blue-400 flex-shrink-0"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#0038B8] flex-shrink-0"></div>
           <span class="text-xs text-gray-600 dark:text-gray-300">Relacionado al pueblo negro (tez brillante)</span>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-3.5 h-3.5 rounded-full bg-red-400 flex-shrink-0"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-rose-700 flex-shrink-0"></div>
           <span class="text-xs text-gray-600 dark:text-gray-300">Mandato</span>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-3.5 h-3.5 rounded-full bg-orange-400 flex-shrink-0"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-orange-600 flex-shrink-0"></div>
           <span class="text-xs text-gray-600 dark:text-gray-300">Se refiere al Mesías</span>
         </div>
       </div>
@@ -2089,7 +2159,13 @@ function biblia() {
     currentUserId: @json(auth()->check() && auth()->user()?->hasVerifiedEmail() ? auth()->id() : null),
     savedVerses: [],
     showSavedPanel: false,
-    savedFilter: 'all',
+    savedLayout: localStorage.getItem('biblia-saved-layout') || 'rows',
+    savedSearch: '',
+    savedColorFilter: '',
+    savedOnlyFav: false,
+    savedOnlyDates: false,
+    savedOnlyNotes: false,
+    savedSort: 'recent',
     highlights: {},      // {"libro-cap-vers": "color"}
     favorites: {},       // {"libro-cap-vers": true}
     studyDates: {},      // {"libro-cap-vers": ["YYYY-MM-DD", ...]}
@@ -2099,11 +2175,29 @@ function biblia() {
     activeNoteText: '',
     searchHistory: [],   // [{term: "palabra", count: 1}]
 
+    setSavedLayout(mode) {
+      this.savedLayout = mode;
+      try { localStorage.setItem('biblia-saved-layout', mode); } catch (_) {}
+    },
     get filteredSavedVerses() {
-      if (this.savedFilter === 'favorites') return this.savedVerses.filter(v => v.is_favorite);
-      if (this.savedFilter === 'dates') return this.savedVerses.filter(v => Array.isArray(v.study_dates) && v.study_dates.length > 0);
-      if (this.savedFilter === 'colors') return this.savedVerses.filter(v => Boolean(v.color));
-      return this.savedVerses;
+      const q = (this.savedSearch || '').trim().toLowerCase();
+      let list = this.savedVerses.filter((v) => {
+        if (this.savedOnlyFav && !v.is_favorite) return false;
+        if (this.savedOnlyDates && !(Array.isArray(v.study_dates) && v.study_dates.length > 0)) return false;
+        if (this.savedOnlyNotes && !(v.note && v.note.trim() !== '')) return false;
+        if (this.savedColorFilter && v.color !== this.savedColorFilter) return false;
+        if (q) {
+          const hay = `${v.pretty_ref || ''} ${v.verse_text || ''} ${v.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (this.savedSort === 'bible') {
+        list = [...list].sort((a, b) => (a.book || '').localeCompare(b.book || '') || (a.chapter - b.chapter) || (a.verse - b.verse));
+      } else if (this.savedSort === 'favorites_first') {
+        list = [...list].sort((a, b) => (Number(b.is_favorite) - Number(a.is_favorite)));
+      }
+      return list;
     },
     
     // Estado de precarga offline
@@ -3398,7 +3492,7 @@ function biblia() {
     saveVerseNote(libro, cap, vers, verseText, noteText) {
       if (!this.isAuthenticated) return;
       const key = `${libro}-${cap}-${vers}`;
-      const clean = (noteText || '').trim();
+      const clean = (noteText || '').trim().slice(0, 500);
       if (clean) {
         this.notes = { ...this.notes, [key]: clean };
       } else {

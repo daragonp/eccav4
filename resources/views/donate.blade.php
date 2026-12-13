@@ -66,18 +66,16 @@
         }
      }">
 
-  {{-- Tarjeta principal: Mensaje de invitación + Imagen adjunta Bre-B --}}
-  <section class="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#1f3216] via-[#2a3d1f] to-emerald-950 text-white shadow-2xl border border-amber-400/30">
-    {{-- Decoración sutil --}}
-    <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
-    <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none"></div>
+  {{-- Tarjeta principal: Mensaje de invitación + Imagen adjunta Bre-B (Identidad Corporativa #0E6826 / #0038B8 / #FFDA65) --}}
+  <section class="relative overflow-hidden rounded-3xl bg-[#0E6826] text-white shadow-lg border border-[#094A1B]">
+    <div class="h-1.5 w-full bg-linear-to-r from-[#094A1B] via-[#0038B8] to-[#FFDA65]"></div>
 
     <div class="relative z-10 p-6 sm:p-10 space-y-8">
       {{-- Mensaje de invitación a donar para compartir --}}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-5">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
-            <i class="fa-solid fa-heart text-amber-300"></i>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFDA65] text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-heart text-[#FFDA65]"></i>
             {{ $heroBadge }}
           </span>
 
@@ -85,13 +83,13 @@
             {{ $heroTitle }}
           </h2>
 
-          <p class="text-sm sm:text-base text-emerald-100/95 leading-relaxed">
+          <p class="text-sm sm:text-base text-white/90 leading-relaxed">
             {{ $heroDescription }}
           </p>
 
-          <blockquote class="rounded-2xl bg-black/25 border-l-4 border-amber-400 p-4 text-sm text-amber-100/95 italic">
+          <blockquote class="rounded-2xl bg-[#094A1B] border-l-4 border-[#FFDA65] p-4 text-sm text-white/95 italic">
             {{ $verseText }}
-            <footer class="mt-2 not-italic font-bold text-amber-300 text-xs uppercase tracking-wider">
+            <footer class="mt-2 not-italic font-bold text-[#FFDA65] text-xs uppercase tracking-wider">
               {{ $verseReference }}
             </footer>
           </blockquote>
@@ -102,14 +100,14 @@
           <a href="{{ $campaignImage }}"
              data-lightbox="donate-breb"
              data-title="Dona a Llave Bre-B {{ $brebKey }} — Ministerio Emancipación"
-             class="block group relative rounded-2xl overflow-hidden shadow-2xl ring-2 ring-amber-400/50 hover:ring-amber-300 transition-all duration-300 bg-amber-400/10">
+             class="block group relative rounded-2xl overflow-hidden shadow-md ring-1 ring-white/25 hover:ring-[#FFDA65] transition-all duration-300 bg-[#094A1B]">
             <img src="{{ $campaignImage }}"
                  alt="Dona a Llave Bre-B {{ $brebKey }} — Intercede, comparte y dona por el Ministerio Emancipación"
                  class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                  loading="eager"
                  decoding="async">
-            <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 opacity-90 group-hover:opacity-100 transition">
-              <i class="fa-solid fa-magnifying-glass-plus text-amber-300"></i>
+            <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 opacity-90 group-hover:opacity-100 transition">
+              <i class="fa-solid fa-magnifying-glass-plus text-[#FFDA65]"></i>
               Ampliar imagen
             </span>
           </a>
@@ -119,51 +117,51 @@
       {{-- Sección de pago: Llave Bre-B + Escaneo QR verificado contra alteraciones --}}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {{-- Panel izquierdo: Llave Bre-B interactiva --}}
-        <div class="lg:col-span-7 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <div class="lg:col-span-7 rounded-2xl bg-[#094A1B]/85 border border-white/15 p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div class="space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#FFDA65]">
               Llave Bre-B Oficial (Transferencia inmediata en Colombia)
             </p>
             <div class="flex flex-wrap items-center gap-3">
               <span class="text-2xl sm:text-3xl font-black tracking-wide text-white font-mono select-all">
                 {{ $brebKey }}
               </span>
-              <span class="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-100 border border-emerald-400/40">
-                <i class="fa-solid fa-shield-halved text-emerald-300"></i>
+              <span class="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/20">
+                <i class="fa-solid fa-shield-halved text-[#FFDA65]"></i>
                 Titular: {{ $brebHolder }}
               </span>
             </div>
-            <p class="text-xs text-emerald-100/85 leading-relaxed">
-              Al transferir o escanear el código QR desde tu app bancaria, verifica siempre en pantalla que la llave de destino sea <strong class="text-amber-300 font-mono">{{ $brebKey }}</strong> antes de confirmar.
+            <p class="text-xs text-white/85 leading-relaxed">
+              Al transferir o escanear el código QR desde tu app bancaria, verifica siempre en pantalla que la llave de destino sea <strong class="text-[#FFDA65] font-mono">{{ $brebKey }}</strong> antes de confirmar.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
             <button type="button"
                     @click="copyKey()"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-bold px-5 py-3 text-sm shadow-lg transition active:scale-95 cursor-pointer">
-              <i class="fa-solid" :class="copied ? 'fa-check text-emerald-800' : 'fa-copy'"></i>
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-5 py-3 text-sm shadow-sm transition active:scale-95 cursor-pointer border border-white/20">
+              <i class="fa-solid" :class="copied ? 'fa-check text-[#FFDA65]' : 'fa-copy text-[#FFDA65]'"></i>
               <span x-text="copied ? '¡Llave copiada!' : 'Copiar llave {{ $brebKey }}'"></span>
             </button>
 
             <button type="button"
                     @click="sharePage()"
                     class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 text-sm border border-white/25 transition active:scale-95 cursor-pointer">
-              <i class="fa-solid" :class="shared ? 'fa-check text-amber-300' : 'fa-share-nodes'"></i>
+              <i class="fa-solid" :class="shared ? 'fa-check text-[#FFDA65]' : 'fa-share-nodes'"></i>
               <span x-text="shared ? '¡Enlace copiado!' : 'Compartir'"></span>
             </button>
           </div>
         </div>
 
         {{-- Panel derecho: Código QR Bre-B protegido con verificación SHA-256 --}}
-        <div class="lg:col-span-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3">
+        <div class="lg:col-span-5 rounded-2xl bg-[#094A1B]/85 border border-white/15 p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3">
           @if ($qrVerified)
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold uppercase tracking-wider">
-              <i class="fa-solid fa-lock text-emerald-300"></i>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-lock text-[#FFDA65]"></i>
               QR Bre-B Verificado (SHA-256)
             </div>
 
-            <div x-show="!qrCompromised" class="bg-white p-3 rounded-2xl shadow-xl ring-2 ring-amber-400/50">
+            <div x-show="!qrCompromised" class="bg-white p-3 rounded-2xl shadow-md border border-slate-200">
               <img id="brebOfficialQrImg"
                    src="{{ $brebQr['data_uri'] }}"
                    data-integrity-sha256="{{ $brebQr['sha256'] }}"
@@ -173,30 +171,30 @@
             </div>
 
             <div x-show="qrCompromised" x-cloak class="rounded-xl bg-rose-950/70 border border-rose-400/50 p-4 text-xs text-rose-100">
-              <i class="fa-solid fa-triangle-exclamation text-amber-300 text-base mb-1 block"></i>
+              <i class="fa-solid fa-triangle-exclamation text-[#FFDA65] text-base mb-1 block"></i>
               Se detectó una alteración en el navegador sobre la imagen QR y fue ocultada por tu seguridad. Usa la llave verificada <strong class="font-mono">{{ $brebKey }}</strong>.
             </div>
 
-            <p class="text-[11px] text-emerald-100/80 leading-snug">
+            <p class="text-[11px] text-white/80 leading-snug">
               Escanea desde tu app bancaria compatible con <strong>Bre-B</strong>.<br>
-              Huella digital: <span class="font-mono text-amber-200">{{ substr($brebQr['sha256'], 0, 12) }}…</span>
+              Huella digital: <span class="font-mono text-[#FFDA65]">{{ substr($brebQr['sha256'], 0, 12) }}…</span>
             </p>
           @elseif ($qrTampered)
             <div class="rounded-xl bg-rose-950/70 border border-rose-400/50 p-4 space-y-2 text-xs text-rose-100">
-              <i class="fa-solid fa-shield-exclamation text-amber-300 text-2xl"></i>
+              <i class="fa-solid fa-shield-exclamation text-[#FFDA65] text-2xl"></i>
               <div class="font-bold text-sm text-white">QR bloqueado por verificación de integridad</div>
               <p class="leading-relaxed">
-                Por protección antifraude, no mostramos el código QR si su firma SHA-256 en servidor no coincide. Dona de forma segura usando la llave oficial <strong class="font-mono text-amber-300">{{ $brebKey }}</strong>.
+                Por protección antifraude, no mostramos el código QR si su firma SHA-256 en servidor no coincide. Dona de forma segura usando la llave oficial <strong class="font-mono text-[#FFDA65]">{{ $brebKey }}</strong>.
               </p>
             </div>
           @else
-            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-[#FFDA65]">
               <i class="fa-solid fa-qrcode text-2xl"></i>
             </div>
             <div class="space-y-1">
               <div class="text-sm font-bold text-white">Escaneo QR Bre-B protegido</div>
-              <p class="text-xs text-emerald-100/85 leading-relaxed max-w-xs">
-                Para evitar suplantaciones, el código QR oficial emitido por el banco solo se habilita tras ser fijado y verificado por hash <strong>SHA-256</strong> en el servidor. Mientras tanto, transfiere directo con la llave <strong class="font-mono text-amber-300">{{ $brebKey }}</strong>.
+              <p class="text-xs text-white/85 leading-relaxed max-w-xs">
+                Para evitar suplantaciones, el código QR oficial emitido por el banco solo se habilita tras ser fijado y verificado por hash <strong>SHA-256</strong> en el servidor. Mientras tanto, transfiere directo con la llave <strong class="font-mono text-[#FFDA65]">{{ $brebKey }}</strong>.
               </p>
             </div>
           @endif
@@ -208,7 +206,7 @@
   {{-- Guía rápida en 3 pasos --}}
   <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
     <div class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-      <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 flex items-center justify-center font-black text-lg mb-4">
+      <div class="w-11 h-11 rounded-xl bg-[#0E6826]/10 dark:bg-[#0E6826]/30 text-[#0E6826] dark:text-[#FFDA65] flex items-center justify-center font-black text-lg mb-4">
         1
       </div>
       <h3 class="font-bold text-gray-900 dark:text-white mb-1.5">Abre tu app bancaria</h3>
@@ -218,17 +216,17 @@
     </div>
 
     <div class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-      <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black text-lg mb-4">
+      <div class="w-11 h-11 rounded-xl bg-[#0038B8]/10 dark:bg-[#0038B8]/30 text-[#0038B8] dark:text-blue-300 flex items-center justify-center font-black text-lg mb-4">
         2
       </div>
       <h3 class="font-bold text-gray-900 dark:text-white mb-1.5">Escanea el QR o usa la llave</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-        Elige pagar con <strong>QR Bre-B</strong> o ingresa la llave <strong class="font-mono text-emerald-700 dark:text-emerald-300">{{ $brebKey }}</strong>, verifica el titular y confirma tu aporte.
+        Elige pagar con <strong>QR Bre-B</strong> o ingresa la llave <strong class="font-mono text-[#0E6826] dark:text-[#FFDA65]">{{ $brebKey }}</strong>, verifica el titular y confirma tu aporte.
       </p>
     </div>
 
     <div class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-      <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 flex items-center justify-center font-black text-lg mb-4">
+      <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-[#9A6E08] dark:text-[#FFDA65] flex items-center justify-center font-black text-lg mb-4">
         3
       </div>
       <h3 class="font-bold text-gray-900 dark:text-white mb-1.5">Comparte e intercede</h3>
@@ -338,7 +336,7 @@
 
       <div class="md:col-span-2 flex justify-end">
         <button type="submit"
-                class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
+                class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-[#0A521D] text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
           <i class="fa-solid fa-paper-plane"></i>
           <span>Registrar comprobante y oración</span>
         </button>
@@ -387,7 +385,7 @@
                class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white">
       </div>
       <div class="md:col-span-2 flex justify-end">
-        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
+        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-5 py-2.5 text-sm shadow-sm transition cursor-pointer">
           <i class="fa-solid fa-lock"></i>
           <span>Continuar a PayU</span>
         </button>

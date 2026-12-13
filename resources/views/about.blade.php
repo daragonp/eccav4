@@ -44,7 +44,7 @@
 
   {{-- Banner principal de versión --}}
   <div class="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-900 via-slate-900 to-slate-950 p-6 sm:p-8 text-white shadow-2xl border border-emerald-800/40">
-    <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-[#0038B8]/8 blur-3xl pointer-events-none"></div>
     <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-yellow-500/10 blur-3xl pointer-events-none"></div>
 
     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
@@ -101,7 +101,7 @@
 
         <div class="mt-4 pt-3 border-t border-white/10">
           @if($commitUrl)
-            <a href="{{ $commitUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow">
+            <a href="{{ $commitUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl text-xs font-semibold bg-[#0E6826] hover:bg-[#094A1B] text-white transition shadow">
               <i class="fa-solid fa-arrow-up-right-from-square"></i>
               <span>Ver commit en GitHub</span>
             </a>

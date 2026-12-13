@@ -51,7 +51,7 @@
         </div>
       </div>
 
-      <aside class="lg:col-span-4 rounded-3xl bg-linear-to-br from-[#2a3d1f] to-emerald-900 text-white p-6 sm:p-7 shadow-lg flex flex-col justify-between gap-5">
+      <aside class="lg:col-span-4 rounded-3xl bg-linear-to-br from-[#0E6826] to-[#094A1B] text-white p-6 sm:p-7 shadow-lg flex flex-col justify-between gap-5">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Contacto directo</span>
           <h3 class="text-xl font-black">¿Quieres sumarte al equipo?</h3>
@@ -62,7 +62,7 @@
 
         <div class="space-y-3">
           <a href="mailto:radio@emancipacioncristianaafro.org"
-             class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-3 text-sm transition">
+             class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-4 py-3 text-sm transition">
             <i class="fa-solid fa-envelope"></i>
             <span>Enviar correo</span>
           </a>

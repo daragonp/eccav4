@@ -17,7 +17,7 @@
     <tr>
       <td align="center">
         <a href="{{ $verifyUrl }}"
-           style="display:inline-block;background-color:#2a3d1f;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;box-shadow:0 4px 12px rgba(42,61,31,0.25);">
+           style="display:inline-block;background-color:#0E6826;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;box-shadow:0 4px 12px rgba(42,61,31,0.25);">
           Activar mi cuenta ahora
         </a>
       </td>
@@ -33,6 +33,6 @@
 
   <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;word-break:break-all;">
     Si el botón no funciona, copia y pega este enlace en tu navegador:<br>
-    <a href="{{ $verifyUrl }}" style="color:#2a3d1f;">{{ $verifyUrl }}</a>
+    <a href="{{ $verifyUrl }}" style="color:#0E6826;">{{ $verifyUrl }}</a>
   </p>
 @endsection

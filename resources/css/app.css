@@ -1,8 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
 
 :root {
-  --green-dark: #2a3d1f;
-  --green-light: #8aa446;
+  --green-dark: #0e6826;
+  --green-light: #167a31;
+  --brand-blue: #0038b8;
+  --brand-gold: #c69214;
   --white: #fff;
 }
 
@@ -341,7 +343,7 @@ ul>li {
     height: auto;
     max-height: 500px;
     border: 3px solid;
-    border-color: #2a3d1f;
+    border-color: #0e6826;
     border-radius: 5px;
 }
 
@@ -358,14 +360,14 @@ ul>li {
 
 .month-badge {
     display: inline-block;
-    background-color: #2a3d1f;
+    background-color: #0e6826;
     color: white;
     padding: 0.4rem 1rem;
     border-radius: 25px;
     font-size: 1.1rem;
     font-weight: 700;
     margin: 1.5rem 0 1rem;
-    border: 2px solid #8aa446;
+    border: 2px solid #0038b8;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 

@@ -164,10 +164,19 @@ class UserBibleVerseController extends Controller
         $onlyFavorites = $request->boolean('favorites');
         $onlyWithDates = $request->boolean('has_dates');
         $onlyWithColor = $request->boolean('has_color');
+        $onlyWithNote = $request->boolean('has_note');
         $dateFilter = trim((string) $request->query('date', ''));
         $q = trim((string) $request->query('q', ''));
+        $sort = trim((string) $request->query('sort', 'recent'));
 
-        $query = $request->user()->bibleVerses()->orderByDesc('updated_at');
+        $query = $request->user()->bibleVerses();
+
+        match ($sort) {
+            'oldest' => $query->orderBy('updated_at'),
+            'bible'  => $query->orderBy('book')->orderBy('chapter')->orderBy('verse'),
+            'favorites_first' => $query->orderByDesc('is_favorite')->orderByDesc('updated_at'),
+            default  => $query->orderByDesc('updated_at'),
+        };
 
         if ($onlyFavorites) {
             $query->where('is_favorite', true);
@@ -181,6 +190,10 @@ class UserBibleVerseController extends Controller
 
         if ($onlyWithColor) {
             $query->whereNotNull('color');
+        }
+
+        if ($onlyWithNote) {
+            $query->whereNotNull('note')->where('note', '!=', '');
         }
 
         if (in_array($colorFilter, array_keys(UserBibleVerse::COLORS), true)) {
@@ -209,6 +222,7 @@ class UserBibleVerseController extends Controller
             'favorites' => $request->user()->bibleVerses()->where('is_favorite', true)->count(),
             'withDates' => $request->user()->bibleVerses()->whereNotNull('study_dates')->where('study_dates', '!=', '[]')->count(),
             'withColor' => $request->user()->bibleVerses()->whereNotNull('color')->count(),
+            'withNotes' => $request->user()->bibleVerses()->whereNotNull('note')->where('note', '!=', '')->count(),
         ];
 
         return view('public.account.verses', [
@@ -218,8 +232,10 @@ class UserBibleVerseController extends Controller
             'onlyFavorites' => $onlyFavorites,
             'onlyWithDates' => $onlyWithDates,
             'onlyWithColor' => $onlyWithColor,
+            'onlyWithNote'  => $onlyWithNote,
             'dateFilter'    => $dateFilter,
             'q'             => $q,
+            'sort'          => $sort,
             'stats'         => $stats,
         ]);
     }

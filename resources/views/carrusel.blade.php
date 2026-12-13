@@ -153,14 +153,14 @@ $inner = ! empty($narrow)
                 case "sky":
                     return "bg-linear-to-br from-sky-950 via-teal-900 to-emerald-950";
                 default:
-                    return "bg-linear-to-br from-[#182811] via-[#2a3d1f] to-emerald-950";
+                    return "bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#0038B8]";
             }
         },
         ctaClasses(theme) {
             if (theme === "gold") {
-                return "bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 text-slate-950 hover:brightness-105 shadow-amber-500/25";
+                return "bg-[#0038B8] hover:bg-[#002D96] text-white shadow-xs";
             }
-            return "bg-linear-to-r from-emerald-600 to-emerald-700 text-white hover:from-emerald-500 hover:to-emerald-600 shadow-emerald-600/25";
+            return "bg-[#0E6826] hover:bg-[#0A521D] text-white shadow-xs";
         },
         hasCaption(slide) {
             return Boolean(slide.badge || slide.title || slide.subtitle || (slide.cta_text && slide.cta_url));
@@ -185,7 +185,7 @@ $inner = ! empty($narrow)
         <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/70 shadow-2xl">
 
             {{-- Barra superior decorativa de acento --}}
-            <div class="h-1 w-full bg-linear-to-r from-[#2a3d1f] via-amber-400 to-[#8aa446]"></div>
+            <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
 
             {{-- Contenedor de Slides --}}
             <div class="relative">
@@ -237,8 +237,8 @@ $inner = ! empty($narrow)
                                     <div :class="themeGradient(slide.theme)"
                                          class="relative min-h-[280px] sm:min-h-[380px] md:min-h-[450px] flex items-center justify-center px-8 sm:px-16 py-12 sm:py-16 text-center text-white overflow-hidden">
                                         {{-- Orbes decorativos --}}
-                                        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
-                                        <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none"></div>
+                                        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#0038B8]/10 blur-3xl pointer-events-none"></div>
+                                        <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#0E6826]/10 blur-3xl pointer-events-none"></div>
 
                                         <div class="relative z-10 max-w-3xl mx-auto space-y-5">
                                             <template x-if="slide.badge">
@@ -409,7 +409,7 @@ $inner = ! empty($narrow)
                                     :aria-label="'Ir al slide ' + (i + 1)"
                                     class="h-2.5 rounded-full transition-all duration-300 cursor-pointer"
                                     :class="i === index
-                                        ? 'w-8 bg-[#2a3d1f] dark:bg-amber-400 shadow-xs'
+                                        ? 'w-8 bg-[#0E6826] dark:bg-[#FFDA65] shadow-xs'
                                         : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-500'">
                             </button>
                         </template>

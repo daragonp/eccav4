@@ -7,8 +7,8 @@
          border-b border-slate-200/70 dark:border-white/10
          transition-all duration-300 ease-in-out">
 
-    {{-- Línea superior de acento de marca --}}
-    <div class="h-0.5 w-full bg-linear-to-r from-[#2a3d1f] via-amber-400 to-[#8aa446]"></div>
+    {{-- Línea superior de acento institucional E.C.C.A --}}
+    <div class="h-0.5 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
 
     <nav x-data="{ open: false, mobileDropdownOpen: null }" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -23,7 +23,7 @@
                          class="h-9 sm:h-10 w-auto transition-transform duration-300 ease-out group-hover:scale-105" />
                     <div class="hidden sm:flex xl:hidden 2xl:flex flex-col leading-none">
                         <span class="text-sm font-black tracking-tight text-slate-900 dark:text-white">E.C.C.A</span>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Tez Brillante</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#0E6826] dark:text-[#FFDA65]">Tez Brillante</span>
                     </div>
                 </a>
             </div>
@@ -32,7 +32,7 @@
             <div class="hidden xl:flex xl:items-center">
                 <div class="flex items-center gap-0.5 rounded-full bg-slate-100/90 dark:bg-white/5 p-1 border border-slate-200/70 dark:border-white/10 shadow-2xs">
                     <a href="{{ url('/') }}"
-                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('/') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('/') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                         Inicio
                     </a>
 
@@ -42,7 +42,7 @@
                                 @click="dd = !dd"
                                 @focus="dd = true"
                                 @blur="setTimeout(() => dd = false, 150)"
-                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer {{ request()->is('mision', 'objetivos', 'declaracion', 'meta', 'mensajero') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap cursor-pointer {{ request()->is('mision', 'objetivos', 'declaracion', 'meta', 'mensajero') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                             <span>Conócenos</span>
                             <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="{ 'rotate-180': dd }" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
@@ -60,51 +60,51 @@
                              class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 rounded-2xl
                                     border border-slate-200/80 dark:border-white/10
                                     bg-white/95 dark:bg-slate-900/95 shadow-2xl backdrop-blur-xl p-2 space-y-0.5 z-50">
-                            <a href="{{ url('mision') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
-                                <i class="fa-solid fa-compass text-xs text-emerald-600 dark:text-emerald-400 w-4 text-center"></i>
+                            <a href="{{ url('mision') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[#EAF5EC] dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-[#FFDA65] transition">
+                                <i class="fa-solid fa-compass text-xs text-[#0E6826] dark:text-[#FFDA65] w-4 text-center"></i>
                                 <span>Misión</span>
                             </a>
-                            <a href="{{ url('objetivos') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
-                                <i class="fa-solid fa-bullseye text-xs text-emerald-600 dark:text-emerald-400 w-4 text-center"></i>
+                            <a href="{{ url('objetivos') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[#EAF5EC] dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-[#FFDA65] transition">
+                                <i class="fa-solid fa-bullseye text-xs text-[#0E6826] dark:text-[#FFDA65] w-4 text-center"></i>
                                 <span>Objetivo</span>
                             </a>
-                            <a href="{{ url('declaracion') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
-                                <i class="fa-solid fa-scroll text-xs text-emerald-600 dark:text-emerald-400 w-4 text-center"></i>
+                            <a href="{{ url('declaracion') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[#EAF5EC] dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-[#FFDA65] transition">
+                                <i class="fa-solid fa-scroll text-xs text-[#0E6826] dark:text-[#FFDA65] w-4 text-center"></i>
                                 <span>Declaración de fe</span>
                             </a>
-                            <a href="{{ url('meta') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
-                                <i class="fa-solid fa-flag-checkered text-xs text-emerald-600 dark:text-emerald-400 w-4 text-center"></i>
+                            <a href="{{ url('meta') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[#EAF5EC] dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-[#FFDA65] transition">
+                                <i class="fa-solid fa-flag-checkered text-xs text-[#0E6826] dark:text-[#FFDA65] w-4 text-center"></i>
                                 <span>Meta</span>
                             </a>
-                            <a href="{{ url('mensajero') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
-                                <i class="fa-solid fa-bolt text-xs text-emerald-600 dark:text-emerald-400 w-4 text-center"></i>
+                            <a href="{{ url('mensajero') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[#EAF5EC] dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-[#FFDA65] transition">
+                                <i class="fa-solid fa-bolt text-xs text-[#0E6826] dark:text-[#FFDA65] w-4 text-center"></i>
                                 <span>Mensajero veloz</span>
                             </a>
                         </div>
                     </div>
 
                     <a href="{{ url('worship-home') }}"
-                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('worship-home') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('worship-home') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                         Palabras de vida
                     </a>
 
                     <a href="{{ url('worship') }}"
-                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('worship*') && !request()->is('worship-home') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('worship*') && !request()->is('worship-home') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                         Culto dominical
                     </a>
 
                     <a href="{{ url('biblia') }}"
-                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('biblia*') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('biblia*') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                         Biblia
                     </a>
 
                     <a href="{{ url('library') }}"
-                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('library*') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('library*') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                         Biblioteca
                     </a>
 
                     <a href="{{ url('lumbrera') }}"
-                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('lumbrera') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-white' }}">
+                       class="px-3 py-1.5 rounded-full text-[15px] font-medium transition-all duration-200 whitespace-nowrap {{ request()->is('lumbrera') ? 'bg-[#0E6826] text-white font-semibold shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-white' }}">
                         Programas
                     </a>
                 </div>
@@ -125,11 +125,11 @@
                     </a>
                 @endif
 
-                {{-- Botón destacado de Donaciones (siempre visible, color distinto) --}}
+                {{-- Botón destacado de Donaciones (Azul institucional #0038B8, sin neón) --}}
                 <a href="{{ route('donate') }}"
-                   class="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-slate-950 shadow-md shadow-amber-500/25 hover:shadow-lg hover:brightness-105 active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('donate*') ? 'ring-2 ring-emerald-700 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
+                   class="inline-flex items-center gap-1.5 rounded-full bg-[#0038B8] hover:bg-[#002D96] px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white shadow-xs active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('donate*') ? 'ring-2 ring-[#0E6826] dark:ring-[#FFDA65] ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
                    aria-label="Ir a Donaciones">
-                    <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
+                    <i class="fa-solid fa-hand-holding-heart text-[#FFDA65]"></i>
                     <span>Donaciones</span>
                 </a>
 
@@ -142,7 +142,7 @@
                         <button type="button"
                                 @click="accOpen = !accOpen"
                                 class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full bg-slate-100/90 dark:bg-white/10 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-white/15 hover:bg-slate-200/80 dark:hover:bg-white/20 transition cursor-pointer text-xs font-bold">
-                            <span class="w-5 h-5 rounded-full bg-[#2a3d1f] dark:bg-[#8aa446] text-white dark:text-slate-950 flex items-center justify-center text-[10px] font-black">
+                            <span class="w-5 h-5 rounded-full bg-[#0E6826] text-white flex items-center justify-center text-[10px] font-black">
                                 {{ strtoupper(mb_substr((string) auth()->user()->name, 0, 1)) }}
                             </span>
                             <span class="hidden md:inline max-w-[95px] truncate">{{ strtok((string) auth()->user()->name, ' ') }}</span>
@@ -182,9 +182,9 @@
                     </div>
                 @else
                     <a href="{{ route('login') }}"
-                       class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-slate-100/90 dark:bg-white/10 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-white/15 hover:bg-slate-200/80 dark:hover:bg-white/20 text-xs font-bold transition whitespace-nowrap shrink-0 {{ request()->is('login', 'register') ? 'ring-2 ring-emerald-700 dark:ring-amber-400' : '' }}"
+                       class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-slate-100/90 dark:bg-white/10 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-white/15 hover:bg-slate-200/80 dark:hover:bg-white/20 text-xs font-bold transition whitespace-nowrap shrink-0 {{ request()->is('login', 'register') ? 'ring-2 ring-[#0E6826] dark:ring-[#FFDA65]' : '' }}"
                        title="Iniciar sesión o registrarse">
-                        <i class="fa-regular fa-user text-emerald-700 dark:text-emerald-400"></i>
+                        <i class="fa-regular fa-user text-[#0E6826] dark:text-[#FFDA65]"></i>
                         <span class="hidden md:inline">Entrar</span>
                     </a>
                 @endauth
@@ -354,32 +354,32 @@
              x-transition:leave-end="opacity-0 -translate-y-2"
              class="xl:hidden border-t border-slate-200/80 dark:border-white/10 mt-1 pt-3 pb-5 max-h-[calc(100vh-5rem)] overflow-y-auto">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                <a href="{{ url('/') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('/') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                <a href="{{ url('/') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('/') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-house w-4 text-center opacity-75"></i>
                     <span>Inicio</span>
                 </a>
 
-                <a href="{{ url('worship-home') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('worship-home') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                <a href="{{ url('worship-home') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('worship-home') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-dove w-4 text-center opacity-75"></i>
                     <span>Palabras de vida</span>
                 </a>
 
-                <a href="{{ url('worship') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('worship*') && !request()->is('worship-home') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                <a href="{{ url('worship') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('worship*') && !request()->is('worship-home') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-headphones w-4 text-center opacity-75"></i>
                     <span>Culto dominical</span>
                 </a>
 
-                <a href="{{ url('biblia') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('biblia*') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                <a href="{{ url('biblia') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('biblia*') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-book-bible w-4 text-center opacity-75"></i>
                     <span>Biblia</span>
                 </a>
 
-                <a href="{{ url('library') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('library*') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                <a href="{{ url('library') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('library*') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-book-open w-4 text-center opacity-75"></i>
                     <span>Biblioteca</span>
                 </a>
 
-                <a href="{{ url('lumbrera') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('lumbrera') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                <a href="{{ url('lumbrera') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition {{ request()->is('lumbrera') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                     <i class="fa-solid fa-radio w-4 text-center opacity-75"></i>
                     <span>Programas</span>
                 </a>
@@ -388,7 +388,7 @@
                 <div class="sm:col-span-2">
                     <button type="button"
                             @click="mobileDropdownOpen = mobileDropdownOpen === 'conocenos' ? null : 'conocenos'"
-                            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition cursor-pointer {{ request()->is('mision', 'objetivos', 'declaracion', 'meta', 'mensajero') ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
+                            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition cursor-pointer {{ request()->is('mision', 'objetivos', 'declaracion', 'meta', 'mensajero') ? 'bg-[#0E6826] text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10' }}">
                         <span class="flex items-center gap-3">
                             <i class="fa-solid fa-church w-4 text-center opacity-75"></i>
                             <span>Conócenos</span>
@@ -419,8 +419,8 @@
                     </a>
                 @endif
                 <a href="{{ route('donate') }}"
-                   class="flex items-center justify-center gap-2 w-full rounded-xl bg-linear-to-r from-amber-400 via-yellow-400 to-amber-500 px-4 py-3 text-base font-bold text-slate-950 shadow-md hover:brightness-105 transition">
-                    <i class="fa-solid fa-hand-holding-heart text-rose-700"></i>
+                   class="flex items-center justify-center gap-2 w-full rounded-xl bg-[#0038B8] hover:bg-[#002D96] px-4 py-3 text-base font-bold text-white shadow-xs transition">
+                    <i class="fa-solid fa-hand-holding-heart text-[#FFDA65]"></i>
                     <span>Donaciones</span>
                 </a>
 
@@ -449,7 +449,7 @@
                             <span>Iniciar sesión</span>
                         </a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="flex items-center justify-center gap-2 rounded-xl bg-[#2a3d1f] text-white px-3 py-2.5 text-sm font-bold">
+                            <a href="{{ route('register') }}" class="flex items-center justify-center gap-2 rounded-xl bg-[#0E6826] hover:bg-[#0A521D] text-white px-3 py-2.5 text-sm font-bold">
                                 <i class="fa-solid fa-user-plus"></i>
                                 <span>Crear cuenta</span>
                             </a>

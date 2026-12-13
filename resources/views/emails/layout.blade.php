@@ -19,12 +19,12 @@
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:580px;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 10px 25px rgba(15,23,42,0.06);">
           {{-- Barra superior de acento --}}
           <tr>
-            <td style="height:5px;background:linear-gradient(90deg,#2a3d1f,#f59e0b,#8aa446);font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:5px;background:linear-gradient(90deg,#0E6826,#f59e0b,#0E6826);font-size:0;line-height:0;">&nbsp;</td>
           </tr>
 
           {{-- Cabecera con logo de la iglesia --}}
           <tr>
-            <td style="background:linear-gradient(135deg,#1f3216 0%,#2a3d1f 65%,#14532d 100%);padding:26px 28px;text-align:center;">
+            <td style="background:linear-gradient(135deg,#094A1B 0%,#0E6826 65%,#14532d 100%);padding:26px 28px;text-align:center;">
               <img src="{{ $logoSrc }}" alt="Emancipación Comunidad Cristiana Afro" width="64" height="64" style="display:inline-block;height:64px;width:auto;border-radius:14px;background-color:rgba(255,255,255,0.1);padding:6px;margin-bottom:10px;">
               <div style="color:#ffffff;font-size:19px;font-weight:800;letter-spacing:-0.01em;line-height:1.25;">
                 Emancipación Comunidad Cristiana Afro
@@ -48,9 +48,9 @@
               <div style="font-weight:700;color:#334155;">Emancipación Comunidad Cristiana Afro (E.C.C.A)</div>
               <div>Este correo fue enviado automáticamente desde <strong>cuentas@tezbrillante.org</strong> (solo envío).</div>
               <div style="margin-top:4px;">
-                <a href="{{ url('/') }}" style="color:#2a3d1f;font-weight:600;text-decoration:none;">tezbrillante.org</a>
+                <a href="{{ url('/') }}" style="color:#0E6826;font-weight:600;text-decoration:none;">tezbrillante.org</a>
                 &nbsp;&bull;&nbsp;
-                <a href="{{ url('/biblia') }}" style="color:#2a3d1f;font-weight:600;text-decoration:none;">Biblia en línea</a>
+                <a href="{{ url('/biblia') }}" style="color:#0E6826;font-weight:600;text-decoration:none;">Biblia en línea</a>
               </div>
             </td>
           </tr>

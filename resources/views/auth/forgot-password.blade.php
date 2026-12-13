@@ -5,7 +5,7 @@
 @section('content')
 <div class="mx-auto max-w-lg py-6 sm:py-10">
   <div class="rounded-3xl overflow-hidden bg-white dark:bg-gray-900 border border-slate-200/80 dark:border-gray-800 shadow-2xl">
-    <div class="h-1.5 w-full bg-linear-to-r from-[#2a3d1f] via-amber-400 to-[#8aa446]"></div>
+    <div class="h-1.5 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
 
     <div class="p-6 sm:p-9 space-y-6">
       <div class="text-center space-y-2">
@@ -49,7 +49,7 @@
         </div>
 
         <button type="submit"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#2a3d1f] to-emerald-800 hover:brightness-110 text-white font-bold px-5 py-3 text-sm shadow-md transition cursor-pointer">
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#0E6826] to-[#094A1B] hover:brightness-110 text-white font-bold px-5 py-3 text-sm shadow-md transition cursor-pointer">
           <i class="fa-solid fa-paper-plane"></i>
           <span>Enviar enlace de recuperación</span>
         </button>

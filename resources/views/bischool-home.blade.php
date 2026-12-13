@@ -33,7 +33,7 @@
           </div>
           <div>
             <a href="{{ url('single-feed', $feed->slug) }}"
-               class="inline-flex items-center gap-2 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-5 py-2.5 text-sm shadow-xs transition">
+               class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-5 py-2.5 text-sm shadow-xs transition">
               <span>Leer estudio</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>

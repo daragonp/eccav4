@@ -18,7 +18,7 @@
             @foreach ($instLinks as $link)
                 @php $isCurrent = request()->is($link['path']); @endphp
                 <a href="{{ $link['url'] }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition {{ $isCurrent ? 'bg-[#2a3d1f] text-white dark:bg-[#8aa446] dark:text-slate-950 shadow-xs' : 'bg-white dark:bg-gray-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-gray-700 hover:border-emerald-400 dark:hover:border-emerald-500' }}">
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition {{ $isCurrent ? 'bg-[#0E6826] text-white shadow-xs' : 'bg-white dark:bg-gray-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-gray-700 hover:border-[#0E6826] dark:hover:border-[#FFDA65]' }}">
                     <i class="fa-solid {{ $link['icon'] }} text-xs {{ $isCurrent ? '' : 'text-emerald-600 dark:text-emerald-400' }}"></i>
                     <span>{{ $link['label'] }}</span>
                 </a>

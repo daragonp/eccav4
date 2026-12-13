@@ -1,8 +1,8 @@
 /* Variables */
 :root {
-  --privacy-primary: #2a3d1f; /* green-dark */
-  --privacy-secondary: #8aa446; /* green-light */
-  --privacy-accent: #8aa446; /* Usando green-light como acento */
+  --privacy-primary: #0e6826; /* Verde institucional ECCA */
+  --privacy-secondary: #0038b8; /* Azul institucional ECCA */
+  --privacy-accent: #c69214; /* Dorado institucional ECCA */
   --privacy-danger: #ef4444;
   --privacy-warning: #f59e0b;
   --privacy-light: #f3f4f6; /* white */

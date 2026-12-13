@@ -60,14 +60,14 @@
       </article>
     </div>
 
-    <div class="rounded-3xl bg-linear-to-r from-[#2a3d1f] to-emerald-900 text-white p-6 sm:p-8 shadow-lg border border-emerald-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="rounded-3xl bg-linear-to-r from-[#0E6826] to-[#094A1B] text-white p-6 sm:p-8 shadow-lg border border-emerald-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Principio rector</span>
         <blockquote class="text-lg sm:text-xl font-bold italic">
           “Biblia solo Biblia, el dedo índice en la palabra de Dios.”
         </blockquote>
       </div>
-      <a href="{{ url('biblia') }}" class="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2.5 text-sm shrink-0 transition">
+      <a href="{{ url('biblia') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold px-4 py-2.5 text-sm shrink-0 transition">
         <i class="fa-solid fa-book-open"></i>
         <span>Ir a la Biblia en línea</span>
       </a>

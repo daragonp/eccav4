@@ -132,7 +132,7 @@
                 <span>Devocional Diario</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-                PALABRA DE VIDA <span class="text-[#2a3d1f] dark:text-[#8aa446]">DEL DÍA</span>
+                PALABRA DE VIDA <span class="text-[#0E6826] dark:text-[#FFDA65]">DEL DÍA</span>
             </h2>
         </div>
 
@@ -144,7 +144,7 @@
                 </span>
             </template>
             <a href="{{ url('worship-home') }}"
-               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2a3d1f] dark:text-[#8aa446] hover:underline px-2 py-1">
+               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0E6826] dark:text-[#FFDA65] hover:underline px-2 py-1">
                 <span>Ver archivo completo</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
@@ -155,7 +155,7 @@
     <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-700/75 shadow-2xl">
 
         {{-- Barra superior de acento de marca --}}
-        <div class="h-1 w-full bg-linear-to-r from-[#2a3d1f] via-[#8aa446] to-amber-400"></div>
+        <div class="h-1 w-full bg-linear-to-r from-[#0E6826] via-[#0038B8] to-[#FFDA65]"></div>
 
         {{-- Escenario visual con fondo ambientado + imagen centrada sin recorte --}}
         <div class="relative">
@@ -244,11 +244,11 @@
                             <template x-if="slide.pdf_url">
                                 <a :href="slide.pdf_url"
                                    :download="slide.pdf_name"
-                                   class="relative inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#2a3d1f] to-emerald-800 hover:brightness-110 text-white px-4 py-2.5 text-sm font-bold shadow-md transition active:scale-95">
+                                   class="relative inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#0E6826] to-[#094A1B] hover:brightness-110 text-white px-4 py-2.5 text-sm font-bold shadow-md transition active:scale-95">
                                     <i class="fa-solid fa-file-pdf text-amber-300"></i>
                                     <span>Descarga PDF</span>
                                     <template x-if="slide.is_today">
-                                        <span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Nuevo</span>
+                                        <span class="ml-1 px-1.5 py-0.5 rounded-full bg-[#FFDA65] text-[#094A1B] text-[10px] font-black uppercase">Nuevo</span>
                                     </template>
                                 </a>
                             </template>
@@ -303,7 +303,7 @@
                                 @click="go(i)"
                                 class="px-2.5 py-1 rounded-full text-[11px] font-bold transition whitespace-nowrap cursor-pointer"
                                 :class="i === index
-                                    ? 'bg-[#2a3d1f] text-white dark:bg-amber-400 dark:text-slate-950 shadow-xs'
+                                    ? 'bg-[#0E6826] text-white shadow-xs'
                                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
                                 x-text="s.date_short || ('#' + (i + 1))">
                         </button>

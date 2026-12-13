@@ -16,7 +16,7 @@
 
     <div class="flex flex-wrap gap-2">
       <a href="{{ route('account.verses') }}"
-         class="inline-flex items-center gap-2 rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-4 py-2.5 text-xs sm:text-sm transition">
+         class="inline-flex items-center gap-2 rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-4 py-2.5 text-xs sm:text-sm transition">
         <i class="fa-solid fa-star text-amber-300"></i>
         <span>Mis versículos ({{ $versesCount }})</span>
       </a>
@@ -78,7 +78,7 @@
         </div>
       </div>
       <div class="flex justify-end">
-        <button type="submit" class="rounded-xl bg-[#2a3d1f] hover:bg-emerald-800 text-white font-bold px-4 py-2 text-xs sm:text-sm transition cursor-pointer">
+        <button type="submit" class="rounded-xl bg-[#0E6826] hover:bg-emerald-800 text-white font-bold px-4 py-2 text-xs sm:text-sm transition cursor-pointer">
           Guardar nombre
         </button>
       </div>

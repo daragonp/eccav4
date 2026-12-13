@@ -8,9 +8,9 @@
   <div class="rounded-3xl overflow-hidden bg-white dark:bg-gray-900 border border-slate-200/80 dark:border-gray-800 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
 
     {{-- Panel informativo de bienvenida --}}
-    <aside class="lg:col-span-5 relative overflow-hidden bg-linear-to-br from-[#1f3216] via-[#2a3d1f] to-emerald-950 text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
-      <div class="pointer-events-none absolute -top-20 -right-20 w-60 h-60 rounded-full bg-amber-400/15 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-emerald-400/15 blur-3xl"></div>
+    <aside class="lg:col-span-5 relative overflow-hidden bg-linear-to-br from-[#094A1B] via-[#0E6826] to-[#0038B8]/90 text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#0038B8]/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-[#0E6826]/10 blur-3xl"></div>
 
       <div class="relative z-10 space-y-5">
         <div class="flex items-center gap-3">
@@ -160,7 +160,7 @@
           </div>
 
           <button type="submit"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#2a3d1f] to-emerald-800 hover:brightness-110 text-white font-bold px-5 py-3 text-sm shadow-md transition cursor-pointer active:scale-[0.99]">
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#0E6826] to-[#094A1B] hover:brightness-110 text-white font-bold px-5 py-3 text-sm shadow-md transition cursor-pointer active:scale-[0.99]">
             <i class="fa-solid fa-user-plus"></i>
             <span>Registrarme y enviar enlace de activación</span>
           </button>

@@ -67,7 +67,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-1 gap-1">
           @foreach($sections as $item)
             <a href="#{{ $item['id'] }}"
-               class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#2a3d1f] dark:hover:text-emerald-300 transition">
+               class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-white/10 hover:text-[#0E6826] dark:hover:text-emerald-300 transition">
               <span class="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400 shrink-0">{{ $item['num'] }}</span>
               <span class="truncate">{{ $item['title'] }}</span>
             </a>
@@ -75,7 +75,7 @@
         </div>
       </nav>
 
-      <div class="rounded-2xl bg-linear-to-br from-[#2a3d1f] to-[#1a2912] p-5 text-white shadow-md space-y-3 border border-white/10">
+      <div class="rounded-2xl bg-linear-to-br from-[#0E6826] to-[#094A1B] p-5 text-white shadow-md space-y-3 border border-white/10">
         <div class="flex items-center gap-2.5 text-amber-300 font-bold text-sm">
           <i class="fa-solid fa-user-shield"></i>
           <span>¿Necesitas gestionar tus datos?</span>
@@ -84,7 +84,7 @@
           Puedes solicitar consulta, rectificación, actualización o supresión de tu información personal en cualquier momento.
         </p>
         <a href="{{ url('pqr') }}"
-           class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2.5 transition shadow-sm">
+           class="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-[#0038B8] hover:bg-[#002D96] text-white font-bold text-xs px-4 py-2.5 transition shadow-sm">
           <i class="fa-solid fa-paper-plane"></i>
           <span>Radicar solicitud PQR</span>
         </a>
