@@ -321,7 +321,7 @@ class AdminController extends Controller
             });
         }
 
-        $users = $query->orderBy('name', 'asc')->paginate(10)->withQueryString();
+        $users = $query->orderByDesc('id')->paginate(25)->withQueryString();
         $roles = Role::orderBy('name')->get();
 
         return view('admin.user.show-user', compact('users', 'roles'));
@@ -416,6 +416,70 @@ class AdminController extends Controller
         return redirect()
             ->back()
             ->with('mensaje', 'El usuario ha sido eliminado definitivamente');
+    }
+
+    /**
+     * Eliminación masiva permanente de múltiples usuarios seleccionados (protege al usuario actual y al único Superadmin)
+     */
+    public function ubulkDelete(Request $request)
+    {
+        $validated = $request->validate([
+            'user_ids'   => ['required', 'array', 'min:1'],
+            'user_ids.*' => ['integer'],
+        ], [
+            'user_ids.required' => 'Selecciona al menos una cuenta para eliminar.',
+            'user_ids.min'      => 'Selecciona al menos una cuenta para eliminar.',
+        ]);
+
+        $ids = array_values(array_unique(array_map('intval', $validated['user_ids'])));
+        $currentId = (int) auth()->id();
+
+        $deleted = 0;
+        $skippedSelf = false;
+        $skippedSuperAdmin = false;
+
+        foreach ($ids as $id) {
+            if ($id === $currentId) {
+                $skippedSelf = true;
+                continue;
+            }
+
+            $user = User::withTrashed()->find($id);
+            if (! $user) {
+                continue;
+            }
+
+            if ($this->isSuperAdminUser($user)) {
+                $superAdminsCount = User::whereHas('roles', function ($q) {
+                    $q->where('name', 'like', '%superadmin%')
+                      ->orWhere('name', 'like', '%super administrador%')
+                      ->orWhere('name', 'like', '%superadministrador%');
+                })->count();
+
+                if ($superAdminsCount <= 1) {
+                    $skippedSuperAdmin = true;
+                    continue;
+                }
+            }
+
+            $user->forceDelete();
+            $deleted++;
+        }
+
+        if ($deleted === 0) {
+            $reason = $skippedSelf
+                ? 'No puedes eliminar tu propia cuenta en sesión.'
+                : ($skippedSuperAdmin ? 'No es posible eliminar al único Superadministrador del sistema.' : 'No se eliminó ninguna cuenta.');
+
+            return redirect()->back()->with('error', $reason);
+        }
+
+        $msg = "Se eliminaron permanentemente {$deleted} cuenta(s).";
+        if ($skippedSelf || $skippedSuperAdmin) {
+            $msg .= ' Se omitió tu propia cuenta o el único Superadministrador por seguridad.';
+        }
+
+        return redirect()->back()->with('success', $msg);
     }
 
     /**

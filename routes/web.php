@@ -163,6 +163,9 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
     Route::post('/delete-user/{id}', [AdminController::class, 'udestroy'])->middleware('panel.can:deactivate-users');
     Route::post('/activate-user/{id}', [AdminController::class, 'uactivate'])->middleware('panel.can:activate-users');
     Route::delete('/realdelete-user/{id}', [AdminController::class, 'udelete'])->middleware('panel.can:delete-users');
+    Route::post('/users/bulk-delete', [AdminController::class, 'ubulkDelete'])
+        ->middleware('panel.can:delete-users')
+        ->name('admin.users.bulk_delete');
     Route::post('/users/{id}/resend-verification', [AdminController::class, 'uresendVerification'])
         ->middleware('panel.can:edit-users')
         ->name('admin.users.resend_verification');

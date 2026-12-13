@@ -72,6 +72,13 @@
 
         <form method="POST" action="{{ route('register') }}" class="space-y-4">
           @csrf
+          <input type="hidden" name="_form_guard" value="{{ $formGuard ?? '' }}">
+
+          {{-- Campo trampa invisible (honeypot) contra bots --}}
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">
+            <label for="website_url">Sitio web</label>
+            <input id="website_url" name="website_url" type="text" value="" tabindex="-1" autocomplete="off">
+          </div>
 
           <div>
             <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
@@ -156,6 +163,25 @@
                      autocomplete="new-password"
                      placeholder="Repite tu contraseña"
                      class="w-full rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white focus:border-emerald-600 focus:ring-emerald-600">
+            </div>
+          </div>
+
+          <div>
+            <label for="human_answer" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Verificación humana: <span class="text-[#0E6826] dark:text-[#FFDA65]">{{ $mathQuestion ?? '¿Cuánto es 2 + 2?' }}</span>
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-robot"></i>
+              </span>
+              <input id="human_answer"
+                     name="human_answer"
+                     type="number"
+                     inputmode="numeric"
+                     required
+                     value="{{ old('human_answer') }}"
+                     placeholder="Escribe el resultado numérico"
+                     class="w-full rounded-xl border border-slate-300 dark:border-gray-700 bg-white dark:bg-gray-800 pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white focus:border-[#0E6826] focus:ring-[#0E6826]">
             </div>
           </div>
 

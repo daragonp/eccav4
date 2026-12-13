@@ -44,7 +44,7 @@
   </button>
 
   {{-- Activar / Desactivar --}}
-  @if(isset($activate) && isset($softdelete))
+  @if(isset($activate) && isset($softdelete) && empty($disableSelfActions))
     <span class="text-slate-300 dark:text-slate-700">|</span>
     @if (!$isActive)
       <form action="{{ $activate }}" method="POST" data-confirm="¿Desea activar este elemento?" data-confirm-tone="primary" data-confirm-label="Activar" class="inline">
@@ -67,8 +67,8 @@
     @endif
   @endif
 
-  {{-- Eliminar Definitivo (para inactivos con realdelete) --}}
-  @if(isset($realdelete) && !$isActive)
+  {{-- Eliminar Definitivo (para inactivos o cuando allowActiveRealDelete está activo) --}}
+  @if(isset($realdelete) && empty($disableSelfActions) && (!$isActive || !empty($allowActiveRealDelete)))
     <span class="text-slate-300 dark:text-slate-700">|</span>
     <form action="{{ $realdelete }}" method="POST" data-confirm="¿Está seguro de eliminar PERMANENTEMENTE este elemento? Esta acción no se puede deshacer." data-confirm-tone="danger" data-confirm-label="Eliminar definitivamente" class="inline">
       @csrf

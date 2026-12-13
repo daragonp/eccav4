@@ -18,7 +18,7 @@ if (config('auth.allow_registration', true)) {
         ->name('register');
 
     Route::post('/register', [RegisteredUserController::class, 'store'])
-        ->middleware(['guest', 'throttle:8,1']);
+        ->middleware(['guest', 'throttle:5,15']);
 }
 
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])
@@ -96,7 +96,7 @@ Route::get('/verify-email/{id}/{hash}', [VerifyEmailController::class, '__invoke
     ->name('verification.verify');
 
 Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
-    ->middleware(['throttle:6,1'])
+    ->middleware(['throttle:4,15'])
     ->name('verification.send');
 
 Route::get('/confirm-password', [ConfirmablePasswordController::class, 'show'])

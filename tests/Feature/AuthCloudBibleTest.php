@@ -22,11 +22,22 @@ class AuthCloudBibleTest extends TestCase
         Mail::fake();
         Role::firstOrCreate(['name' => 'Lector', 'guard_name' => 'web']);
 
+        $makeGuard = function () {
+            $guard = \Illuminate\Support\Facades\Crypt::encryptString(json_encode([
+                'nonce'     => \Illuminate\Support\Str::random(24),
+                'answer'    => 7,
+                'issued_at' => now()->subSeconds(5)->timestamp,
+            ]));
+            return $guard;
+        };
+
         $response = $this->post('/register', [
             'name' => 'María Lectura',
             'email' => 'maria@example.com',
             'password' => 'ClaveSegura2026!',
             'password_confirmation' => 'ClaveSegura2026!',
+            '_form_guard' => $makeGuard(),
+            'human_answer' => 7,
         ]);
 
         $response->assertRedirect(route('verification.notice'));
@@ -39,12 +50,28 @@ class AuthCloudBibleTest extends TestCase
 
         Mail::assertSent(AccountVerificationMail::class, 1);
 
+        // Bot honeypot es bloqueado sin crear cuenta
+        $botResp = $this->post('/register', [
+            'name' => 'Test',
+            'email' => 'bot@spam.example',
+            'password' => 'ClaveSegura2026!',
+            'password_confirmation' => 'ClaveSegura2026!',
+            'website_url' => 'http://spam.example',
+            '_form_guard' => $makeGuard(),
+            'human_answer' => 7,
+        ]);
+        $botResp->assertSessionHasErrors('email');
+        $this->assertDatabaseMissing('users', ['email' => 'bot@spam.example']);
+
         // Reintentar registro con cuenta aún sin verificar rota el nonce y no cambia la contraseña
+        $this->travel(3)->minutes();
         $second = $this->post('/register', [
             'name' => 'Otro Nombre',
             'email' => 'maria@example.com',
             'password' => 'OtraClaveDistinta99!',
             'password_confirmation' => 'OtraClaveDistinta99!',
+            '_form_guard' => $makeGuard(),
+            'human_answer' => 7,
         ]);
 
         $second->assertRedirect(route('verification.notice'));
