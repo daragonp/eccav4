@@ -1663,7 +1663,20 @@
                   </span>
                   <template x-for="d in getStudyDates(libro, cap, v.n)" :key="`${v.n}-${d}`">
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAF5EC] dark:bg-[#0E6826]/30 text-[#0E6826] dark:text-emerald-200 border border-[#0E6826]/20">
-                      <span x-text="formatDateChip(d)"></span>
+                      <template x-if="editingDateKey !== `${libro}-${cap}-${v.n}|${d}`">
+                        <button type="button"
+                                @click="editingDateKey = `${libro}-${cap}-${v.n}|${d}`"
+                                class="hover:underline cursor-pointer"
+                                title="Haz clic para cambiar esta fecha"
+                                x-text="formatDateChip(d)"></button>
+                      </template>
+                      <template x-if="editingDateKey === `${libro}-${cap}-${v.n}|${d}`">
+                        <input type="date"
+                               :value="d"
+                               @change="replaceStudyDate(libro, cap, v.n, d, $event.target.value, v.t); editingDateKey = null;"
+                               @blur="editingDateKey = null"
+                               class="rounded border border-[#0E6826]/40 bg-white dark:bg-gray-800 px-1.5 py-0 text-[11px]">
+                      </template>
                       <button type="button" @click="removeStudyDate(libro, cap, v.n, d, v.t)" class="text-[#0E6826] hover:text-rose-700 dark:text-emerald-200 cursor-pointer" title="Quitar fecha">&times;</button>
                     </span>
                   </template>
@@ -2171,7 +2184,8 @@ function biblia() {
     studyDates: {},      // {"libro-cap-vers": ["YYYY-MM-DD", ...]}
     notes: {},           // {"libro-cap-vers": "texto"}
     activeDateVerseKey: null,
-    activeDateValue: new Date().toISOString().slice(0, 10),
+    activeDateValue: '',
+    editingDateKey: null,
     activeNoteText: '',
     searchHistory: [],   // [{term: "palabra", count: 1}]
 
@@ -3382,6 +3396,7 @@ function biblia() {
       const key = `${libro}-${cap}-${vers}`;
       if (color) {
         this.highlights[key] = color;
+        this.ensureDefaultStudyDate(key);
       } else {
         delete this.highlights[key];
       }
@@ -3391,7 +3406,7 @@ function biblia() {
 
       this.showNotification(
         this.isAuthenticated
-          ? (color ? 'Subrayado guardado en tu cuenta' : 'Subrayado eliminado')
+          ? (color ? 'Subrayado guardado con fecha de hoy' : 'Subrayado eliminado')
           : (color ? 'Subrayado guardado (inicia sesión para sincronizar)' : 'Subrayado eliminado')
       );
     },
@@ -3409,11 +3424,12 @@ function biblia() {
         delete this.favorites[key];
       } else {
         this.favorites[key] = true;
+        this.ensureDefaultStudyDate(key);
       }
       this.favorites = { ...this.favorites };
       localStorage.setItem(this.verseStorageKey('favorites'), JSON.stringify(this.favorites));
       this.persistVerseToCloud(libro, cap, vers, verseText);
-      this.showNotification(this.favorites[key] ? 'Añadido a tus favoritos ⭐' : 'Quitado de favoritos');
+      this.showNotification(this.favorites[key] ? 'Guardado en favoritos con fecha de hoy ⭐' : 'Quitado de favoritos');
     },
     async deleteSavedVerse(item) {
       if (!this.isAuthenticated || !item) return;
@@ -3444,6 +3460,21 @@ function biblia() {
         this.showNotification('No se pudo eliminar el versículo', 'error');
       }
     },
+    todayIsoDate() {
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${m}-${day}`;
+    },
+    ensureDefaultStudyDate(key) {
+      if (!this.isAuthenticated) return;
+      const alreadySaved = this.savedVerses.some(v => v.key === key);
+      const currentDates = this.studyDates[key];
+      if (!alreadySaved && (!Array.isArray(currentDates) || currentDates.length === 0)) {
+        this.studyDates = { ...this.studyDates, [key]: [this.todayIsoDate()] };
+        localStorage.setItem(this.verseStorageKey('study-dates'), JSON.stringify(this.studyDates));
+      }
+    },
     getStudyDates(libro, cap, vers) {
       const list = this.studyDates[`${libro}-${cap}-${vers}`];
       return Array.isArray(list) ? list : [];
@@ -3455,8 +3486,21 @@ function biblia() {
       }
       const key = `${libro}-${cap}-${vers}`;
       this.activeDateVerseKey = this.activeDateVerseKey === key ? null : key;
-      this.activeDateValue = new Date().toISOString().slice(0, 10);
+      this.activeDateValue = this.todayIsoDate();
       this.activeNoteText = this.notes[key] || '';
+    },
+    replaceStudyDate(libro, cap, vers, oldDate, newDate, verseText = null) {
+      if (!this.isAuthenticated || !newDate || oldDate === newDate) return;
+      const key = `${libro}-${cap}-${vers}`;
+      const next = this.getStudyDates(libro, cap, vers).filter(d => d !== oldDate);
+      if (!next.includes(newDate)) {
+        next.unshift(newDate);
+      }
+      next.sort().reverse();
+      this.studyDates = { ...this.studyDates, [key]: next };
+      localStorage.setItem(this.verseStorageKey('study-dates'), JSON.stringify(this.studyDates));
+      this.persistVerseToCloud(libro, cap, vers, verseText);
+      this.showNotification('Fecha actualizada');
     },
     addStudyDate(libro, cap, vers, verseText, dateStr) {
       if (!this.isAuthenticated) {
@@ -3495,6 +3539,7 @@ function biblia() {
       const clean = (noteText || '').trim().slice(0, 500);
       if (clean) {
         this.notes = { ...this.notes, [key]: clean };
+        this.ensureDefaultStudyDate(key);
       } else {
         const copy = { ...this.notes };
         delete copy[key];

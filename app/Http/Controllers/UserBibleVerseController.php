@@ -53,6 +53,10 @@ class UserBibleVerseController extends Controller
             ->where('verse', $verse)
             ->first();
 
+        if (! $existing && $studyDates === [] && ! $request->exists('study_dates')) {
+            $studyDates = [Carbon::now('America/Bogota')->format('Y-m-d')];
+        }
+
         if ($color === null && ! $isFavorite && $note === '' && $studyDates === []) {
             if ($existing) {
                 $existing->delete();

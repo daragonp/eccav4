@@ -198,7 +198,8 @@
                  :class="viewMode === 'rows' ? 'lg:grid lg:grid-cols-12 lg:gap-4 lg:items-start space-y-3 lg:space-y-0' : 'space-y-3.5 flex flex-col justify-between'"
                  x-data="{
                     deleted: false,
-                    newDate: '{{ date('Y-m-d') }}',
+                    newDate: '{{ now('America/Bogota')->format('Y-m-d') }}',
+                    editingDate: null,
                     dates: @js($item->study_dates ?? []),
                     note: @js($item->note ?? ''),
                     color: @js($item->color),
@@ -278,6 +279,15 @@
                     removeDate(d) {
                         this.dates = this.dates.filter(x => x !== d);
                         this.savePatch('Fecha quitada');
+                    },
+                    replaceDate(oldDate, nextDate) {
+                        if (!nextDate || oldDate === nextDate) { this.editingDate = null; return; }
+                        const list = this.dates.filter(x => x !== oldDate);
+                        if (!list.includes(nextDate)) list.unshift(nextDate);
+                        list.sort().reverse();
+                        this.dates = list;
+                        this.editingDate = null;
+                        this.savePatch('Fecha actualizada');
                     }
                  }"
                  x-show="!deleted"
@@ -370,7 +380,13 @@
             <div class="flex flex-wrap items-center gap-1">
               <template x-for="d in dates" :key="d">
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-gray-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-gray-700">
-                  <span x-text="d"></span>
+                  <template x-if="editingDate !== d">
+                    <button type="button" @click="editingDate = d" class="hover:underline cursor-pointer" title="Haz clic para cambiar esta fecha" x-text="d"></button>
+                  </template>
+                  <template x-if="editingDate === d">
+                    <input type="date" :value="d" @change="replaceDate(d, $event.target.value)" @blur="editingDate = null"
+                           class="rounded border border-[#0E6826]/40 bg-white dark:bg-gray-800 px-1 py-0 text-[11px]">
+                  </template>
                   <button type="button" @click="removeDate(d)" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="Quitar fecha">&times;</button>
                 </span>
               </template>
