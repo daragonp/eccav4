@@ -791,8 +791,8 @@ body::before {
   filter: invert(1);
 }
 
-/* Formularios globales */
-input,
+/* Formularios globales (sin sobrescribir background de checkboxes/radios de @tailwindcss/forms) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
 textarea,
 select {
   @apply bg-white text-slate-900 border-slate-300
@@ -801,7 +801,13 @@ select {
   will-change: background-color, border-color, color;
 }
 
-.dark input,
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--brand-green);
+  cursor: pointer;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
 .dark textarea,
 .dark select {
   background-color: var(--dark-surface-light);
@@ -809,7 +815,7 @@ select {
   color: var(--dark-text-primary);
 }
 
-.dark input:focus,
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
 .dark textarea:focus,
 .dark select:focus {
   border-color: var(--brand-green);
@@ -1706,7 +1712,7 @@ img {
   }
 
   /* Inputs y selects más altos para evitar zoom en iOS (font >=16px) */
-  input,
+  input:not([type="checkbox"]):not([type="radio"]),
   select,
   textarea {
     font-size: 16px;

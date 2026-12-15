@@ -162,7 +162,7 @@
                             <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
                                 @if ($ev->use_radio)
                                     <span class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-[#0E6826] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">
-                                        <i class="fa-solid fa-radio mr-1"></i>Emisora BUTT
+                                        <i class="fa-solid fa-radio mr-1"></i>Emisora 24/7
                                     </span>
                                 @endif
                                 @if ($ev->meet_url)

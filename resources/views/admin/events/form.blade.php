@@ -224,9 +224,9 @@
                 <div class="flex items-end pb-1">
                     <label class="flex items-center gap-2.5 p-2.5 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 cursor-pointer">
                         <input type="checkbox" name="use_radio" value="1" @checked(old('use_radio', $event->use_radio))
-                               class="w-4 h-4 rounded border-slate-300 text-[#0E6826] focus:ring-[#0E6826]">
+                               class="w-5 h-5 rounded border-slate-300 dark:border-slate-600 text-[#0E6826] focus:ring-[#0E6826]">
                         <span class="text-xs font-bold text-slate-800 dark:text-slate-100">
-                            Transmitido simultáneamente por la Emisora 24/7 (BUTT)
+                            Transmitido en vivo por la Emisora Tez Brillante 24/7
                         </span>
                     </label>
                 </div>
@@ -250,7 +250,7 @@
                 </div>
 
                 <div class="space-y-1">
-                    <label for="evRadioNote" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Nota sobre emisión / BUTT</label>
+                    <label for="evRadioNote" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Nota para oyentes de la Emisora 24/7</label>
                     <input id="evRadioNote" type="text" name="radio_note"
                            value="{{ old('radio_note', $event->radio_note) }}"
                            placeholder="Ej. Escúchalo en el reproductor inferior o entra a Google Meet"
@@ -288,9 +288,9 @@
                     <i class="fa-solid fa-panorama"></i>
                     <span>4. Cortinas Publicitarias y Adaptación Responsive</span>
                 </h3>
-                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
+                <label class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
                     <input type="checkbox" name="ad_enabled" value="1" @checked(old('ad_enabled', $event->ad_enabled))
-                           class="w-4 h-4 rounded border-slate-300 text-[#0E6826] focus:ring-[#0E6826]">
+                           class="w-5 h-5 rounded border-slate-300 dark:border-slate-600 text-[#0E6826] focus:ring-[#0E6826]">
                     <span>Mostrar cortinas / anuncio en el sitio público</span>
                 </label>
             </div>
@@ -414,10 +414,10 @@
 
         {{-- PUBLICACIÓN Y GUARDADO --}}
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
-            <label class="inline-flex items-center gap-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
+            <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
                 <input type="checkbox" name="is_published" value="1" @checked(old('is_published', $event->is_published))
-                       class="w-4 h-4 rounded border-slate-300 text-[#0E6826] focus:ring-[#0E6826]">
-                <span>Evento publicado en /eventos</span>
+                       class="w-5 h-5 rounded border-slate-300 dark:border-slate-600 text-[#0E6826] focus:ring-[#0E6826]">
+                <span>Evento publicado y visible en /eventos y cortinas</span>
             </label>
 
             <div class="flex items-center gap-2.5 justify-end">

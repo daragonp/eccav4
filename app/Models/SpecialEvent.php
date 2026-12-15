@@ -27,9 +27,9 @@ class SpecialEvent extends Model
     ];
 
     public const MEDIUMS = [
-        'hybrid' => 'Híbrido (Emisora + Meet / YouTube)',
+        'hybrid' => 'Emisora 24/7 + Google Meet / YouTube',
         'meet' => 'Google Meet',
-        'radio' => 'Emisora 24/7 (BUTT)',
+        'radio' => 'Emisora Tez Brillante 24/7',
         'youtube' => 'YouTube en Vivo',
         'presencial' => 'Presencial',
     ];

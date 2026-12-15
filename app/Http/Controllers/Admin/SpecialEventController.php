@@ -107,7 +107,7 @@ class SpecialEventController extends Controller
         }
 
         $this->fillEvent($specialEvent, $request, $validated, $hosts, $customSessions);
-        if ($specialEvent->isDirty('title') || empty($specialEvent->slug)) {
+        if (empty($specialEvent->slug)) {
             $specialEvent->slug = $this->generateUniqueSlug($validated['title'], $specialEvent->id);
         }
         $specialEvent->save();

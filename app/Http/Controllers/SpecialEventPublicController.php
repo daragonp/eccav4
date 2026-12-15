@@ -28,10 +28,11 @@ class SpecialEventPublicController extends Controller
 
     public function show(string $slug, SpecialEventService $service)
     {
-        $event = SpecialEvent::query()
-            ->where('slug', $slug)
-            ->where('is_published', true)
-            ->firstOrFail();
+        $query = SpecialEvent::query()->where('slug', $slug);
+        if (! auth()->check()) {
+            $query->where('is_published', true);
+        }
+        $event = $query->firstOrFail();
 
         $state = $service->evaluate($event);
 
