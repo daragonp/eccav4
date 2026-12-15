@@ -111,6 +111,16 @@
                 </h2>
 
                 <div class="flex flex-wrap gap-3">
+                    @if ($ev->use_radio)
+                        <button type="button"
+                                onclick="window.eccaHighlightRadioPlayer && window.eccaHighlightRadioPlayer()"
+                                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-extrabold bg-[#FFDA65] hover:bg-[#F5C842] text-[#094A1B] shadow-sm transition cursor-pointer">
+                            <i class="fa-solid fa-radio"></i>
+                            <span>Escuchar en la Emisora (reproductor inferior)</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </button>
+                    @endif
+
                     @if ($ev->meet_url)
                         <a href="{{ $ev->meet_url }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-extrabold shadow-sm transition {{ $state['is_live'] ? 'bg-[#0E6826] hover:bg-[#094A1B] text-white ring-2 ring-[#FFDA65]' : 'bg-[#0E6826] hover:bg-[#094A1B] text-white' }}">

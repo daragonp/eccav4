@@ -296,22 +296,20 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {{-- Emisora 24/7 --}}
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 bg-slate-50/60 dark:bg-slate-950/40">
-                    <label class="flex items-center gap-3 cursor-pointer">
+                <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 p-4 flex flex-col justify-between gap-2 bg-emerald-50/40 dark:bg-emerald-950/20">
+                    <label class="flex items-start gap-3 cursor-pointer">
                         <input id="chkUseRadio" type="checkbox" name="use_radio" value="1" @checked(old('use_radio', $event->use_radio))
-                               class="w-5 h-5 rounded border-slate-300 dark:border-slate-600 text-[#0E6826]">
+                               class="mt-0.5 w-5 h-5 rounded border-slate-300 dark:border-slate-600 text-[#0E6826]">
                         <div>
                             <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
                                 <i class="fa-solid fa-radio text-[#0E6826] dark:text-[#FFDA65]"></i>
-                                <span>Emisora Tez Brillante 24/7</span>
+                                <span>Emisora Tez Brillante 24/7 (Reproductor inferior)</span>
                             </div>
-                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Los visitantes lo escuchan en el reproductor web</div>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                No requiere enlace adicional: los visitantes escuchan el evento directo en el reproductor fijo de la parte inferior.
+                            </p>
                         </div>
                     </label>
-                    <input id="evRadioNote" type="text" name="radio_note"
-                           value="{{ old('radio_note', $event->radio_note) }}"
-                           placeholder="Nota opcional para oyentes de la emisora..."
-                           class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                 </div>
 
                 {{-- Google Meet --}}
@@ -319,19 +317,25 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
                             <i class="fa-solid fa-video text-[#0E6826] dark:text-[#FFDA65]"></i>
-                            <span>Sala de Google Meet</span>
+                            <span>Sala de Google Meet (opcional)</span>
                         </div>
-                        <button type="button" id="fillDefaultMeetBtn"
-                                data-default-meet="{{ \App\Models\SpecialEvent::DEFAULT_MEET_URL }}"
-                                class="text-[11px] font-bold text-[#0E6826] dark:text-[#FFDA65] hover:underline cursor-pointer">
-                            Usar enlace habitual
-                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" id="fillDefaultMeetBtn"
+                                    data-default-meet="{{ \App\Models\SpecialEvent::DEFAULT_MEET_URL }}"
+                                    class="text-[11px] font-bold text-[#0E6826] dark:text-[#FFDA65] hover:underline cursor-pointer">
+                                Usar enlace habitual
+                            </button>
+                            <button type="button" id="clearMeetBtn"
+                                    class="text-[11px] font-semibold text-slate-400 hover:text-rose-600 cursor-pointer">
+                                Quitar
+                            </button>
+                        </div>
                     </div>
                     <input id="evMeetUrl" type="url" name="meet_url"
                            value="{{ old('meet_url', $event->meet_url) }}"
                            placeholder="https://meet.google.com/opq-wtpj-byd"
                            class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Déjalo vacío si este evento no usa Google Meet.</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Déjalo vacío si el evento se transmite solo por la Emisora o YouTube.</p>
                 </div>
             </div>
 
@@ -661,6 +665,14 @@
             const input = document.getElementById('evMeetUrl');
             if (input && url) {
                 input.value = url;
+                syncMediumHidden();
+            }
+        });
+
+        document.getElementById('clearMeetBtn')?.addEventListener('click', () => {
+            const input = document.getElementById('evMeetUrl');
+            if (input) {
+                input.value = '';
                 syncMediumHidden();
             }
         });

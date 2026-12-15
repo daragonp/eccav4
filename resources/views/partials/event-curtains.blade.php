@@ -137,11 +137,21 @@
                                         </div>
                                     @endif
 
+                                    @if($ev->use_radio)
+                                        <button type="button"
+                                                onclick="window.eccaHighlightRadioPlayer && window.eccaHighlightRadioPlayer()"
+                                                class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-black bg-[#FFDA65] hover:bg-[#F5C842] text-[#094A1B] transition cursor-pointer">
+                                            <i class="fa-solid fa-radio text-[10px]"></i>
+                                            <span>Escuchar abajo</span>
+                                            <i class="fa-solid fa-arrow-down text-[9px]"></i>
+                                        </button>
+                                    @endif
+
                                     <div class="space-y-1.5 pt-0.5">
                                         @if($ev->meet_url)
                                             <a href="{{ $ev->meet_url }}" target="_blank" rel="noopener noreferrer" data-event-ad-click
-                                               class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-black bg-[#FFDA65] hover:bg-[#F5C842] text-[#094A1B] shadow-sm transition">
-                                                <i class="fa-solid fa-video text-[10px]"></i>
+                                               class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-black bg-white hover:bg-emerald-50 text-[#094A1B] shadow-sm transition">
+                                                <i class="fa-solid fa-video text-[10px] text-[#0E6826]"></i>
                                                 <span>Google Meet</span>
                                             </a>
                                         @endif
@@ -160,13 +170,6 @@
                                             <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                         </a>
                                     </div>
-
-                                    @if($ev->use_radio)
-                                        <div class="pt-1 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-emerald-100/90">
-                                            <i class="fa-solid fa-radio text-[#FFDA65]"></i>
-                                            <span>Emisora 24/7 en vivo</span>
-                                        </div>
-                                    @endif
                                 </div>
                             </div>
                         @endif
