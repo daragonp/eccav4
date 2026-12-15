@@ -27,6 +27,8 @@ use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\LiveController;
 use App\Http\Controllers\Admin\LiveSettingController;
+use App\Http\Controllers\Admin\SpecialEventController;
+use App\Http\Controllers\SpecialEventPublicController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\IndexNowController;
 
@@ -227,6 +229,29 @@ Route::get('/reprocess-worship-ai/{id}', [WorshipController::class, 'reprocessWi
     Route::post('/donations/campaign', [AdminDonationController::class, 'updateCampaign'])
         ->middleware('panel.can:manage-donations')
         ->name('admin.donations.campaign');
+
+    //Rutas para administrador: Eventos Especiales y Cortinas Publicitarias
+    Route::get('/show-events', [SpecialEventController::class, 'index'])
+        ->middleware('panel.can:view-events')
+        ->name('admin.events.index');
+    Route::get('/events/create', [SpecialEventController::class, 'create'])
+        ->middleware('panel.can:create-events')
+        ->name('admin.events.create');
+    Route::post('/addevents', [SpecialEventController::class, 'store'])
+        ->middleware('panel.can:create-events')
+        ->name('admin.events.store');
+    Route::get('/events/{specialEvent}/edit', [SpecialEventController::class, 'edit'])
+        ->middleware('panel.can:edit-events')
+        ->name('admin.events.edit');
+    Route::post('/update-event/{specialEvent}', [SpecialEventController::class, 'update'])
+        ->middleware('panel.can:edit-events')
+        ->name('admin.events.update');
+    Route::post('/toggle-event/{specialEvent}', [SpecialEventController::class, 'toggle'])
+        ->middleware('panel.can:edit-events')
+        ->name('admin.events.toggle');
+    Route::delete('/delete-event/{specialEvent}', [SpecialEventController::class, 'destroy'])
+        ->middleware('panel.can:delete-events')
+        ->name('admin.events.destroy');
 });
 
 Route::post('/api/privacy-acceptance', [PrivacyController::class, 'recordAcceptance'])->middleware('throttle:20,1')->name('privacy.acceptance');
@@ -341,6 +366,17 @@ Route::prefix('biblia')->name('biblia.')->group(function () {
 });
 
 // Rutas públicas para ver programación
+Route::get('/eventos', [SpecialEventPublicController::class, 'index'])->name('events.index');
+Route::get('/eventos/{slug}/calendar.ics', [SpecialEventPublicController::class, 'calendar'])
+    ->where('slug', '[A-Za-z0-9\-]+')
+    ->name('events.ics');
+Route::get('/eventos/{slug}', [SpecialEventPublicController::class, 'show'])
+    ->where('slug', '[A-Za-z0-9\-]+')
+    ->name('events.show');
+Route::post('/api/event-ads/{specialEvent}/click', [SpecialEventPublicController::class, 'trackClick'])
+    ->middleware('throttle:60,1')
+    ->name('events.ad.click');
+
 Route::get('/programacion', function() {
     $schedules = \App\Models\Schedule::whereNull('deleted_at')
         ->orderBy('day')

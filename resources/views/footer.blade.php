@@ -82,6 +82,12 @@
             </a>
           </li>
           <li>
+            <a href="{{ route('events.index') }}" class="inline-flex items-center gap-2 text-white/80 hover:text-amber-300 transition">
+              <i class="fa-solid fa-chevron-right text-[10px] text-[#FFDA65]"></i>
+              <span>Eventos Especiales</span>
+            </a>
+          </li>
+          <li>
             <a href="{{ route('donate') }}" class="inline-flex items-center gap-2 text-[#FFDA65] hover:text-white font-semibold transition">
               <i class="fa-solid fa-chevron-right text-[10px] text-[#FFDA65]"></i>
               <span>Donaciones</span>

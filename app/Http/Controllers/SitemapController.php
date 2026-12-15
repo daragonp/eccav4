@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\LibraryResource;
 use App\Models\News;
+use App\Models\SpecialEvent;
 use App\Models\Verse;
 use App\Models\Worship;
 use App\Support\YouTube;
@@ -48,6 +49,7 @@ class SitemapController extends Controller
             // Páginas públicas principales
             $push('/', now()->toAtomString(), 'daily', '1.0');
             $push('/en-vivo', null, 'daily', '0.9');
+            $push('/eventos', null, 'daily', '0.9');
             $push('/worship', null, 'weekly', '0.9');
             $push('/worship-home', null, 'daily', '0.9');
             $push('/biblia', null, 'weekly', '0.9');
@@ -68,6 +70,21 @@ class SitemapController extends Controller
             $push('/privacy', null, 'monthly', '0.5');
             $push('/rights', null, 'monthly', '0.5');
             $push('/pqr', null, 'monthly', '0.5');
+
+            try {
+                if (Schema::hasTable('special_events')) {
+                    SpecialEvent::where('is_published', true)
+                        ->whereNotNull('slug')
+                        ->orderByDesc('start_date')
+                        ->limit(200)
+                        ->get(['slug', 'updated_at', 'created_at'])
+                        ->each(function (SpecialEvent $item) use ($push) {
+                            $date = $item->updated_at ?? $item->created_at;
+                            $push('/eventos/' . $item->slug, $date?->toAtomString(), 'daily', '0.8');
+                        });
+                }
+            } catch (\Throwable) {
+            }
 
             try {
                 if (Schema::hasTable('worships')) {

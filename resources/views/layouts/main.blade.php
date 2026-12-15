@@ -176,6 +176,9 @@
     {{-- Header/Menu --}}
     @include('layouts.menu')
 
+    {{-- Cortinas laterales y anuncio responsive de Evento Especial --}}
+    @include('partials.event-curtains')
+
     {{-- Cabecera de página opcional --}}
     @hasSection('page-hero')
       <div class="w-full page-container page-hero shrink-0">

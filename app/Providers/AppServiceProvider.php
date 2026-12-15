@@ -4,10 +4,12 @@ namespace App\Providers;
 
 use App\Models\LibraryResource;
 use App\Models\News;
+use App\Models\SpecialEvent;
 use App\Models\Verse;
 use App\Models\Worship;
 use App\Services\IndexNowService;
 use App\Services\LiveStreamService;
+use App\Services\SpecialEventService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -40,6 +42,16 @@ class AppServiceProvider extends ServiceProvider
             $view->with('showLiveTopbarButton', $showLiveTopbarButton);
         });
 
+        View::composer('partials.event-curtains', function ($view) {
+            $activeEventAd = null;
+            try {
+                $activeEventAd = app(SpecialEventService::class)->resolveActiveAd();
+            } catch (\Throwable) {
+                $activeEventAd = null;
+            }
+            $view->with('activeEventAd', $activeEventAd);
+        });
+
         $flushSitemapAndNotify = static function (array $urls): void {
             Cache::forget('sitemap.xml.v2:' . md5(rtrim(url('/'), '/')));
             app(IndexNowService::class)->submitUrls($urls);
@@ -67,6 +79,18 @@ class AppServiceProvider extends ServiceProvider
             if (! empty($verse->date)) {
                 $flushSitemapAndNotify(['/single-feed/' . $verse->date->format('Y-m-d'), '/worship-home']);
             }
+        });
+
+        SpecialEvent::saved(function (SpecialEvent $event) use ($flushSitemapAndNotify) {
+            app(SpecialEventService::class)->forgetCache();
+            if ($event->is_published && ! empty($event->slug)) {
+                $flushSitemapAndNotify(['/eventos/' . $event->slug, '/eventos']);
+            }
+        });
+
+        SpecialEvent::deleted(function () {
+            app(SpecialEventService::class)->forgetCache();
+            Cache::forget('sitemap.xml.v2:' . md5(rtrim(url('/'), '/')));
         });
     }
 }

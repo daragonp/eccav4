@@ -57,6 +57,8 @@
         $canViewLibrary = \App\Support\PanelAccess::can($panelUser, 'view-library');
         $canViewSliders = \App\Support\PanelAccess::can($panelUser, 'view-sliders');
         $canManageApi = \App\Support\PanelAccess::can($panelUser, 'manage-api-clients');
+        $canViewEvents = \App\Support\PanelAccess::can($panelUser, 'view-events');
+        $canCreateEvents = \App\Support\PanelAccess::can($panelUser, 'create-events');
 
         $pendingDonationsCount = 0;
         try {
@@ -171,6 +173,15 @@
                                 <i class="fa-solid fa-church"></i>
                             </div>
                             <span class="nav-text">Cultos Dominicales</span>
+                        </a>
+                        @endif
+
+                        @if($canViewEvents)
+                        <a href="{{ route('admin.events.index') }}" class="nav-item group {{ request()->is('show-events*') || request()->is('events/*') ? 'active' : '' }}" title="Eventos Especiales y Cortinas Publicitarias">
+                            <div class="nav-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <span class="nav-text">Eventos Especiales</span>
                         </a>
                         @endif
 
@@ -469,6 +480,12 @@
                                 <span>Culto Dominical</span>
                             </a>
                             @endif
+                            @if($canCreateEvents)
+                            <a href="{{ route('admin.events.create') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" role="menuitem">
+                                <i class="fa-solid fa-calendar-plus w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
+                                <span>Evento Especial</span>
+                            </a>
+                            @endif
                             @if($canViewLibrary)
                             <a href="{{ url('show-library') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" role="menuitem">
                                 <i class="fa-solid fa-book-open w-4 text-center text-emerald-600 dark:text-emerald-400"></i>
@@ -690,6 +707,7 @@
                     $cmdModules = [
                         ['url' => url('dashboard'), 'icon' => 'fa-gauge-high', 'label' => 'Panel Principal', 'section' => 'Principal', 'kw' => 'dashboard inicio resumen cockpit radio', 'allow' => true],
                         ['url' => url('show-live'), 'icon' => 'fa-tower-broadcast', 'label' => 'Culto en Vivo', 'section' => 'Emisión', 'kw' => 'en vivo youtube directo transmision', 'allow' => $canManageLive],
+                        ['url' => route('admin.events.index'), 'icon' => 'fa-calendar-check', 'label' => 'Eventos Especiales', 'section' => 'Emisión', 'kw' => 'eventos especiales cortinas novena vigilia meet radio', 'allow' => $canViewEvents],
                         ['url' => url('show-worship'), 'icon' => 'fa-church', 'label' => 'Cultos Dominicales', 'section' => 'Emisión', 'kw' => 'cultos dominicales ia predicaciones', 'allow' => $canViewWorships],
                         ['url' => url('show-schedule'), 'icon' => 'fa-calendar-week', 'label' => 'Programación Radio', 'section' => 'Emisión', 'kw' => 'programacion parrilla radio horarios', 'allow' => $canViewSchedules],
                         ['url' => url('import-schedule'), 'icon' => 'fa-file-csv', 'label' => 'Importar Parrilla CSV', 'section' => 'Emisión', 'kw' => 'importar csv parrilla horarios', 'allow' => $canViewSchedules],
