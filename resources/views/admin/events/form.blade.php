@@ -356,7 +356,7 @@
                         <div>
                             <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
                                 <i class="fa-solid fa-radio text-[#0E6826] dark:text-[#FFDA65]"></i>
-                                <span>Emisora Tez Brillante 24/7 (Reproductor inferior)</span>
+                                <span>Radio Emancipación Cristiana Afro (Reproductor inferior)</span>
                             </div>
                             <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                                 No requiere enlace adicional: los visitantes escuchan el evento directo en el reproductor fijo de la parte inferior.

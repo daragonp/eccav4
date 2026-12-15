@@ -17,7 +17,7 @@
                 Convocatorias, Vigilias y Jornadas Especiales
             </h1>
             <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
-                Acompáñanos en cada tiempo especial de adoración, enseñanza y oración por nuestra Emisora Tez Brillante 24/7, Google Meet y YouTube.
+                Acompáñanos en cada tiempo especial de adoración, enseñanza y oración por Radio Emancipación Cristiana Afro, Google Meet y YouTube.
             </p>
         </div>
     </section>

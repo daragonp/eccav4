@@ -162,7 +162,7 @@
                             <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
                                 @if ($ev->use_radio)
                                     <span class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-[#0E6826] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">
-                                        <i class="fa-solid fa-radio mr-1"></i>Emisora 24/7
+                                        <i class="fa-solid fa-radio mr-1"></i>Radio Emancipación Cristiana Afro
                                     </span>
                                 @endif
                                 @if ($ev->meet_url)
@@ -194,7 +194,7 @@
 
                                 @if ($canEditEvents)
                                     <a href="{{ route('admin.events.edit', $ev) }}"
-                                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0E6826] hover:bg-[#094A1B] text-white transition">
+                                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0E6826] hover:bg-[#094A1B] !text-white shadow-xs transition">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                         <span>Editar</span>
                                     </a>

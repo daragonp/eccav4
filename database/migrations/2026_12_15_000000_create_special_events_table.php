@@ -104,7 +104,7 @@ return new class extends Migration
                 'slug' => 'la-navidad-guerra-espiritual-identidad-tezbrillante',
                 'subtitle' => 'Jornada especial de predicación, oración e identidad en Cristo',
                 'event_type' => 'novena',
-                'description' => "Acompáñanos en este tiempo especial de adoración, reflexión bíblica y guerra espiritual como pueblo Tezbrillante.\n\nEscúchalo en vivo por nuestra Emisora Tez Brillante 24/7 y conéctate a nuestra sala oficial de Google Meet.",
+                'description' => "Acompáñanos en este tiempo especial de adoración, reflexión bíblica y guerra espiritual como pueblo Tezbrillante.\n\nEscúchalo en vivo por Radio Emancipación Cristiana Afro y conéctate a nuestra sala oficial de Google Meet.",
                 'hosts' => json_encode([
                     ['name' => 'Comunidad Cristiana Afro E.C.C.A', 'role' => 'Organiza'],
                 ], JSON_UNESCAPED_UNICODE),
@@ -117,7 +117,7 @@ return new class extends Migration
                 'live_override' => 'auto',
                 'primary_medium' => 'hybrid',
                 'use_radio' => true,
-                'radio_note' => 'Transmisión simultánea por Emisora Tez Brillante 24/7 y Google Meet',
+                'radio_note' => 'Transmisión simultánea por Radio Emancipación Cristiana Afro y Google Meet.',
                 'meet_url' => 'https://meet.google.com/opq-wtpj-byd',
                 'youtube_url' => null,
                 'facebook_url' => null,

@@ -116,7 +116,7 @@
                                 onclick="window.eccaHighlightRadioPlayer && window.eccaHighlightRadioPlayer()"
                                 class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-extrabold bg-[#FFDA65] hover:bg-[#F5C842] text-[#094A1B] shadow-sm transition cursor-pointer">
                             <i class="fa-solid fa-radio"></i>
-                            <span>Escuchar en la Emisora (reproductor inferior)</span>
+                            <span>Escuchar en Radio Emancipación (reproductor inferior)</span>
                             <i class="fa-solid fa-arrow-down text-xs"></i>
                         </button>
                     @endif
@@ -157,11 +157,23 @@
                 @if ($ev->use_radio)
                     <div class="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 p-3.5 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2.5">
                         <i class="fa-solid fa-radio text-[#C69214] dark:text-[#FFDA65] text-sm mt-0.5 shrink-0"></i>
-                        <div>
-                            <div class="font-bold">Transmisión por Emisora Tez Brillante 24/7</div>
-                            <p class="mt-0.5 opacity-90">
-                                {{ $ev->radio_note ?: 'Puedes escuchar este evento directamente desde el reproductor flotante de la emisora en la parte inferior de la pantalla.' }}
-                            </p>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="font-bold">Transmisión por Radio Emancipación Cristiana Afro</div>
+                                <p class="mt-0.5 opacity-90">
+                                    {{ $ev->radio_note ?: 'Puedes escuchar este evento directamente desde el reproductor flotante de la emisora en la parte inferior de la pantalla.' }}
+                                </p>
+                            </div>
+                            <div>
+                                <a href="https://mytuner-radio.com/es/emisora/radio-emancipacion-cristiana-colombiana-afro-509221/"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 text-[#0E6826] dark:text-[#FFDA65] font-bold hover:bg-amber-100/70 dark:hover:bg-slate-800 transition">
+                                    <i class="fa-solid fa-headphones"></i>
+                                    <span>Escuchar en myTuner Radio</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 @endif

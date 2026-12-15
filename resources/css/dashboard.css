@@ -822,13 +822,15 @@ input[type="radio"] {
   box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
 }
 
-/* Enlaces */
-a {
-  @apply text-slate-700 dark:text-slate-300;
-}
+/* Enlaces en capa base para no sobrescribir utilidades de color (text-white, etc.) en botones <a> */
+@layer base {
+  a {
+    @apply text-slate-700 dark:text-slate-300;
+  }
 
-.dark a:hover {
-  color: var(--dark-text-primary);
+  .dark a:hover {
+    color: var(--dark-text-primary);
+  }
 }
 
 /* Separadores */

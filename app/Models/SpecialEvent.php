@@ -27,9 +27,9 @@ class SpecialEvent extends Model
     ];
 
     public const MEDIUMS = [
-        'hybrid' => 'Emisora 24/7 + Google Meet / YouTube',
+        'hybrid' => 'Radio Emancipación Cristiana Afro + Google Meet / YouTube',
         'meet' => 'Google Meet',
-        'radio' => 'Emisora Tez Brillante 24/7',
+        'radio' => 'Radio Emancipación Cristiana Afro',
         'youtube' => 'YouTube en Vivo',
         'presencial' => 'Presencial',
     ];
