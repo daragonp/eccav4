@@ -28,60 +28,9 @@
 
         {{-- 1. CORTINAS LATERALES EN ESCRITORIO ANCHO (>= 1560px) --}}
         @if($layoutMode !== 'ribbon_only')
-            {{-- Cortina Izquierda (visible en todo el sitio público, incluido /biblia) --}}
+            {{-- Cortina Izquierda: Flyer Principal (visible en todo el sitio, incluido /biblia) --}}
             <aside class="ecca-event-curtain ecca-event-curtain-left" aria-label="Anuncio de evento especial (izquierda)">
-                <button type="button"
-                        data-event-ad-dismiss
-                        aria-label="Cerrar anuncio lateral"
-                        title="Ocultar anuncio temporalmente"
-                        class="ecca-curtain-close">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
-                <a href="{{ $targetHref }}"
-                   @if($openExternalDirect) target="_blank" rel="noopener noreferrer" @endif
-                   @if($useModalClick) data-event-ad-open-modal @endif
-                   data-event-ad-click
-                   class="ecca-curtain-card group">
-                    <div class="px-2.5 py-1.5 flex items-center justify-between gap-1 bg-[#094A1B] text-white shrink-0">
-                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider {{ $isLive ? 'text-[#FFDA65]' : 'text-[#FFDA65]' }}">
-                            @if($isLive)
-                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
-                            @else
-                                <i class="fa-solid fa-calendar-star text-[10px]"></i>
-                            @endif
-                            <span class="truncate">{{ $badgeLabel }}</span>
-                        </span>
-                    </div>
-
-                    @if($leftImgUrl)
-                        <div class="relative overflow-hidden bg-[#094A1B] shrink-0">
-                            <img src="{{ $leftImgUrl }}"
-                                 alt="{{ $ev->title }}"
-                                 class="w-full aspect-[3/4] max-h-[44vh] object-contain mx-auto group-hover:scale-[1.03] transition duration-500">
-                        </div>
-                    @endif
-
-                    <div class="p-2.5 bg-[#094A1B] text-white space-y-1.5 shrink-0 border-t border-[#FFDA65]/30">
-                        <div class="text-[11px] font-extrabold leading-tight line-clamp-2 text-white">
-                            {{ $ev->title }}
-                        </div>
-                        <div class="text-[10px] font-semibold text-[#FFDA65] truncate">
-                            {{ $activeEventAd['schedule_summary'] }}
-                        </div>
-                        <div class="pt-0.5">
-                            <span class="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-black bg-[#FFDA65] group-hover:bg-[#F5C842] text-[#094A1B] transition">
-                                <span>{{ $ctaLabel }}</span>
-                                <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-            </aside>
-
-            {{-- Cortina Derecha (oculta automáticamente en /biblia para no tapar controles de lectura) --}}
-            @if(! $isBiblePage)
-                <aside class="ecca-event-curtain ecca-event-curtain-right" aria-label="Anuncio de evento especial (derecha)">
+                <div class="ecca-curtain-card group">
                     <button type="button"
                             data-event-ad-dismiss
                             aria-label="Cerrar anuncio lateral"
@@ -94,49 +43,134 @@
                        @if($openExternalDirect) target="_blank" rel="noopener noreferrer" @endif
                        @if($useModalClick) data-event-ad-open-modal @endif
                        data-event-ad-click
-                       class="ecca-curtain-card group">
-                        <div class="px-2.5 py-1.5 flex items-center justify-between gap-1 bg-[#0E6826] text-white shrink-0">
-                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                                <i class="fa-solid fa-tower-broadcast text-[#FFDA65] text-[10px]"></i>
-                                <span class="truncate">{{ $ev->event_type_label }}</span>
-                            </span>
+                       class="flex flex-col h-full text-inherit no-underline">
+                        <div class="px-2.5 py-2 pr-8 flex items-center gap-1.5 bg-[#094A1B] text-white shrink-0">
+                            @if($isLive)
+                                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+                            @else
+                                <i class="fa-solid fa-calendar-star text-[#FFDA65] text-[10px] shrink-0"></i>
+                            @endif
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFDA65] truncate">{{ $badgeLabel }}</span>
                         </div>
 
-                        @if($rightImgUrl)
+                        @if($leftImgUrl)
                             <div class="relative overflow-hidden bg-[#094A1B] shrink-0">
-                                <img src="{{ $rightImgUrl }}"
+                                <img src="{{ $leftImgUrl }}"
                                      alt="{{ $ev->title }}"
-                                     class="w-full aspect-[3/4] max-h-[44vh] object-contain mx-auto group-hover:scale-[1.03] transition duration-500">
+                                     class="w-full aspect-[3/4] max-h-[42vh] object-cover group-hover:scale-[1.03] transition duration-500">
                             </div>
                         @endif
 
-                        <div class="p-2.5 bg-[#0E6826] text-white space-y-1.5 shrink-0 border-t border-[#FFDA65]/30">
-                            <div class="flex flex-wrap gap-1 text-[9px] font-bold uppercase">
-                                @if($ev->use_radio)
-                                    <span class="px-1.5 py-0.5 rounded bg-white/15 text-[#FFDA65]">Emisora</span>
-                                @endif
-                                @if($ev->meet_url)
-                                    <span class="px-1.5 py-0.5 rounded bg-white/15 text-white">Meet</span>
-                                @endif
-                                @if($ev->youtube_url)
-                                    <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white">YouTube</span>
-                                @endif
+                        <div class="p-2.5 bg-[#094A1B] text-white space-y-1.5 shrink-0 border-t border-[#FFDA65]/30">
+                            <div class="text-[11px] font-extrabold leading-tight line-clamp-2 text-white">
+                                {{ $ev->title }}
                             </div>
-
-                            @if(!empty($activeEventAd['hosts_list']))
-                                <div class="text-[10px] text-emerald-100 truncate">
-                                    {{ collect($activeEventAd['hosts_list'])->pluck('name')->implode(', ') }}
-                                </div>
-                            @endif
-
+                            <div class="text-[10px] font-semibold text-[#FFDA65] leading-snug">
+                                {{ $activeEventAd['schedule_summary'] }}
+                            </div>
                             <div class="pt-0.5">
-                                <span class="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-black bg-white group-hover:bg-[#FFDA65] text-[#094A1B] transition">
-                                    <span>{{ $isLive && $ev->meet_url ? 'Unirse en vivo' : 'Más información' }}</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                <span class="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-black bg-[#FFDA65] group-hover:bg-[#F5C842] text-[#094A1B] transition">
+                                    <span>{{ $ctaLabel }}</span>
+                                    <i class="fa-solid fa-arrow-right text-[9px]"></i>
                                 </span>
                             </div>
                         </div>
                     </a>
+                </div>
+            </aside>
+
+            {{-- Cortina Derecha: Compañera de Conexión / Flyer derecho (oculta en /biblia) --}}
+            @if(! $isBiblePage)
+                <aside class="ecca-event-curtain ecca-event-curtain-right" aria-label="Anuncio de evento especial (derecha)">
+                    <div class="ecca-curtain-card group bg-white dark:bg-slate-900">
+                        <button type="button"
+                                data-event-ad-dismiss
+                                aria-label="Cerrar anuncio lateral"
+                                title="Ocultar anuncio temporalmente"
+                                class="ecca-curtain-close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+
+                        @if($ev->right_curtain_image)
+                            <a href="{{ $targetHref }}"
+                               @if($openExternalDirect) target="_blank" rel="noopener noreferrer" @endif
+                               @if($useModalClick) data-event-ad-open-modal @endif
+                               data-event-ad-click
+                               class="flex flex-col h-full text-inherit no-underline">
+                                <div class="relative overflow-hidden bg-[#094A1B] shrink-0">
+                                    <img src="{{ $rightImgUrl }}"
+                                         alt="{{ $ev->title }}"
+                                         class="w-full aspect-[3/4] max-h-[46vh] object-cover group-hover:scale-[1.03] transition duration-500">
+                                </div>
+                                <div class="p-2.5 bg-[#0E6826] text-white text-center">
+                                    <span class="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-black bg-[#FFDA65] text-[#094A1B]">
+                                        <span>{{ $isLive && $ev->meet_url ? 'Unirse en vivo' : 'Ver evento' }}</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                    </span>
+                                </div>
+                            </a>
+                        @else
+                            <div class="flex flex-col bg-gradient-to-b from-[#0E6826] to-[#094A1B] text-white">
+                                <div class="px-3 py-2.5 pr-8 border-b border-white/15">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFDA65]">
+                                        {{ $ev->event_type_label }}
+                                    </div>
+                                    <div class="mt-0.5 text-xs font-black leading-snug text-white">
+                                        {{ $isLive ? '¡Transmitiendo ahora!' : 'Conéctate con nosotros' }}
+                                    </div>
+                                </div>
+
+                                <div class="p-3 space-y-2.5 text-[11px]">
+                                    <div class="rounded-xl bg-white/10 border border-white/15 p-2.5 space-y-1">
+                                        <div class="text-[10px] uppercase tracking-wide font-bold text-[#FFDA65]">Horario</div>
+                                        <div class="font-semibold text-white leading-snug">
+                                            {{ $activeEventAd['schedule_summary'] }}
+                                        </div>
+                                    </div>
+
+                                    @if(!empty($activeEventAd['hosts_list']))
+                                        <div class="rounded-xl bg-white/10 border border-white/15 p-2.5 space-y-1">
+                                            <div class="text-[10px] uppercase tracking-wide font-bold text-[#FFDA65]">Anfitriones</div>
+                                            <div class="text-[11px] font-medium text-emerald-50 leading-snug">
+                                                {{ collect($activeEventAd['hosts_list'])->pluck('name')->implode(', ') }}
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    <div class="space-y-1.5 pt-0.5">
+                                        @if($ev->meet_url)
+                                            <a href="{{ $ev->meet_url }}" target="_blank" rel="noopener noreferrer" data-event-ad-click
+                                               class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-black bg-[#FFDA65] hover:bg-[#F5C842] text-[#094A1B] shadow-sm transition">
+                                                <i class="fa-solid fa-video text-[10px]"></i>
+                                                <span>Google Meet</span>
+                                            </a>
+                                        @endif
+
+                                        @if($ev->youtube_url)
+                                            <a href="{{ $ev->youtube_url }}" target="_blank" rel="noopener noreferrer" data-event-ad-click
+                                               class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+                                                <i class="fa-brands fa-youtube text-[11px]"></i>
+                                                <span>Ver en YouTube</span>
+                                            </a>
+                                        @endif
+
+                                        <a href="{{ route('events.show', $ev->slug) }}" data-event-ad-click
+                                           class="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition">
+                                            <span>Detalles e info</span>
+                                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                                        </a>
+                                    </div>
+
+                                    @if($ev->use_radio)
+                                        <div class="pt-1 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-emerald-100/90">
+                                            <i class="fa-solid fa-radio text-[#FFDA65]"></i>
+                                            <span>Emisora 24/7 en vivo</span>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endif
+                    </div>
                 </aside>
             @endif
         @endif
