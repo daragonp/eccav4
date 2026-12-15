@@ -38,6 +38,7 @@ class SpecialEventService
             'end_date' => $source->end_date?->format('Y-m-d'),
             'daily_start_time' => $source->daily_start_time,
             'daily_end_time' => $source->daily_end_time,
+            'date_ranges' => $source->date_ranges,
             'custom_sessions' => $source->custom_sessions,
         ] : $source;
 
@@ -112,26 +113,57 @@ class SpecialEventService
             ]];
         }
 
-        // Modo daily_range: una sesión diaria entre start_date y end_date (máximo 366 días de seguridad)
-        $cursor = $startDate->copy();
-        $days = 0;
-        while ($cursor->lte($endDate) && $days < 366) {
-            $dateStr = $cursor->format('Y-m-d');
-            $start = Carbon::parse($dateStr . ' ' . $startTimeStr, $tz);
-            $end = Carbon::parse($dateStr . ' ' . $endTimeStr, $tz);
-            if ($end->lte($start)) {
-                $end->addDay();
+        // Modo daily_range: soporta uno o múltiples rangos de fechas con sus respectivos horarios
+        $ranges = is_array($data['date_ranges'] ?? null) && count($data['date_ranges']) > 0
+            ? $data['date_ranges']
+            : [[
+                'start_date' => $startDate->format('Y-m-d'),
+                'end_date' => $endDate->format('Y-m-d'),
+                'start_time' => $startTimeStr,
+                'end_time' => $endTimeStr,
+            ]];
+
+        $totalDays = 0;
+        foreach ($ranges as $range) {
+            if (! is_array($range) || empty($range['start_date'])) {
+                continue;
             }
-            $sessions[] = [
-                'date' => $dateStr,
-                'start' => $start,
-                'end' => $end,
-                'topic' => null,
-                'hosts' => null,
-            ];
-            $cursor->addDay();
-            $days++;
+            try {
+                $rStart = Carbon::parse((string) $range['start_date'], $tz)->startOfDay();
+                $rEnd = ! empty($range['end_date'])
+                    ? Carbon::parse((string) $range['end_date'], $tz)->startOfDay()
+                    : $rStart->copy();
+            } catch (\Throwable) {
+                continue;
+            }
+            if ($rEnd->lt($rStart)) {
+                $rEnd = $rStart->copy();
+            }
+
+            $rStartTime = $this->normalizeTimeString((string) ($range['start_time'] ?? $startTimeStr));
+            $rEndTime = $this->normalizeTimeString((string) ($range['end_time'] ?? $endTimeStr));
+
+            $cursor = $rStart->copy();
+            while ($cursor->lte($rEnd) && $totalDays < 366) {
+                $dateStr = $cursor->format('Y-m-d');
+                $start = Carbon::parse($dateStr . ' ' . $rStartTime, $tz);
+                $end = Carbon::parse($dateStr . ' ' . $rEndTime, $tz);
+                if ($end->lte($start)) {
+                    $end->addDay();
+                }
+                $sessions[] = [
+                    'date' => $dateStr,
+                    'start' => $start,
+                    'end' => $end,
+                    'topic' => null,
+                    'hosts' => null,
+                ];
+                $cursor->addDay();
+                $totalDays++;
+            }
         }
+
+        usort($sessions, fn (array $a, array $b) => $a['start']->timestamp <=> $b['start']->timestamp);
 
         return $sessions;
     }
@@ -376,10 +408,46 @@ class SpecialEventService
         $last = $sessions[count($sessions) - 1];
         $timeRange = $first['start']->format('g:i A') . ' – ' . $first['end']->format('g:i A');
 
-        if ($event->schedule_mode === 'daily_range' && ! $first['start']->isSameDay($last['start'])) {
-            $from = $first['start']->locale('es')->translatedFormat('d M');
-            $to = $last['start']->locale('es')->translatedFormat('d M Y');
-            return "Del {$from} al {$to} · {$timeRange}";
+        if ($event->schedule_mode === 'daily_range') {
+            $ranges = is_array($event->date_ranges) ? $event->date_ranges : [];
+            if (count($ranges) > 1) {
+                $tz = $this->timezone();
+                $labels = [];
+                $times = [];
+                foreach ($ranges as $r) {
+                    if (empty($r['start_date'])) {
+                        continue;
+                    }
+                    try {
+                        $s = Carbon::parse((string) $r['start_date'], $tz);
+                        $e = Carbon::parse((string) ($r['end_date'] ?? $r['start_date']), $tz);
+                        $st = Carbon::parse('2026-01-01 ' . $this->normalizeTimeString((string) ($r['start_time'] ?? '19:00')), $tz)->format('g:i A');
+                        $et = Carbon::parse('2026-01-01 ' . $this->normalizeTimeString((string) ($r['end_time'] ?? '20:00')), $tz)->format('g:i A');
+                        $times[] = "{$st} – {$et}";
+                        $labels[] = $s->isSameDay($e)
+                            ? $s->locale('es')->translatedFormat('d M')
+                            : ($s->month === $e->month
+                                ? $s->format('d') . '–' . $e->locale('es')->translatedFormat('d M')
+                                : $s->locale('es')->translatedFormat('d M') . ' – ' . $e->locale('es')->translatedFormat('d M'));
+                    } catch (\Throwable) {
+                    }
+                }
+
+                if (count($labels) === 2 && count(array_unique($times)) === 1) {
+                    return "{$labels[0]} y {$labels[1]} · {$times[0]}";
+                }
+                if (count($labels) >= 2) {
+                    $from = $first['start']->locale('es')->translatedFormat('d M');
+                    $to = $last['start']->locale('es')->translatedFormat('d M Y');
+                    return count($labels) . " rangos (" . count($sessions) . " días · {$from} – {$to})";
+                }
+            }
+
+            if (! $first['start']->isSameDay($last['start'])) {
+                $from = $first['start']->locale('es')->translatedFormat('d M');
+                $to = $last['start']->locale('es')->translatedFormat('d M Y');
+                return "Del {$from} al {$to} · {$timeRange}";
+            }
         }
 
         if ($event->schedule_mode === 'custom_sessions' && count($sessions) > 1) {

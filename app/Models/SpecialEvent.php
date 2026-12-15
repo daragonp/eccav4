@@ -71,6 +71,7 @@ class SpecialEvent extends Model
         'end_date',
         'daily_start_time',
         'daily_end_time',
+        'date_ranges',
         'custom_sessions',
         'live_override',
         'primary_medium',
@@ -100,6 +101,7 @@ class SpecialEvent extends Model
 
     protected $casts = [
         'hosts' => 'array',
+        'date_ranges' => 'array',
         'custom_sessions' => 'array',
         'start_date' => 'date',
         'end_date' => 'date',

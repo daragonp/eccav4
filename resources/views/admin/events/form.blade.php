@@ -21,6 +21,20 @@
     $startTimeVal = old('daily_start_time', substr((string) ($event->daily_start_time ?? '19:00:00'), 0, 5));
     $endTimeVal = old('daily_end_time', substr((string) ($event->daily_end_time ?? '20:00:00'), 0, 5));
 
+    $oldRanges = old('range_start_dates')
+        ? collect(old('range_start_dates'))->map(fn ($s, $idx) => [
+            'start_date' => $s,
+            'end_date' => old('range_end_dates.' . $idx, $s),
+            'start_time' => old('range_start_times.' . $idx, $startTimeVal),
+            'end_time' => old('range_end_times.' . $idx, $endTimeVal),
+        ])->all()
+        : (! empty($event->date_ranges) ? $event->date_ranges : [[
+            'start_date' => optional($event->start_date)->format('Y-m-d') ?? now()->toDateString(),
+            'end_date' => optional($event->end_date)->format('Y-m-d') ?? optional($event->start_date)->format('Y-m-d') ?? now()->toDateString(),
+            'start_time' => $startTimeVal,
+            'end_time' => $endTimeVal,
+        ]]);
+
     $currentMode = old('schedule_mode', $event->schedule_mode ?: 'daily_range');
     $currentOverride = old('live_override', $event->live_override ?: 'auto');
     $currentAdRule = old('ad_display_rule', $event->ad_display_rule ?: 'pre_and_live');
@@ -175,8 +189,8 @@
                 <label class="p-3 rounded-xl border cursor-pointer transition flex items-start gap-2.5 {{ $currentMode === 'daily_range' ? 'border-[#0E6826] bg-emerald-50/70 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-800' }}" data-mode-card="daily_range">
                     <input type="radio" name="schedule_mode" value="daily_range" @checked($currentMode === 'daily_range') class="mt-0.5 text-[#0E6826]">
                     <div>
-                        <div class="text-xs font-extrabold text-slate-900 dark:text-white">Varios días seguidos</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Ej. Del 15 al 24 de dic, 7–8 PM</div>
+                        <div class="text-xs font-extrabold text-slate-900 dark:text-white">Rangos de fechas</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Uno o varios rangos de días con horario</div>
                     </div>
                 </label>
 
@@ -197,18 +211,57 @@
                 </label>
             </div>
 
-            {{-- Campos para single / daily_range --}}
-            <div id="standardScheduleBlock" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {{-- Campos para daily_range (múltiples rangos de fechas) --}}
+            <div id="multiRangesBlock" class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Rangos de fechas y franja horaria</span>
+                    <button type="button" id="addRangeRowBtn"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-[#0E6826] dark:text-emerald-300 hover:bg-emerald-200 transition cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Agregar otro rango de fechas</span>
+                    </button>
+                </div>
+
+                <div id="rangesContainer" class="space-y-2.5">
+                    @foreach ($oldRanges as $r)
+                        <div data-range-row class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
+                            <div class="sm:col-span-3 space-y-1">
+                                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Desde el día *</label>
+                                <input type="date" name="range_start_dates[]" value="{{ $r['start_date'] ?? '' }}"
+                                       class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div class="sm:col-span-3 space-y-1">
+                                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Hasta el día *</label>
+                                <input type="date" name="range_end_dates[]" value="{{ $r['end_date'] ?? '' }}"
+                                       class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div class="sm:col-span-2 space-y-1">
+                                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Hora inicio *</label>
+                                <input type="time" name="range_start_times[]" value="{{ substr((string) ($r['start_time'] ?? '19:00'), 0, 5) }}"
+                                       class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div class="sm:col-span-3 space-y-1">
+                                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Hora fin *</label>
+                                <input type="time" name="range_end_times[]" value="{{ substr((string) ($r['end_time'] ?? '20:00'), 0, 5) }}"
+                                       class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div class="sm:col-span-1 flex justify-end">
+                                <button type="button" data-remove-row title="Eliminar este rango"
+                                        class="w-full sm:w-auto px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- Campos para single (un solo día) --}}
+            <div id="standardScheduleBlock" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="space-y-1">
-                    <label for="evStartDate" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Desde el día *</label>
+                    <label for="evStartDate" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Día del evento *</label>
                     <input id="evStartDate" type="date" name="start_date"
                            value="{{ old('start_date', optional($event->start_date)->format('Y-m-d')) }}"
-                           class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
-                </div>
-                <div id="endDateWrapper" class="space-y-1">
-                    <label for="evEndDate" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Hasta el día</label>
-                    <input id="evEndDate" type="date" name="end_date"
-                           value="{{ old('end_date', optional($event->end_date)->format('Y-m-d')) }}"
                            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
                 </div>
                 <div class="space-y-1">
@@ -535,14 +588,13 @@
         const overrideRadios = Array.from(document.querySelectorAll('input[name="live_override"]'));
         const adRuleRadios = Array.from(document.querySelectorAll('input[name="ad_display_rule"]'));
 
+        const multiRangesBlock = document.getElementById('multiRangesBlock');
         const standardBlock = document.getElementById('standardScheduleBlock');
         const customBlock = document.getElementById('customSessionsBlock');
-        const endDateWrapper = document.getElementById('endDateWrapper');
         const preDaysWrapper = document.getElementById('preDaysWrapper');
         const customWindowWrapper = document.getElementById('customWindowWrapper');
 
         const startDateEl = document.getElementById('evStartDate');
-        const endDateEl = document.getElementById('evEndDate');
         const startTimeEl = document.getElementById('evStartTime');
         const endTimeEl = document.getElementById('evEndTime');
         const previewBadge = document.getElementById('liveStatusPreviewBadge');
@@ -564,14 +616,9 @@
                 card.classList.toggle('border-slate-200', !r.checked);
                 card.classList.toggle('dark:border-slate-800', !r.checked);
             });
-            if (standardBlock && customBlock) {
-                const isCustom = mode === 'custom_sessions';
-                standardBlock.classList.toggle('hidden', isCustom);
-                customBlock.classList.toggle('hidden', !isCustom);
-            }
-            if (endDateWrapper) {
-                endDateWrapper.classList.toggle('hidden', mode === 'single');
-            }
+            if (multiRangesBlock) multiRangesBlock.classList.toggle('hidden', mode !== 'daily_range');
+            if (standardBlock) standardBlock.classList.toggle('hidden', mode !== 'single');
+            if (customBlock) customBlock.classList.toggle('hidden', mode !== 'custom_sessions');
             updateLivePreview();
         }
 
@@ -619,15 +666,38 @@
                 previewBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
                 return;
             }
-            const sDate = startDateEl?.value || '';
-            const sTime = startTimeEl?.value || '19:00';
-            const eTime = endTimeEl?.value || '20:00';
+            const mode = getCheckedValue(modeRadios, 'daily_range');
             const now = new Date();
             const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
             const nowTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-            const eDate = (getCheckedValue(modeRadios, 'daily_range') === 'single' ? sDate : (endDateEl?.value || sDate));
 
-            if (sDate && eDate && todayStr >= sDate && todayStr <= eDate && nowTime >= sTime && nowTime < eTime) {
+            if (mode === 'daily_range') {
+                const rows = Array.from(document.querySelectorAll('[data-range-row]'));
+                let isLiveNow = false;
+                for (const row of rows) {
+                    const sD = row.querySelector('input[name="range_start_dates[]"]')?.value || '';
+                    const eD = row.querySelector('input[name="range_end_dates[]"]')?.value || sD;
+                    const sT = row.querySelector('input[name="range_start_times[]"]')?.value || '19:00';
+                    const eT = row.querySelector('input[name="range_end_times[]"]')?.value || '20:00';
+                    if (sD && eD && todayStr >= sD && todayStr <= eD && nowTime >= sT && nowTime < eT) {
+                        isLiveNow = true;
+                        break;
+                    }
+                }
+                if (isLiveNow) {
+                    previewText.textContent = 'Automático: EN VIVO ahora por horario';
+                    previewBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white';
+                } else {
+                    previewText.textContent = `Automático: ${rows.length} ${rows.length === 1 ? 'rango' : 'rangos'} configurados`;
+                    previewBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950 text-[#0E6826] dark:text-[#FFDA65]';
+                }
+                return;
+            }
+
+            const sDate = startDateEl?.value || '';
+            const sTime = startTimeEl?.value || '19:00';
+            const eTime = endTimeEl?.value || '20:00';
+            if (mode === 'single' && sDate && todayStr === sDate && nowTime >= sTime && nowTime < eTime) {
                 previewText.textContent = 'Automático: EN VIVO ahora por horario';
                 previewBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white';
             } else {
@@ -653,7 +723,8 @@
         modeRadios.forEach(r => r.addEventListener('change', syncScheduleUi));
         overrideRadios.forEach(r => r.addEventListener('change', syncOverrideUi));
         adRuleRadios.forEach(r => r.addEventListener('change', syncAdRuleUi));
-        [startDateEl, endDateEl, startTimeEl, endTimeEl].forEach(el => el?.addEventListener('change', updateLivePreview));
+        [startDateEl, startTimeEl, endTimeEl].forEach(el => el?.addEventListener('change', updateLivePreview));
+        document.getElementById('rangesContainer')?.addEventListener('change', updateLivePreview);
 
         document.getElementById('chkUseRadio')?.addEventListener('change', syncMediumHidden);
         document.getElementById('evMeetUrl')?.addEventListener('input', syncMediumHidden);
@@ -703,6 +774,40 @@
             hostsContainer.appendChild(row);
         });
 
+        const rangesContainer = document.getElementById('rangesContainer');
+        document.getElementById('addRangeRowBtn')?.addEventListener('click', () => {
+            if (!rangesContainer) return;
+            const lastRow = rangesContainer.querySelector('[data-range-row]:last-child');
+            const defStartTime = lastRow?.querySelector('input[name="range_start_times[]"]')?.value || '19:00';
+            const defEndTime = lastRow?.querySelector('input[name="range_end_times[]"]')?.value || '20:00';
+            const row = document.createElement('div');
+            row.setAttribute('data-range-row', '');
+            row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50';
+            row.innerHTML = `
+                <div class="sm:col-span-3 space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Desde el día *</label>
+                    <input type="date" name="range_start_dates[]" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="sm:col-span-3 space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Hasta el día *</label>
+                    <input type="date" name="range_end_dates[]" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="sm:col-span-2 space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Hora inicio *</label>
+                    <input type="time" name="range_start_times[]" value="${defStartTime}" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="sm:col-span-3 space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Hora fin *</label>
+                    <input type="time" name="range_end_times[]" value="${defEndTime}" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="sm:col-span-1 flex justify-end">
+                    <button type="button" data-remove-row title="Eliminar este rango" class="w-full sm:w-auto px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `;
+            rangesContainer.appendChild(row);
+            updateLivePreview();
+        });
+
         const sessionsContainer = document.getElementById('sessionsContainer');
         document.getElementById('addSessionRowBtn')?.addEventListener('click', () => {
             if (!sessionsContainer) return;
@@ -724,6 +829,11 @@
             if (!btn) return;
             const hostRow = btn.closest('[data-host-row]');
             if (hostRow && hostsContainer && hostsContainer.querySelectorAll('[data-host-row]').length > 1) hostRow.remove();
+            const rangeRow = btn.closest('[data-range-row]');
+            if (rangeRow && rangesContainer && rangesContainer.querySelectorAll('[data-range-row]').length > 1) {
+                rangeRow.remove();
+                updateLivePreview();
+            }
             const sessRow = btn.closest('[data-session-row]');
             if (sessRow && sessionsContainer && sessionsContainer.querySelectorAll('[data-session-row]').length > 1) sessRow.remove();
         });

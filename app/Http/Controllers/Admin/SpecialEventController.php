@@ -67,15 +67,16 @@ class SpecialEventController extends Controller
     {
         $validated = $this->validatePayload($request);
         $hosts = $this->extractHosts($request);
+        $dateRanges = $this->extractDateRanges($request, $validated['schedule_mode'], $validated);
         $customSessions = $this->extractCustomSessions($request, $validated['schedule_mode']);
 
-        $overlap = $this->checkOverlap($service, $validated, $customSessions, null);
+        $overlap = $this->checkOverlap($service, $validated, $dateRanges, $customSessions, null);
         if ($overlap) {
             return back()->withInput()->withErrors(['schedule_overlap' => $overlap]);
         }
 
         $event = new SpecialEvent();
-        $this->fillEvent($event, $request, $validated, $hosts, $customSessions);
+        $this->fillEvent($event, $request, $validated, $hosts, $dateRanges, $customSessions);
         $event->slug = $this->generateUniqueSlug($validated['title']);
         $event->created_by = Auth::id();
         $event->save();
@@ -99,14 +100,15 @@ class SpecialEventController extends Controller
     {
         $validated = $this->validatePayload($request);
         $hosts = $this->extractHosts($request);
+        $dateRanges = $this->extractDateRanges($request, $validated['schedule_mode'], $validated);
         $customSessions = $this->extractCustomSessions($request, $validated['schedule_mode']);
 
-        $overlap = $this->checkOverlap($service, $validated, $customSessions, $specialEvent->id);
+        $overlap = $this->checkOverlap($service, $validated, $dateRanges, $customSessions, $specialEvent->id);
         if ($overlap) {
             return back()->withInput()->withErrors(['schedule_overlap' => $overlap]);
         }
 
-        $this->fillEvent($specialEvent, $request, $validated, $hosts, $customSessions);
+        $this->fillEvent($specialEvent, $request, $validated, $hosts, $dateRanges, $customSessions);
         if (empty($specialEvent->slug)) {
             $specialEvent->slug = $this->generateUniqueSlug($validated['title'], $specialEvent->id);
         }
@@ -158,6 +160,7 @@ class SpecialEventController extends Controller
                     'end_date' => $specialEvent->end_date?->format('Y-m-d'),
                     'daily_start_time' => $specialEvent->daily_start_time,
                     'daily_end_time' => $specialEvent->daily_end_time,
+                    'date_ranges' => $specialEvent->date_ranges,
                     'custom_sessions' => $specialEvent->custom_sessions,
                 ], $specialEvent->id);
 
@@ -224,10 +227,18 @@ class SpecialEventController extends Controller
             'event_type' => ['required', Rule::in(array_keys(SpecialEvent::EVENT_TYPES))],
             'description' => ['nullable', 'string', 'max:10000'],
             'schedule_mode' => ['required', Rule::in(array_keys(SpecialEvent::SCHEDULE_MODES))],
-            'start_date' => ['required_unless:schedule_mode,custom_sessions', 'nullable', 'date'],
+            'start_date' => ['required_if:schedule_mode,single', 'nullable', 'date'],
             'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
-            'daily_start_time' => ['required_unless:schedule_mode,custom_sessions', 'nullable', 'date_format:H:i'],
-            'daily_end_time' => ['required_unless:schedule_mode,custom_sessions', 'nullable', 'date_format:H:i'],
+            'daily_start_time' => ['required_if:schedule_mode,single', 'nullable', 'date_format:H:i'],
+            'daily_end_time' => ['required_if:schedule_mode,single', 'nullable', 'date_format:H:i'],
+            'range_start_dates' => ['nullable', 'array'],
+            'range_start_dates.*' => ['nullable', 'date'],
+            'range_end_dates' => ['nullable', 'array'],
+            'range_end_dates.*' => ['nullable', 'date'],
+            'range_start_times' => ['nullable', 'array'],
+            'range_start_times.*' => ['nullable', 'date_format:H:i'],
+            'range_end_times' => ['nullable', 'array'],
+            'range_end_times.*' => ['nullable', 'date_format:H:i'],
             'live_override' => ['required', Rule::in(array_keys(SpecialEvent::LIVE_OVERRIDES))],
             'primary_medium' => ['required', Rule::in(array_keys(SpecialEvent::MEDIUMS))],
             'use_radio' => ['nullable', 'boolean'],
@@ -285,6 +296,50 @@ class SpecialEventController extends Controller
         return $hosts;
     }
 
+    protected function extractDateRanges(Request $request, string $mode, array $validated): array
+    {
+        if ($mode !== 'daily_range') {
+            return [];
+        }
+
+        $starts = (array) $request->input('range_start_dates', []);
+        $ends = (array) $request->input('range_end_dates', []);
+        $startTimes = (array) $request->input('range_start_times', []);
+        $endTimes = (array) $request->input('range_end_times', []);
+
+        $ranges = [];
+        foreach ($starts as $idx => $rawStart) {
+            $sDate = trim((string) $rawStart);
+            if ($sDate === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $sDate) !== 1) {
+                continue;
+            }
+            $eDate = trim((string) ($ends[$idx] ?? ''));
+            if ($eDate === '' || preg_match('/^\d{4}-\d{2}-\d{2}$/', $eDate) !== 1) {
+                $eDate = $sDate;
+            }
+            $sTime = trim((string) ($startTimes[$idx] ?? '19:00')) ?: '19:00';
+            $eTime = trim((string) ($endTimes[$idx] ?? '20:00')) ?: '20:00';
+
+            $ranges[] = [
+                'start_date' => $sDate,
+                'end_date' => $eDate,
+                'start_time' => substr($sTime, 0, 5),
+                'end_time' => substr($eTime, 0, 5),
+            ];
+        }
+
+        if (empty($ranges) && ! empty($validated['start_date'])) {
+            $ranges[] = [
+                'start_date' => (string) $validated['start_date'],
+                'end_date' => (string) ($validated['end_date'] ?? $validated['start_date']),
+                'start_time' => substr((string) ($validated['daily_start_time'] ?? '19:00'), 0, 5),
+                'end_time' => substr((string) ($validated['daily_end_time'] ?? '20:00'), 0, 5),
+            ];
+        }
+
+        return $ranges;
+    }
+
     protected function extractCustomSessions(Request $request, string $mode): array
     {
         if ($mode !== 'custom_sessions') {
@@ -321,6 +376,7 @@ class SpecialEventController extends Controller
     protected function checkOverlap(
         SpecialEventService $service,
         array $validated,
+        array $dateRanges,
         array $customSessions,
         ?int $ignoreId
     ): ?string {
@@ -328,10 +384,40 @@ class SpecialEventController extends Controller
             return 'Debes agregar al menos una sesión válida con fecha, hora de inicio y hora de fin.';
         }
 
-        if ($validated['schedule_mode'] === 'daily_range' && ! empty($validated['start_date']) && ! empty($validated['end_date'])) {
-            $daysDiff = Carbon::parse($validated['start_date'])->diffInDays(Carbon::parse($validated['end_date']));
-            if ($daysDiff > 365) {
-                return 'El rango de fechas diario no puede superar los 365 días.';
+        if ($validated['schedule_mode'] === 'daily_range') {
+            if (empty($dateRanges)) {
+                return 'Debes agregar al menos un rango de fechas válido con fecha de inicio, fin y horario.';
+            }
+
+            $totalDays = 0;
+            foreach ($dateRanges as $idx => $range) {
+                $s = Carbon::parse($range['start_date']);
+                $e = Carbon::parse($range['end_date']);
+                if ($e->lt($s)) {
+                    return 'En el rango #' . ($idx + 1) . ', la fecha final debe ser igual o posterior a la fecha inicial.';
+                }
+                $totalDays += $s->diffInDays($e) + 1;
+            }
+            if ($totalDays > 366) {
+                return 'La suma total de días entre todos los rangos no puede superar los 366 días.';
+            }
+
+            // Verificar que los rangos del mismo evento no se crucen entre sí
+            $expandedSelf = $service->expandSessions([
+                'schedule_mode' => 'daily_range',
+                'start_date' => $dateRanges[0]['start_date'],
+                'end_date' => $dateRanges[0]['end_date'],
+                'daily_start_time' => $dateRanges[0]['start_time'],
+                'daily_end_time' => $dateRanges[0]['end_time'],
+                'date_ranges' => $dateRanges,
+            ]);
+            for ($i = 0, $n = count($expandedSelf); $i < $n; $i++) {
+                for ($j = $i + 1; $j < $n; $j++) {
+                    if ($expandedSelf[$i]['start']->lt($expandedSelf[$j]['end']) && $expandedSelf[$j]['start']->lt($expandedSelf[$i]['end'])) {
+                        $conflictDay = $expandedSelf[$i]['start']->locale('es')->translatedFormat('d M Y g:i A');
+                        return "Dos rangos dentro de este mismo evento se solapan el {$conflictDay}. Ajusta las fechas u horas para que no coincidan.";
+                    }
+                }
             }
         }
 
@@ -340,16 +426,26 @@ class SpecialEventController extends Controller
             return null;
         }
 
-        $startDate = $validated['start_date'] ?? ($customSessions[0]['date'] ?? null);
-        $endDate = $validated['end_date'] ?? ($customSessions[count($customSessions) - 1]['date'] ?? $startDate);
+        if ($validated['schedule_mode'] === 'daily_range') {
+            $startDate = collect($dateRanges)->pluck('start_date')->min();
+            $endDate = collect($dateRanges)->pluck('end_date')->max();
+            $dailyStart = $dateRanges[0]['start_time'];
+            $dailyEnd = $dateRanges[0]['end_time'];
+        } else {
+            $startDate = $validated['start_date'] ?? ($customSessions[0]['date'] ?? null);
+            $endDate = $validated['end_date'] ?? ($customSessions[count($customSessions) - 1]['date'] ?? $startDate);
+            $dailyStart = $validated['daily_start_time'] ?? '19:00';
+            $dailyEnd = $validated['daily_end_time'] ?? '20:00';
+        }
 
         $overlap = $service->findOverlappingEvent([
             'is_published' => true,
             'schedule_mode' => $validated['schedule_mode'],
             'start_date' => $startDate,
             'end_date' => $endDate,
-            'daily_start_time' => $validated['daily_start_time'] ?? '19:00',
-            'daily_end_time' => $validated['daily_end_time'] ?? '20:00',
+            'daily_start_time' => $dailyStart,
+            'daily_end_time' => $dailyEnd,
+            'date_ranges' => $dateRanges,
             'custom_sessions' => $customSessions,
         ], $ignoreId);
 
@@ -371,12 +467,22 @@ class SpecialEventController extends Controller
         Request $request,
         array $validated,
         array $hosts,
+        array $dateRanges,
         array $customSessions
     ): void {
-        $startDate = $validated['start_date'] ?? ($customSessions[0]['date'] ?? now()->toDateString());
-        $endDate = $validated['end_date'] ?? ($validated['schedule_mode'] === 'custom_sessions'
-            ? ($customSessions[count($customSessions) - 1]['date'] ?? $startDate)
-            : $startDate);
+        if ($validated['schedule_mode'] === 'daily_range' && ! empty($dateRanges)) {
+            $startDate = collect($dateRanges)->pluck('start_date')->min();
+            $endDate = collect($dateRanges)->pluck('end_date')->max();
+            $dailyStart = $dateRanges[0]['start_time'] . ':00';
+            $dailyEnd = $dateRanges[0]['end_time'] . ':00';
+        } else {
+            $startDate = $validated['start_date'] ?? ($customSessions[0]['date'] ?? now()->toDateString());
+            $endDate = $validated['end_date'] ?? ($validated['schedule_mode'] === 'custom_sessions'
+                ? ($customSessions[count($customSessions) - 1]['date'] ?? $startDate)
+                : $startDate);
+            $dailyStart = ! empty($validated['daily_start_time']) ? $validated['daily_start_time'] . ':00' : '19:00:00';
+            $dailyEnd = ! empty($validated['daily_end_time']) ? $validated['daily_end_time'] . ':00' : '20:00:00';
+        }
 
         $event->title = $validated['title'];
         $event->subtitle = $validated['subtitle'] ?? null;
@@ -386,8 +492,9 @@ class SpecialEventController extends Controller
         $event->schedule_mode = $validated['schedule_mode'];
         $event->start_date = $startDate;
         $event->end_date = $endDate;
-        $event->daily_start_time = ! empty($validated['daily_start_time']) ? $validated['daily_start_time'] . ':00' : '19:00:00';
-        $event->daily_end_time = ! empty($validated['daily_end_time']) ? $validated['daily_end_time'] . ':00' : '20:00:00';
+        $event->daily_start_time = $dailyStart;
+        $event->daily_end_time = $dailyEnd;
+        $event->date_ranges = $dateRanges;
         $event->custom_sessions = $customSessions;
         $event->live_override = $validated['live_override'];
         $event->primary_medium = $validated['primary_medium'];
