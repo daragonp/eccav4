@@ -30,16 +30,31 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('layouts.menu', function ($view) {
             $showLiveTopbarButton = false;
+            $liveTopbarHref = url('en-vivo');
+            $liveTopbarTitle = 'Ir a transmisión En Vivo';
+            $liveTopbarActive = request()->is('en-vivo');
 
-            if (auth()->check()) {
-                try {
-                    $showLiveTopbarButton = (bool) app(LiveStreamService::class)->isLive();
-                } catch (\Throwable) {
-                    $showLiveTopbarButton = false;
+            try {
+                $liveSpecial = app(SpecialEventService::class)->resolveLiveEvent();
+                if ($liveSpecial !== null) {
+                    $ev = $liveSpecial['event'];
+                    $showLiveTopbarButton = true;
+                    $liveTopbarHref = route('events.show', $ev->slug);
+                    $liveTopbarTitle = 'En vivo ahora: ' . $ev->title;
+                    $liveTopbarActive = request()->is('eventos/' . $ev->slug);
+                } elseif (auth()->check() && app(LiveStreamService::class)->isLive()) {
+                    $showLiveTopbarButton = true;
                 }
+            } catch (\Throwable) {
+                $showLiveTopbarButton = false;
             }
 
-            $view->with('showLiveTopbarButton', $showLiveTopbarButton);
+            $view->with([
+                'showLiveTopbarButton' => $showLiveTopbarButton,
+                'liveTopbarHref' => $liveTopbarHref,
+                'liveTopbarTitle' => $liveTopbarTitle,
+                'liveTopbarActive' => $liveTopbarActive,
+            ]);
         });
 
         View::composer('partials.event-curtains', function ($view) {

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Schema;
 class SpecialEventService
 {
     public const CACHE_KEY_AD = 'special_events:active_ad:v1';
+    public const CACHE_KEY_LIVE = 'special_events:live_now:v1';
 
     public function timezone(): string
     {
@@ -21,6 +22,7 @@ class SpecialEventService
     public function forgetCache(): void
     {
         Cache::forget(self::CACHE_KEY_AD);
+        Cache::forget(self::CACHE_KEY_LIVE);
     }
 
     /**
@@ -396,6 +398,48 @@ class SpecialEventService
         $state = $this->evaluate($event);
 
         return $state['ad_visible'] ? $state : null;
+    }
+
+    /**
+     * Devuelve el evento especial que está EN VIVO en este momento (si existe).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function resolveLiveEvent(): ?array
+    {
+        if (! Schema::hasTable('special_events')) {
+            return null;
+        }
+
+        $liveId = Cache::remember(self::CACHE_KEY_LIVE, now()->addSeconds(30), function () {
+            $candidates = SpecialEvent::query()
+                ->where('is_published', true)
+                ->where('live_override', '!=', 'paused')
+                ->orderByDesc('id')
+                ->get();
+
+            foreach ($candidates as $event) {
+                $state = $this->evaluate($event);
+                if (! empty($state['is_live'])) {
+                    return $event->id;
+                }
+            }
+
+            return null;
+        });
+
+        if (! $liveId) {
+            return null;
+        }
+
+        $event = SpecialEvent::query()->where('is_published', true)->find($liveId);
+        if (! $event) {
+            return null;
+        }
+
+        $state = $this->evaluate($event);
+
+        return ! empty($state['is_live']) ? $state : null;
     }
 
     public function formatScheduleSummary(SpecialEvent $event, array $sessions): string

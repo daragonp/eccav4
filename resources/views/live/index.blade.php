@@ -94,6 +94,43 @@
                     </div>
                 </div>
             @endif
+        @elseif (!empty($liveSpecial))
+            @php $sp = $liveSpecial['event']; @endphp
+            <div class="rounded-3xl border-2 border-rose-500/70 bg-white dark:bg-gray-800 p-6 sm:p-8 shadow-lg space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        <span>{{ $liveSpecial['status_label'] }}</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FFDA65] text-[#094A1B]">
+                        {{ $sp->event_type_label }}
+                    </span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">{{ $sp->title }}</h2>
+                <p class="text-sm font-semibold text-[#0E6826] dark:text-[#FFDA65]">{{ $liveSpecial['schedule_summary'] }}</p>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                    @if ($sp->meet_url)
+                        <a href="{{ $sp->meet_url }}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#0E6826] hover:bg-[#094A1B] text-white transition">
+                            <i class="fa-solid fa-video"></i>
+                            <span>Entrar a Google Meet</span>
+                        </a>
+                    @endif
+                    @if ($sp->use_radio)
+                        <button type="button" onclick="window.eccaHighlightRadioPlayer && window.eccaHighlightRadioPlayer()"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#FFDA65] hover:bg-[#F5C842] text-[#094A1B] transition cursor-pointer">
+                            <i class="fa-solid fa-radio"></i>
+                            <span>Escuchar abajo</span>
+                        </button>
+                    @endif
+                    <a href="{{ route('events.show', $sp->slug) }}"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <span>Ver ficha del evento</span>
+                    </a>
+                </div>
+            </div>
         @else
             {{-- Sin transmisión activa --}}
             <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-8 sm:p-10 text-center shadow-xs">

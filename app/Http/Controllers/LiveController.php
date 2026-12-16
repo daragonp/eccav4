@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\LiveStreamService;
+use App\Services\SpecialEventService;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -19,10 +20,11 @@ class LiveController extends Controller
      * Página pública /en-vivo con el estado renderizado server-side. El front
      * refresca además vía fetch para transiciones en directo.
      */
-    public function index(LiveStreamService $service)
+    public function index(LiveStreamService $service, SpecialEventService $eventService)
     {
         return view('live.index', [
             'state' => $service->getLiveState(),
+            'liveSpecial' => $eventService->resolveLiveEvent(),
         ]);
     }
 

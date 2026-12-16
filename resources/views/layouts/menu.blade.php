@@ -113,9 +113,10 @@
             {{-- Derecha: En Vivo (condicional) + Donaciones + Selector de Apariencia + Menú móvil --}}
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 @if(!empty($showLiveTopbarButton))
-                    {{-- Botón destacado En Vivo: solo visible si hay evento en vivo y el usuario está autenticado --}}
-                    <a href="{{ url('en-vivo') }}"
-                       class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-linear-to-r from-rose-600 via-red-600 to-rose-500 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white shadow-md shadow-rose-500/30 hover:shadow-lg hover:brightness-110 active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ request()->is('en-vivo') ? 'ring-2 ring-rose-300 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
+                    {{-- Botón destacado En Vivo: visible cuando hay Culto o Evento Especial en emisión --}}
+                    <a href="{{ $liveTopbarHref ?? url('en-vivo') }}"
+                       title="{{ $liveTopbarTitle ?? 'Ir a transmisión En Vivo' }}"
+                       class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-linear-to-r from-rose-600 via-red-600 to-rose-500 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white shadow-md shadow-rose-500/30 hover:shadow-lg hover:brightness-110 active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 {{ !empty($liveTopbarActive) ? 'ring-2 ring-rose-300 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-gray-950' : '' }}"
                        aria-label="Ir a transmisión En Vivo">
                         <span class="relative flex h-2 w-2 shrink-0">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
