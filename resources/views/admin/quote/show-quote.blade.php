@@ -12,12 +12,6 @@
 @section('modalFields')
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div class="md:col-span-2">
-      <label for="textInput" class="block text-sm mb-1">Texto del versículo</label>
-      <textarea id="textInput" name="text" rows="4" required
-                placeholder="Escribe aquí el texto del versículo tal como aparece en la imagen..."
-                class="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2">{{ old('text') }}</textarea>
-    </div>
-    <div class="md:col-span-2">
       @php
         // Repoblar el carrito desde old('verses_refs') para que un fallo de validación al crear
         // (p.ej. falta la imagen) no pierda la selección al recargar el modal.
@@ -25,6 +19,12 @@
         $initialRefsCreate = is_array($decodedOldRefs) ? $decodedOldRefs : [];
       @endphp
       @include('admin.quote._verse-cart', ['textFieldId' => 'textInput', 'initialRefs' => $initialRefsCreate])
+    </div>
+    <div class="md:col-span-2">
+      <label for="textInput" class="block text-sm mb-1 font-medium text-slate-700 dark:text-slate-300">Texto del versículo <span class="text-xs font-normal text-slate-400">(se completa automáticamente al elegir arriba)</span></label>
+      <textarea id="textInput" name="text" rows="4" required
+                placeholder="Al seleccionar Libro, Capítulo y Versículo arriba se llenará automáticamente, o escribe aquí manualmente..."
+                class="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2">{{ old('text') }}</textarea>
     </div>
     <div>
       <label for="dateInput" class="block text-sm mb-1">Fecha</label>

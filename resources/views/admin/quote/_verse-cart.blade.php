@@ -48,8 +48,8 @@
             class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-green focus:border-brand-green disabled:opacity-50">
       <option value="">Versículo…</option>
     </select>
-    <button type="button" data-cart-add class="btn btn-secondary justify-center" disabled>
-      <i class="fa-solid fa-plus"></i> Agregar
+    <button type="button" data-cart-add class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-bold bg-[#0E6826] hover:bg-[#094A1B] text-white disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" disabled>
+      <i class="fa-solid fa-plus"></i> Agregar otro
     </button>
   </div>
 
@@ -132,6 +132,23 @@
     // Estado del carrito: array de {book,chapter,verse,pretty,text} en orden.
     var cart = [];
 
+    function buildSelectedItem() {
+      if (!bookSel.value || !chapterSel.value || !verseSel.value) return null;
+      return {
+        book: bookSel.value,
+        chapter: parseInt(chapterSel.value, 10),
+        verse: parseInt(verseSel.value, 10),
+        pretty: currentPretty(),
+        text: currentVerseText()
+      };
+    }
+
+    function isDuplicateItem(item) {
+      return cart.some(function (it) {
+        return it.book === item.book && Number(it.chapter) === item.chapter && Number(it.verse) === item.verse;
+      });
+    }
+
     function showNetError(msg) {
       if (!netErrEl) return;
       netErrEl.textContent = msg || 'No se pudo cargar la Biblia; puedes escribir el texto a mano.';
@@ -187,12 +204,26 @@
         if (noticeEl) noticeEl.classList.add('hidden');
         if (unlinkBtn) unlinkBtn.classList.add('hidden');
       }
+      refreshAddState();
     }
 
-    // Habilita/deshabilita el botón Agregar según haya terna completa.
+    // Habilita/deshabilita el botón Agregar según haya terna completa y no esté ya en la lista.
     function refreshAddState() {
-      var ok = !!(bookSel.value && chapterSel.value && verseSel.value);
-      addBtn.disabled = !ok;
+      var item = buildSelectedItem();
+      if (!item) {
+        addBtn.disabled = true;
+        addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Agregar';
+        return;
+      }
+      if (isDuplicateItem(item)) {
+        addBtn.disabled = true;
+        addBtn.innerHTML = '<i class="fa-solid fa-check"></i> En lista';
+        return;
+      }
+      addBtn.disabled = false;
+      addBtn.innerHTML = cart.length > 0
+        ? '<i class="fa-solid fa-plus"></i> Agregar otro'
+        : '<i class="fa-solid fa-plus"></i> Agregar';
     }
 
     function setOptions(sel, items, placeholder) {
@@ -297,8 +328,18 @@
     });
 
     verseSel.addEventListener('change', function () {
-      if (verseSel.value) {
-        previewEl.textContent = currentPretty() + DASH + currentVerseText();
+      var item = buildSelectedItem();
+      if (item) {
+        previewEl.textContent = item.pretty + DASH + item.text;
+        var ta = textarea();
+        var taEmpty = !ta || ta.value.trim() === '';
+
+        // Al elegir el primer versículo con el carrito y texto vacíos, agregarlo automáticamente
+        // para llenar "Texto del versículo" y "Referencia" de inmediato sin clic adicional.
+        if (cart.length === 0 && taEmpty) {
+          cart.push(item);
+          render();
+        }
       } else {
         previewEl.textContent = '';
       }
@@ -307,22 +348,9 @@
 
     // ---- Agregar ----
     addBtn.addEventListener('click', function () {
-      if (!bookSel.value || !chapterSel.value || !verseSel.value) return;
-      var book = bookSel.value;
-      var chapter = parseInt(chapterSel.value, 10);
-      var verse = parseInt(verseSel.value, 10);
-      // No permitir duplicados exactos (misma terna book/chapter/verse).
-      var dup = cart.some(function (it) {
-        return it.book === book && Number(it.chapter) === chapter && Number(it.verse) === verse;
-      });
-      if (dup) return;
-      cart.push({
-        book: book,
-        chapter: chapter,
-        verse: verse,
-        pretty: currentPretty(),
-        text: currentVerseText()
-      });
+      var item = buildSelectedItem();
+      if (!item || isDuplicateItem(item)) return;
+      cart.push(item);
       render();
     });
 
@@ -340,9 +368,23 @@
       } else if (rm) {
         var ir = parseInt(rm.getAttribute('data-cart-remove'), 10);
         cart.splice(ir, 1);
+        if (cart.length === 0) syncTextarea();
         render();
       }
     });
+
+    // ---- Respaldo antes de enviar el formulario: si eligió un versículo en los selects y aún no estaba en el carrito ni en el textarea, agregarlo ----
+    var parentForm = root.closest('form');
+    if (parentForm) {
+      parentForm.addEventListener('submit', function () {
+        var ta = textarea();
+        var item = buildSelectedItem();
+        if (item && cart.length === 0 && (!ta || ta.value.trim() === '')) {
+          cart.push(item);
+          render();
+        }
+      }, true);
+    }
 
     // ---- Desvincular (texto libre): vaciar carrito conservando el textarea ----
     if (unlinkBtn) {

@@ -15,12 +15,12 @@ class VerseController extends Controller
         $this->validate($request, [
             'image'       => 'required',
             'date'        => 'required',
-            'text'        => 'required|string',
+            'text'        => 'required_without:verses_refs|nullable|string',
             'verses_refs' => 'nullable|string',
         ], [
-            'image.required' => 'Debe seleccionar la imagen del recurso.',
-            'date.required'  => 'Debe seleccionar la fecha en la que se mostrará el recurso.',
-            'text.required'  => 'Debe ingresar el texto del versículo.',
+            'image.required'        => 'Debe seleccionar la imagen del recurso.',
+            'date.required'         => 'Debe seleccionar la fecha en la que se mostrará el recurso.',
+            'text.required_without' => 'Debe seleccionar un versículo de la Biblia o escribir el texto.',
         ]);
 
         // El backend es la única autoridad: resuelve text/reference/verses_refs
@@ -88,11 +88,11 @@ class VerseController extends Controller
     {
         $this->validate($request, [
             'date'        => 'required',
-            'text'        => 'required|string',
+            'text'        => 'required_without:verses_refs|nullable|string',
             'verses_refs' => 'nullable|string',
         ], [
-            'date.required' => 'El campo fecha es obligatorio.',
-            'text.required' => 'Debe ingresar el texto del versículo.',
+            'date.required'         => 'El campo fecha es obligatorio.',
+            'text.required_without' => 'Debe seleccionar un versículo de la Biblia o escribir el texto.',
         ]);
 
         // El backend es la única autoridad: resuelve text/reference/verses_refs
